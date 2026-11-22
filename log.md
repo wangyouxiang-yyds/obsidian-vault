@@ -879,3 +879,195 @@
 ## [2026-11-15] experiment | P54 CROMA optical-large＋DLV3 launch（process 啟動）
 - 10:36 啟動（launch.sh 持共用 GPU 鎖，launcher pid 3211287）；卡 FROZEN r3（GT_expand commit 0318a65，`analysis/p54_croma_global_20261113/P54_CARD.md`，Codex R1 REVISE→R2 ACCEPT）；seed 42，預估 ≤16 h；使用者說「GPU回來了 可以幫我進行實驗了」。
 - ⚠ 現況檔「P54 須等 P53 塌縮處理」備註 launch 前未執行（比較對象 P53 S42 未塌縮），已回報使用者；已覆寫 .agents/handoff.md 目前狀態；尚無結果，不寫結果卡。
+
+## [2026-11-15] result | P54 CROMA-L＋DLV3 單 seed：VE1 後塌縮，大林 worth_more_seeds、其他 22 張 indistinguishable
+- 新增 `wiki/experiments/20261115_P54_CROMA_global_結果.md`；GPU 閒置。
+- 改寫 `wiki/pipeline/P44_ROI滑窗基線.md`、`wiki/concepts/研究問題與未解事項.md`、`wiki/models/模型路線總覽.md`、`wiki/concepts/self_supervised_pretraining_遙測.md`、`wiki/models/Prithvi_DeepLabV3.md`；更正 `wiki/papers/Fuller2023_CROMA.md` 過時句；更新 `index.md`、`.agents/handoff.md`。
+
+## [2026-11-15] experiment | P55 GoM v1 大小平衡三折 CV 卡凍結（待授權，未 launch）；P54 流程 EXIT=0 結束
+- P55 卡 FROZEN r2（GT_expand commit 54ac366，`analysis/p55_gom_3fold_v1_20261115/P55_CARD.md`，Codex R2 ACCEPT）；preflight 通過，等使用者授權 launch；GPU 閒置。P54 train/pred/evaluate 均 EXIT=0（15:01），結果卡已於 15:40 寫入。
+- 已覆寫 .agents/handoff.md 目前狀態；無新結果，不寫結果卡。
+
+## [2026-11-15] experiment | P55 GoM v1 大小平衡三折 CV launch（process 啟動）
+- 16:18:55 經使用者授權（「啟動」）啟動，launch.sh 持共用 GPU 鎖（pid 3292411），GT_expand commit 54ac366；F1→F2→F3→select→evaluate，F1 訓練中，預估 10–12 h；wandb run `l4dwhnr6`。
+- 已覆寫 .agents/handoff.md 目前狀態；尚無結果，不寫結果卡。
+
+## [2026-11-16] result | P55 GoM v1 三折 CV 完成：描述性，折間差異 .056 成因未定
+- 新增 `wiki/experiments/20261116_P55_GoM_v1三折CV_描述性_結果.md`；結案 07:56，GPU 閒置。
+- 改寫 `wiki/datasets/來源分折與封存測試.md`、`wiki/concepts/研究問題與未解事項.md`、`wiki/models/Prithvi_DeepLabV3.md`；更新 `index.md`、`.agents/handoff.md`。
+
+## [2026-11-16] experiment | P55 seed 擴充（每折補 S43、S44 共 6 run）launch（process 啟動）
+- 15:26:06 經使用者授權（「你在幫我補跑兩次好了」）啟動，launch.sh 持共用 GPU 鎖（pid 3659297）；卡 GT_expand `analysis/p55_seedext_20261116/CARD.md` FROZEN r2（commit 38a43bc）；預估約 30 h，最長約 45 h。
+- 已覆寫 .agents/handoff.md 目前狀態；尚無結果，不寫結果卡。
+
+## [2026-11-17] result | P55 seed 擴充完成（三折各 3 seed）：描述性，seed 平均後折間差 .041、F3 跑滿 40 VE 屬 seed
+- 新增 `wiki/experiments/20261117_P55_seed擴充_三折各3seed_描述性_結果.md`；補充連結於 `wiki/experiments/20261116_P55_GoM_v1三折CV_描述性_結果.md`；GPU 閒置。
+- 改寫 `wiki/datasets/來源分折與封存測試.md`、`wiki/concepts/研究問題與未解事項.md`、`wiki/models/Prithvi_DeepLabV3.md`；更新 `index.md`、`.agents/handoff.md`。
+
+## [2026-11-17] decision | GoM GT-centric 純隨機背景比例首輪設計方向收斂
+- 新增 `.agents/decisions/20261117_GoM_GTcentric_純隨機背景比例_設計方向.md`；更新 `index.md`、`.agents/handoff.md`。
+- 本次只形成方向共識；正式九步驟卡、候選池稽核與 launch 授權仍待後續。
+
+## [2026-11-17] prereg | P56 GT-centric 全池隨機背景比例凍結
+- 新增 `.agents/decisions/20261117_P56_GoM_GTcentric_全池隨機背景比例_事前設計.md`；更新 `index.md`、`.agents/handoff.md`。
+- 舊方向卡的「1,737 張正例」用語已在 `wiki/corrections.md` 登錄勘誤；原卡保留。
+
+## [2026-11-17] experiment | P56 九 run 與臺灣 ROI 推論流程啟動
+- 22:01:45（Asia/Taipei）使用者授權後以 tmux `p56_gtcentric_bg` 啟動；`main/main_runner.py` launch_gate PASS，GT_expand commit `b7af89721bc32f4a3215a60f8d4a484e3dc0e846`。
+- 凍結卡 `.agents/decisions/20261117_P56_GoM_GTcentric_全池隨機背景比例_事前設計.md`；日誌 `/home/alanyh/oil_dataset/new/_p56_gtcentric_bg_ratio_20261117/{main_runner.log,pipeline.log,train_r10_S42.log}`；啟動時進入 `train_r10_S42`，後續步驟由 pipeline 依序執行。
+
+## [2026-11-18] decision | P57共用ROI背景的取油政策比較設計方向收斂
+- 新增 `.agents/decisions/20261118_P57_ROI滑窗與GTcentric_共用ROI背景_設計草案.md`；更新 `index.md`、`.agents/handoff.md`。
+- 設計草案未凍結、未授權launch；P56 pipeline完成狀態已核對，科學結果結案另處理。
+
+## [2026-11-18] experiment | P57訓練已授權，進入實作與啟動前驗證
+- 已於P57設計草案補記使用者後續授權；覆寫`.agents/handoff.md`目前狀態。
+- 尚未凍結／launch；正式卡與實際process證據由主線完成後另記。
+
+## [2026-11-18] prereg | P57共用ROI背景比較正式卡凍結
+- 新增`.agents/decisions/20261118_P57_ROI滑窗與GTcentric_共用ROI背景_事前設計.md`；草案保留並登錄`wiki/corrections.md`，更新index／handoff。
+- 訓練已授權，尚未launch；本機commit明確授權由主線取得後才續啟動。
+
+## [2026-11-18] experiment | P57限定commit完成，tmux進入啟動前驗證
+- 使用者明確授權「授權P57本機commit，接著啟動實驗」；worktree commit `7f7a8cf4a836064b8e57b38cb55dd2174804bbe4`、launch_gate PASS。
+- 19:08臺灣時間tmux `p57_gt_roi_bg`已啟動main_runner，preflight中、尚無BEGIN train證據；更新`.agents/handoff.md`，正式凍結卡不改。
+
+## [2026-11-18] experiment | P57首個GT seed進入實際訓練
+- pipeline於19:08:37臺灣時間preflight PASS並BEGIN `train_GT_S42`；19:10讀回train log已達step600，W&B `P57_GT_ROIBG_S42`／`rn8np8uf`。
+- 已核對`launch_provenance.json`與commit／FROZEN／source SHA及clean gate；覆寫`.agents/handoff.md`，凍結1–6保持不改。
+
+## [2026-11-18] experiment | P57依使用者要求停止，全部產物保留
+- 新增`.agents/decisions/20261118_P57_使用者停止_保留全部產物.md`；停止receipt已核對，更新index／handoff。
+- 不改凍結1–6、不建立完整三seed結果結論、不自動續跑。
+
+## [2026-11-18] decision | P57停止後失敗檢討與後續原則收斂
+- 新增`.agents/decisions/20261118_P57_停止後失敗檢討與後續原則_共識.md`，記兩輪討論、撤回及未決事項；更新index／handoff。
+- 僅檢討原則收斂，P57維持停止；新實驗／比例／短測門檻未定案未授權。
+
+## [2026-11-18] prereg | P58 HRDA 式監督多解析度事前設計記入 decisions（FROZEN）
+- 新增 `.agents/decisions/20261118_P58_HRDA式監督多解析度_事前設計.md`（卡 1–6，正本 GT_expand `analysis/p58_hrda_supervised_20261118/CARD.md`，Codex R4 ACCEPT）；index 加一行。
+- 21:47 起 tmux `p58_hrda` 訓練中（GPU 前檢 PASS），尚無結果；覆寫 `.agents/handoff.md` 快照。
+
+## [2026-11-18] decision | 使用者裁決關閉P57目前配置，HNM方向待議
+- 新增`.agents/decisions/20261118_P57_使用者裁決關閉配置_HNM方向待議.md`；更新`wiki/concepts/研究問題與未解事項.md`、index／handoff。
+- 全產物與原凍結／停止／檢討紀錄保留；非完整效能結案，不否定GT方法，未授權新HNM執行。
+
+## [2026-11-19] result | P58 HRDA 式監督多解析度單 seed 結案（不可判定）
+- 新增 `wiki/experiments/20261119_P58_HRDA式監督多解析度_不可判定_結果.md`；改寫 `wiki/concepts/尺度自適應_Global-Local分割.md`、`wiki/concepts/研究問題與未解事項.md`。
+- 更新 index／handoff 快照（P58 完成、GPU 空閒）；無作廢；補 seed／H-B／H-C／UDA 未授權。
+
+## [2026-11-19] writeback | HNM三組方向討論留存，正式設計未收斂
+- 新增`.agents/decisions/20261119_HNM_mixed與all_三組方向討論_未凍結.md`；更新index／handoff。
+- R2方向接受但BLOCKING非空，不記正式共識通過；無新卡或mining／訓練授權。
+
+## [2026-11-19] writeback | HNM來源已確認，比例草案續議
+- 補充既有`.agents/decisions/20261119_HNM_mixed與all_三組方向討論_未凍結.md`的R3–R4、來源確認、草案與未決限制；更新index／handoff。
+- 數值門檻撤回，正式設計未凍結、無mining／訓練授權；P56／P57／P58原紀錄不改。
+
+## [2026-11-19] writeback | 使用者接受HNM配置方向，執行細節仍待定
+- 補充既有HNM討論頁的使用者接受更新，覆寫handoff；已fresh read-back比例草案與institution HNM topic列。
+- 配置同意不等於最佳比例、正式共識或執行授權；未新增編號／凍結卡，未探勘或訓練。
+
+## [2026-11-19] experiment | Claude Code接手GoM HNM背景評分稽核並排隊
+- Codex用量10:49用盡，Claude Code 11:30接手；範圍限TRAIN背景評分稽核（不組學生清單、不訓練、不定門檻），audit.py prepare完成（pool 33,892／164景）。
+- 使用者已授權排隊：`_gom_hnm_audit_20261119/queue.sh`（PID 563007）等P59（PID 548911）釋放GPU鎖後跑smoke16a／b再全量；覆寫handoff快照。
+
+## [2026-11-19] decision | P60方法共識與事前卡凍結
+- 新增`.agents/decisions/20261119_P60_GoM固定GT_ROI限制背景來源_事前設計.md`，完整保留方法卡／criteria及四輪同session共識；更新index／handoff。
+- 已授稽核及凍結後訓練／完整評估，未授commit、未launch；排於P59與既有HNM之後，不變更其任務。
+
+## [2026-11-19] experiment | P60本機commit獲授權並進入等待queue
+- 使用者限定授權本機commit不push，commit `4e353e1170dda2c6680313c546527ab5d4c40b62`；clean／launch gate PASS，tmux `p60_roi_bg_source`已啟queue入口。
+- 仍等待P59與HNM先行程序，尚未開始P60訓練；已核對queue／launch receipts並覆寫handoff，凍結卡與其他任務不改。
+
+## [2026-11-19] result | P59 HRDA 式 H-B 單 seed 結案（不可判定）
+- 新增`wiki/experiments/20261119_P59_HRDA式監督多解析度H-B_不可判定_結果.md`；v1（c25cad5）作廢、v2（09d561c）EXIT=0 於 20:12。
+- 改寫`wiki/concepts/尺度自適應_Global-Local分割.md`、`wiki/concepts/研究問題與未解事項.md`；更新index／handoff；勘誤表不變。
+
+## [2026-11-19] decision | LFMDA × ctx 研究方向與零訓練教師稽核共識
+- 新增 `.agents/decisions/20261119_LFMDA_ctx_研究方向與教師稽核_共識.md`，更新 index 與 handoff。
+- 改寫 `wiki/models/LFMDA.md`、`wiki/concepts/研究問題與未解事項.md`。
+
+## [2026-11-20] experiment | P61 HRDA UDA 啟動（H-A 先，單 seed S42）
+- 2026-11-20 09:31 tmux `p61_hrda_uda` 啟動；凍結 commit 5fa776d，Codex R3 ACCEPT；臺灣 24 張僅影像 transductive，不稱外部測試。
+- 已覆寫 handoff 快照（另註 P60 已完成待結案、HNM 稽核完成待看、備份 rc=23）；補 seed／H-C 未授權，不改其他實驗頁。
+
+## [2026-11-20] experiment | P61 v1 作廢停止、v2 暖啟動啟動
+- v1（5fa776d）10:38:54 經使用者決定停止（EXIT=143，H-A VE1 自我訓練鎖死，產物保留 `void_v1_5fa776d/`，W&B zj40rpwc 作廢）；v2（638cde1，student 與 EMA teacher 由監督版 best 暖啟動）10:46:53 啟動，tmux `p61v2_hrda_uda`，H-A 10:48:53 開始，14:04 已完成 VE3。
+- Estimand 改為「監督模型＋UDA 微調」相對監督模型；額外 seed、H-C 未授權。已覆寫 handoff（`.agents/handoff.md`），無結果卡、無知識頁變更。
+
+## [2026-11-21] experiment | 新 NAS 搬遷完成、舊 NAS 唯讀、每日備份停用
+- 使用者在主機跑 `_migration_20261120_newnas/` 00→03；新 NAS `/mnt/Oil_new_nas/alanyh`（約 2.4T）；本機 A 類 38 項 checksum PASS 後 11-21 00:52 刪除，對照表 `MIGRATION_20261120.tsv`（58 PASS）；B 類（P56/P58–P61、ctx k2k4、P44 等）待 P60/P61 結案再搬。
+- 舊 NAS 唯讀，NAS 上傳須使用者當次授權；每日備份 cron 停用；容器尚看不到新 NAS，待主機唯讀 bind 掛 `/mnt/nas/oil_new_nas`。已覆寫 handoff（`.agents/handoff.md`），無結果卡、無知識頁變更。
+
+## [2026-11-21] result | P61 v2 H-A 結案（pilot 負向；H-B 暫停）
+- 結果卡 `wiki/experiments/20261121_P61_v2_HRDA_UDA_H-A_pilot負向_結果.md`；H-A 於 06:57 完成，best VE13，臺灣其他 22 張 .006（P58 .278），判 pilot_negative。
+- 改寫知識頁：`wiki/concepts/尺度自適應_Global-Local分割.md`、`wiki/models/EUDA_IntraDA.md`、`wiki/concepts/研究問題與未解事項.md`；已覆寫 handoff（`.agents/handoff.md`），無新勘誤。
+
+## [2026-11-21] experiment | 容器切換 oil_deeplab:v6、新 NAS 容器內驗收通過
+- 容器 `oil_deeplab_v3` 改用 image `oil_deeplab:v6`（舊容器保留為 `oil_deeplab_v3_v5_old`）；容器內 GPU 可用、`/mnt/backup/oil_dataset/new` 為新 NAS（rw）、`/mnt/Oil_new_nas` 唯讀、無舊 NAS 掛載；舊 tmux 全部結束，P61 H-B 仍 HOLD；舊 NAS 先不動。
+- 12 個報告模型 best.pt 在新 NAS 且大小正確，sha256 比對未確認。規則見 institution `30_maintenance.md` §8。已覆寫 handoff 新 NAS 條與 STATUS_AS_OF（`.agents/handoff.md`），無結果卡、無知識頁變更。
+
+## [2026-11-21] experiment | P61 v2 H-B 啟動（UDA，S42）
+- 使用者授權後 11:11 啟動，train 11:16:25 開始；tmux `p61v2_hb`，commit febd0a2（`launch_hb.sh`，launch.sh 未改、FROZEN.sha256 通過），W&B y871wrjt；輸出 `/home/alanyh/oil_dataset/new/_p61_hrda_uda_20261119/HB/`，warm start = P59 H-B best.pt；上限 40 VE、patience 8，每 VE 約 1.8–2 小時為預估未實測。
+- HOLD 哨兵已解除（存為 `HB_HOLD_released_20261121.txt`）；H-A 結論不變（pilot_negative），H-B 結果未出。已覆寫 handoff（`.agents/handoff.md`），無結果卡、無知識頁變更。
+
+## [2026-11-21] experiment | P61 v2 H-B 使用者停止（無結果）
+- 22:16 SIGTERM（EXIT=143），VE4 驗證階段，僅完成 VE1–3，無臺灣結果；使用者認為非正規跑法（需學生老師同跑），要求停止並刪紀錄。本機 `_p61_hrda_uda_20261119/HB/`（4.8G）已刪，W&B y871wrjt 與 H-A 產物未刪；VE5 停損規則作廢，P62（MIC off）未授權，正規版設計待決。
+- 已覆寫 handoff（`.agents/handoff.md`），無結果卡、無知識頁變更。
+
+## [2026-11-21] decision | P62 HRDA UDA H-B 無 MIC 設計凍結並啟動
+- 事前卡 `.agents/decisions/20261121_P62_HRDA_UDA_HB無MIC設計.md`（repo 正本 `analysis/p62_hrda_uda_nomic_20261121/CARD.md`，未經 Codex 審查）；23:03 啟動、23:06 開始 train，tmux `p62_hb`，commit 9b74bfb，輸出 `_p62_hrda_uda_nomic_20261121/HB/`。
+- H-B S42、預訓練起點、師生同跑、CE、無 MIC，對照 P59 H-B S42；結果未出。已加 index 一行並覆寫 handoff（`.agents/handoff.md`），無結果卡、無知識頁變更。
+
+## [2026-11-22] experiment | P62 H-B 使用者中止（未完成、未判定）
+- 使用者「停掉吧」，07:49:01 SIGTERM（EXIT=143），停在 VE4 中途，僅 VE1–3 的 GoM VAL（macro3 .1749/.0816/.1032）；無臺灣結果，CARD §6 未判定。產物保留於 `_p62_hrda_uda_nomic_20261121/`，下一版未授權。
+- 新增 `.agents/decisions/20261122_P62_使用者中止_保留產物_未判定.md`＋index 一行；已覆寫 handoff（`.agents/handoff.md`），無結果卡、無知識頁變更。
+
+## [2026-11-22] consensus | HRDA UDA 失敗診斷與 P63 候選設計（Claude×Codex 三輪，尚未正式收斂）
+- 新增 `.agents/decisions/20261122_HRDA_UDA失敗診斷與P63候選設計_Claude×Codex協商_未收斂.md`：共同診斷（偽標籤回饋失穩、未見實作 bug）、候選 v2 與停止條件；R3 BLOCKING 兩項未解，全部未授權、無 P63 凍結卡。
+- 已加 index 一行並覆寫 handoff（`.agents/handoff.md`），無結果卡、無知識頁變更。
+
+## [2026-11-22] result | P62-D0 CE source-only 診斷（不可判定）
+- 結果卡 `wiki/experiments/20261122_P62-D0_CE_source-only診斷_不可判定_結果.md`；VE2 recall .3889 落在事前 .25–.40 之間，不可判定；0b 與 P63 未授權，P63 老師 detail/stride 待決。
+- 改寫知識頁：`wiki/concepts/研究問題與未解事項.md`；已覆寫 handoff（`.agents/handoff.md`），無新勘誤。
+
+## [2026-11-22] result | P62-D1 BN 與教師偽標籤稽核
+- 結果卡 `wiki/experiments/20261122_P62-D1_BN與教師偽標籤稽核_結果.md`；重估 BN 判油面積 +2–12%（swap_no_large_area_drop）、P59 教師 τ 偽油 precision .532（tau_precision_low）；GoM→GoM UDA 與 P63 未授權。
+- 改寫知識頁：`wiki/concepts/研究問題與未解事項.md`；已覆寫 handoff（`.agents/handoff.md`），無新勘誤。
+
+## [2026-11-22] result | P62-D2 老師偽油錯誤類型（blob_dominant，僅描述）
+- 結果卡 `wiki/experiments/20261122_P62-D2_老師偽油錯誤類型_blob_dominant_結果.md`；GoM VAL、P59 best τ .968 偽油 FP 距 GT ≤16 px 比例 .2479（整塊誤判為主），非已證實的 UDA 失敗原因；GoM→GoM UDA 未啟動待使用者決定，P63 未授權。
+- 改寫知識頁：`wiki/concepts/研究問題與未解事項.md`；已覆寫 handoff（`.agents/handoff.md`），無新勘誤。
+
+## [2026-11-22] experiment | P62-D3 偽油塊圖庫產出（等使用者目視判定）
+- 16 個 D2 偽油塊圖庫（commit 9549b98，輸出 `/home/alanyh/oil_dataset/new/_p62d3_false_blob_gallery_20261122/`）；20210609 15RVM #01／#02 占 90.1%；等使用者判定真誤判或 GT 漏標，GoM→GoM UDA 未啟動。
+- 已補 D2 結果卡「後續」段（`wiki/experiments/20261122_P62-D2_老師偽油錯誤類型_blob_dominant_結果.md`）與 handoff（`.agents/handoff.md`），無知識頁變更。
+
+## [2026-11-22] decision | P62-D3 使用者裁決：偽油塊依 GT 算誤報
+- 使用者「我只能說 那些可能就算是誤報了，根據GT的話」：依 GT 算誤報，不改 GT 與評估口徑，D2 blob_dominant 維持；未逐塊確認真無油，不寫成已確認非油。GoM→GoM UDA 未啟動、P63 未授權。
+- 已更新 D2 結果卡「後續」段（`wiki/experiments/20261122_P62-D2_老師偽油錯誤類型_blob_dominant_結果.md`）與 handoff（`.agents/handoff.md`），無知識頁變更。
+
+## [2026-11-22] result | P62-D4 老師 stride 檢查
+- 結果卡 `wiki/experiments/20261122_P62-D4_老師stride檢查_結果.md`；P59 固定模型 stride 1024→256 precision .5263→.6419，FP 減少 93.3% 來自 20210609 15RVM 單張（事後拆解）；不可寫成單窗是 UDA 失敗主因；UDA、P63、HNM 未授權。
+- 改寫知識頁：`wiki/concepts/研究問題與未解事項.md`；已覆寫 handoff（`.agents/handoff.md`），無新勘誤。
+
+## [2026-11-22] decision | LFMDA × ctx 零訓練教師稽核首步
+- 新增 `.agents/decisions/20261122_LFMDA_ctx_教師稽核首步_共識.md`，更新 `index.md` 與 `.agents/handoff.md`。
+
+## [2026-11-22] writeback | LFMDA × ctx 首步主比較依使用者指示修訂
+- 補記於 `.agents/decisions/20261122_LFMDA_ctx_教師稽核首步_共識.md`，同步 `.agents/handoff.md`。
+
+## [2026-11-22] prereg | LFMDA × ctx K2／K4 S42 零訓練教師稽核
+- 新增 `.agents/decisions/20261122_LFMDA_ctx_K2K4_S42零訓練教師稽核_事前設計.md`，更新 `index.md` 與 `.agents/handoff.md`。
+
+## [2026-11-22] result | LFMDA × ctx K2／K4 S42 零訓練教師稽核
+- 新增結果卡 `wiki/experiments/20261122_LFMDA_ctx_K2K4_S42零訓練教師稽核_結果.md`，更新 `index.md` 與 `.agents/handoff.md`。
+- 更新 `wiki/models/LFMDA.md`、`wiki/concepts/尺度自適應_Global-Local分割.md` 和 `wiki/concepts/研究問題與未解事項.md`。
+
+## [2026-11-22] prereg | LFMDA × ctx K2／K4 S42 臺灣 target 油格稽核
+- 新增 `.agents/decisions/20261122_LFMDA_ctx_K2K4_S42臺灣target油格稽核_事前設計.md`，更新 `index.md` 與 `.agents/handoff.md`。
+
+## [2026-11-22] result | LFMDA × ctx K2／K4 S42 臺灣 target 油格稽核
+- 新增 `wiki/experiments/20261122_LFMDA_ctx_K2K4_S42臺灣target油格稽核_結果.md`，更新 `index.md` 與 `.agents/handoff.md`。
+- 更新 `wiki/models/LFMDA.md`、`wiki/concepts/尺度自適應_Global-Local分割.md` 與 `wiki/concepts/研究問題與未解事項.md`。

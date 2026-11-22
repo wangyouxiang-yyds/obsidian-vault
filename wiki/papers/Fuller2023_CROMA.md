@@ -36,5 +36,5 @@ validity: current
 ## 與本專案對照
 
 - PANGAEA 以 CROMA-L 光學 encoder 凍結＋UPerNet 評估 MADOS：15 類 mIoU 67.55，**沒有 Oil 單類 IoU**；MADOS 缺 B09，於正規化後補 0。因此現有文獻證據不能直接說明 CROMA 對油汙 IoU 的效果。
-- P54 以 CROMA optical-large（官方 CROMA_large.pt）取代 P53 全球流程的 encoder，並採 PANGAEA 式輸入處理（TRAIN 8 槽 mean/std z-score、B05/B06/B07/B09 正規化後補 0）。實驗卡在 GT_expand `analysis/p54_croma_global_20261113/P54_CARD.md`（DRAFT r2，未 launch；操作狀態見 `.agents/handoff.md`）。
+- P54 以 CROMA optical-large（官方 CROMA_large.pt）取代 P53 全球流程的 encoder，並採 PANGAEA 式輸入處理（TRAIN 8 槽 mean/std z-score、B05/B06/B07/B09 正規化後補 0）。實驗卡在 GT_expand `analysis/p54_croma_global_20261113/P54_CARD.md`（FROZEN r3，已於 2026-11-15 跑完；結果見 [[20261115_P54_CROMA_global_結果]]）。
 - 概念背景：[[self_supervised_pretraining_遙測]]；同類 foundation model 對照：[[Wang2023_SSL4EO-S12]]、[[Szwarcman2026_PrithviEO2]]。

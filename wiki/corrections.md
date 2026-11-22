@@ -4,6 +4,7 @@
 
 | 日期 | 作廢項目 | 所在頁 | 原因 | 決定者 | 狀態（作廢中／已恢復 YYYY-MM-DD） |
 |---|---|---|---|---|---|
+| 2026-11-18 | P57設計草案作為啟動正本的資格 | [草案](../.agents/decisions/20261118_P57_ROI滑窗與GTcentric_共用ROI背景_設計草案.md) | [FROZEN v1正式卡](../.agents/decisions/20261118_P57_ROI滑窗與GTcentric_共用ROI背景_事前設計.md)取代；保留草案與兩輪共識歷史，不改P56 | P57正式卡凍結；使用者已授權訓練 | 作廢中 |
 | 2026-11-11 | 整頁：DADS-SAM 與 SAM decoder 日期快照 | [原頁](../outputs/20261111_DADS-SAM與SAM_decoder嘗試.md) | 已併入 [DADS-SAM](models/DADS-SAM.md) 常青頁 | 使用者（WP3 裁決） | 作廢中 |
 | 2026-11-11 | 整頁：LFMDA 日期快照 | [原頁](../outputs/20261111_LFMDA模型路線.md) | 已併入 [LFMDA](models/LFMDA.md) 常青頁 | 使用者（WP3 裁決） | 作廢中 |
 | 2026-11-11 | 整頁：Prithvi／DeepLabV3 日期快照 | [原頁](../outputs/20261111_Prithvi_DeepLabV3主線.md) | 已併入 [Prithvi_DeepLabV3](models/Prithvi_DeepLabV3.md) 常青頁 | 使用者（WP3 裁決） | 作廢中 |
@@ -50,3 +51,4 @@
 | 2026-11-11 | 凍結卡 `20260711_研究路線重排與OOD_holdout` 的 36 景完整封存終評資格 | [原卡](../.agents/decisions/20260711_研究路線重排與OOD_holdout.md) | P44 VAL 至少用了灣流號 8 景選模，36 景整體不再完整未碰；原卡不改 | 2026-11-10 來源稽核；Codex WP3 登錄 | 作廢中 |
 | 2026-11-11 | 凍結卡 `20261101_P37_臺灣24景補充推論設計` 的未標油拒算及不得合併 24 景 IoU 限制 | [原卡](../.agents/decisions/20261101_P37_臺灣24景補充推論設計.md) | 11-03 使用者改定標註外作背景；僅取代後續評估規則，Lane B 原結果不改；原卡不改 | 使用者（2026-11-03 裁決） | 作廢中 |
 | 2026-11-11 | 整張凍結卡 `20261101_P37_LFMDA_SegFormerB2_sourceonly設計`（v1） | [原卡](../.agents/decisions/20261101_P37_LFMDA_SegFormerB2_sourceonly設計.md) | [v2 凍結卡](../.agents/decisions/20261101_P37_LFMDA_SegFormerB2_sourceonly設計_v2.md)在開跑前明定取代 v1；v1 的 mean/std 與 raw255 範圍有實質錯誤，原卡不改 | P37 設計 v2 裁決（2026-11-01） | 作廢中 |
+| 2026-11-17 | 方向卡稱 TRAIN GT-centric「正例」1,737 張及據此換算 BG 1,737／2,258／2,606 張 | [原卡](../.agents/decisions/20261117_GoM_GTcentric_純隨機背景比例_設計方向.md) | [P56 凍結卡](../.agents/decisions/20261117_P56_GoM_GTcentric_全池隨機背景比例_事前設計.md)稽核：1,737 是 GT-centric 座標總數，其中 1,280 張含有效油、457 張零油；使用者選擇保留全部座標並將 457 張計入固定背景，另加隨機 BG 823／1,207／1,463 張；原卡不改 | P56 開跑前稽核與使用者 2026-11-17 裁決 | 作廢中 |

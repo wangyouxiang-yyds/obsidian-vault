@@ -9,7 +9,19 @@
 
 ## 實驗紀錄
 
+- [LFMDA × ctx K2／K4 S42 臺灣 target 油格稽核結果](wiki/experiments/20261122_LFMDA_ctx_K2K4_S42臺灣target油格稽核_結果.md) — 既有臺灣 target ROI 取樣下的偽油格供應。
+- [LFMDA × ctx K2／K4 S42 零訓練教師稽核結果](wiki/experiments/20261122_LFMDA_ctx_K2K4_S42零訓練教師稽核_結果.md) — 配對偽標籤、資料隔離和 PCD 特徵介面檢查。
 - [20261113_P52_GoM_stratval_macro3_結果](wiki/experiments/20261113_P52_GoM_stratval_macro3_結果.md) — P52 GoM-only 分層 VAL＋macro-3 三 seed 的結果與判定邊界。
+- [20261119_P58_HRDA式監督多解析度_不可判定_結果](wiki/experiments/20261119_P58_HRDA式監督多解析度_不可判定_結果.md) — P58 HRDA 式整包單 seed 對 ctx K2 S42 的 VAL 判定與臺灣描述性對照。
+- [20261119_P59_HRDA式監督多解析度H-B_不可判定_結果](wiki/experiments/20261119_P59_HRDA式監督多解析度H-B_不可判定_結果.md) — P59 HRDA 式 H-B（context 1024）單 seed 對 ctx K4 S42 的 VAL 判定與臺灣描述性對照。
+- [20261122_P62-D4_老師stride檢查_結果](wiki/experiments/20261122_P62-D4_老師stride檢查_結果.md) — P62-D4 不訓練檢查：P59 固定模型改外層 stride，precision 落差主要來自 20210609 15RVM 單張。
+- [20261122_P62-D2_老師偽油錯誤類型_blob_dominant_結果](wiki/experiments/20261122_P62-D2_老師偽油錯誤類型_blob_dominant_結果.md) — P62-D2 不訓練分析：GoM VAL 上 P59 老師 τ 偽油 FP 多離 GT 超過 16 px（整塊誤判為主，僅描述）。
+- [20261122_P62-D1_BN與教師偽標籤稽核_結果](wiki/experiments/20261122_P62-D1_BN與教師偽標籤稽核_結果.md) — P62-D1 不訓練稽核：重估 BN 對臺灣判油面積影響小；P59 教師 τ 偽油 precision .532。
+- [20261122_P62-D0_CE_source-only診斷_不可判定_結果](wiki/experiments/20261122_P62-D0_CE_source-only診斷_不可判定_結果.md) — P62 診斷：CE source-only 冷啟動 2 VE 的 GoM VAL，事前判定不可判定；P63 老師 detail/stride 待決。
+- [20261121_P61_v2_HRDA_UDA_H-A_pilot負向_結果](wiki/experiments/20261121_P61_v2_HRDA_UDA_H-A_pilot負向_結果.md) — P61 v2 H-A（HRDA＋自我訓練 UDA）單 seed 對 P58 H-A S42 的判定與臺灣 transductive 描述。
+- [20261115_P54_CROMA_global_結果](wiki/experiments/20261115_P54_CROMA_global_結果.md) — P54 CROMA-L＋DLV3 接 P53 全球流程單 seed 結果（VE1 後塌縮；大林 worth_more_seeds）。
+- [20261117_P55_seed擴充_三折各3seed_描述性_結果](wiki/experiments/20261117_P55_seed擴充_三折各3seed_描述性_結果.md) — P55 每折補 S43／S44（9 run）的描述性結果，補充折間差與訓練長度。
+- [20261116_P55_GoM_v1三折CV_描述性_結果](wiki/experiments/20261116_P55_GoM_v1三折CV_描述性_結果.md) — P55 GoM v1 大小平衡三折 CV 描述性結果（折間差 .056、最終模型 F3）。
 - [20261115_P53_global_stratval_結果](wiki/experiments/20261115_P53_global_stratval_結果.md) — P53 自然比例全球 baseline＋分層 VAL＋macro-3 三 seed 結果（2/3 塌縮，不可判定）。
 - [20261114_ctx_k2k4_補seed_探索性佐證_結果](wiki/experiments/20261114_ctx_k2k4_補seed_探索性佐證_結果.md) — context k2/k4 補 S43／S44 的結果：探索性 fresh-seed 佐證，15RVM 以外未獲支持。
 - [20261112_ctx_k2k4_v6_pilot_不可判定_結果](wiki/experiments/20261112_ctx_k2k4_v6_pilot_不可判定_結果.md) — 固定倍率 context 單 seed pilot 的結果與判定邊界。
@@ -79,6 +91,23 @@
 
 ## 實驗設計與逐案決策
 
+- [LFMDA × ctx K2／K4 S42 零訓練教師稽核](.agents/decisions/20261122_LFMDA_ctx_K2K4_S42零訓練教師稽核_事前設計.md) — 固定權重配對前向的取樣、隔離與技術判準。
+- [LFMDA × ctx K2／K4 S42 臺灣 target 油格稽核](.agents/decisions/20261122_LFMDA_ctx_K2K4_S42臺灣target油格稽核_事前設計.md) — P49 歷史 target 池的無標註抽樣、降格與頻率判準。
+- [LFMDA × ctx 零訓練教師稽核首步](.agents/decisions/20261122_LFMDA_ctx_教師稽核首步_共識.md) — 技術驗證、資料隔離與配對教師訊號的首步規劃。
+- [HRDA UDA失敗診斷與P63候選設計協商（未收斂）](.agents/decisions/20261122_HRDA_UDA失敗診斷與P63候選設計_Claude×Codex協商_未收斂.md) — Claude×Codex 三輪、方向一致、尚未正式收斂；共同診斷、候選 v2 與停止條件，全部未授權。
+- [P62使用者中止，保留產物、未判定](.agents/decisions/20261122_P62_使用者中止_保留產物_未判定.md) — VE4 中途中止、僅 GoM VAL 描述、CARD §6 未判定；解讀邊界。
+- [P62 HRDA UDA H-B 無 MIC 設計](.agents/decisions/20261121_P62_HRDA_UDA_HB無MIC設計.md) — 預訓練起點、師生同跑、CE、關閉 MIC 的 UDA 單 seed pilot：方法、estimand 與判準（九步驟卡 1–6）。
+- [LFMDA × ctx 研究方向與零訓練教師稽核](.agents/decisions/20261119_LFMDA_ctx_研究方向與教師稽核_共識.md) — 資料隔離、配對教師稽核與續訓設計的協商紀錄。
+- [P60 GoM固定GT與ROI限制背景來源事前設計](.agents/decisions/20261119_P60_GoM固定GT_ROI限制背景來源_事前設計.md) — 新增背景空間來源政策的配對方法、判準與溯源限制。
+- [HNM mixed與all三組方向討論](.agents/decisions/20261119_HNM_mixed與all_三組方向討論_未凍結.md) — 背景來源與配比討論、條件式對照及歸因邊界。
+- [P57使用者裁決關閉配置，HNM方向待議](.agents/decisions/20261118_P57_使用者裁決關閉配置_HNM方向待議.md) — 特定配比配置不再續跑，方法與後續方向的解讀邊界。
+- [P58 HRDA式監督多解析度事前設計](.agents/decisions/20261118_P58_HRDA式監督多解析度_事前設計.md) — HRDA 整包 vs ctx K2 S42 的單 seed pilot：方法、estimand 與數字門檻（九步驟卡 1–6）。
+- [P57停止後失敗檢討與後續原則](.agents/decisions/20261118_P57_停止後失敗檢討與後續原則_共識.md) — 兩輪反駁與撤回、候選機制限制及未定案的後續問題。
+- [P57使用者停止並保留全部產物](.agents/decisions/20261118_P57_使用者停止_保留全部產物.md) — 程序停止證據、部分進度與未完成實驗的解讀邊界。
+- [P57 ROI滑窗與GT-centric共用ROI背景事前設計](.agents/decisions/20261118_P57_ROI滑窗與GTcentric_共用ROI背景_事前設計.md) — 固定背景的含油patch政策比較、方法與判讀邊界。
+- [P57 ROI滑窗與GT-centric共用ROI背景設計草案](.agents/decisions/20261118_P57_ROI滑窗與GTcentric_共用ROI背景_設計草案.md) — 已由正式卡取代作啟動正本；保留兩輪協商歷史。
+- [P56 GoM GT-centric 全池隨機背景比例事前設計](.agents/decisions/20261117_P56_GoM_GTcentric_全池隨機背景比例_事前設計.md) — 三組背景比例的凍結方法、評估與數字判準。
+- [GoM GT-centric 純隨機背景比例設計方向](.agents/decisions/20261117_GoM_GTcentric_純隨機背景比例_設計方向.md) — 三組純隨機背景比例的首輪探索方向與待凍結事項。
 - [狀態檔拆分：現況快照與封存](.agents/decisions/20261114_狀態檔拆分_現況快照與封存.md) — handoff／現況檔改可覆寫主題快照、歷史封存；C1–C6 與遷移驗證；未執行。
 - [Stage 1 自動找框 pilot 方向共識](.agents/decisions/20261113_Stage1自動找框pilot方向共識.md) — 雙尺度找框、ROI 串接與觀察指標的 Codex×Claude 方法規畫。
 - [光學油污 Stage 1 自動 ROI 方法方向](.agents/decisions/20261112_光學油污Stage1自動ROI方法方向.md) — 自動候選框與現有分割器串接的方向性方法協商。

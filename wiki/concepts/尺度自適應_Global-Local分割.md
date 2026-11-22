@@ -84,6 +84,15 @@ Context k×256 → resize256 → shared Prithvi ─→ F_context → ROI ─┘
 
 - 2026-11-14 證據（補 seed S43／S44）：K2、K4 的 d_m 均值 +.035／+.032，判「探索性 fresh-seed 佐證」（探索性、同一 VAL 選模並評分、非 held-out）；large bin 排除 15RVM 後增益不明顯（d_Lx +.027／+.008），可能有小幅 medium 代價；採用閘門 1 仍未確認，閘門 2（oracle-k）尚未做。詳見 [[20261114_ctx_k2k4_補seed_探索性佐證_結果]]。
 
+- 2026-11-19 證據（P58，HRDA 式整包 H-A：context 512→256＋detail 256、逐類 sigmoid scale attention 融合、0.9 fused＋0.1 detail loss；單 seed S42，vs ctx K2 S42）：預註冊 VAL 判定「不可判定」。macro-3 .3743 vs .3763（Δ −.002）；小 −.044、中 +.080、大 −.043、大 bin 排除 15RVM +.005，等於以小、大 bin 換中 bin。detail crop 內平均 attention 由 .32（VE1）降至約 .09（VE5 起），多數像素依賴 LR context 分支。臺灣（描述性）其他 22 張 IoU .278，在 K2 三 seed 範圍內（K2 S42 .211 為最弱 seed；K2 均值 .261、sd .044，差 +.017 < 1 sd）；大林 2 張 .312。採用閘門 1 仍未確認；補 seed、H-B／H-C、UDA 未授權。詳見 [[20261119_P58_HRDA式監督多解析度_不可判定_結果]]。
+
+- 2026-11-19 證據（P59，HRDA 式整包 H-B：context 1024→×0.25→256＋detail 256，幾何同 ctx K4，其餘同 P58；單 seed S42，主對照 ctx K4 S42）：預註冊 VAL 判定「不可判定」，early stop 於 VE21、best VE13。macro-3 .3353 vs .3733（Δ −.038，未達 −.05 負向門檻）；小 −.033、中 −.043、大 −.038、大 bin 排除 15RVM −.002，無 collapse。VAL 各 VE 間劇烈擺盪（高 large IoU 的 VE 小 bin 近 0，pred:gt .67–1.73）；detail crop 內 attention 由 .25（VE1）降到約 .10–.14，與 P58 同型，多數像素依賴 context 分支。對 P58（描述）：macro-3 −.039、中 −.103、大 +.014、排除 15RVM 大 bin +.025。臺灣（描述性）大林 .678（K4 S42 .705；P58 的大林崩塌 .312 未重現）、其他 22 張 .253（K4 .268、P58 .278）。H-A 與 H-B 兩個 context 幾何都未在 VAL 勝過對應的 ctx 對照，detail 分支使用偏低；採用閘門 1 對 HRDA 整包仍未確認，不宣稱效果。H-C、補 seed、UDA 未授權。詳見 [[20261119_P59_HRDA式監督多解析度H-B_不可判定_結果]]。
+
+- 2026-11-21 證據（P61 v2 H-A，HRDA 幾何同 P58 H-A＋DAFormer/MIC 式自我訓練，student 與 EMA teacher 由 P58 H-A best 暖啟動；臺灣 24 張影像 transductive；單 seed S42，對 P58 H-A S42）：CARD §6 判 pilot_negative。GoM VAL macro-3 .356 vs .374（Δ −.018）；臺灣其他 22 張 .006 vs .278（Δ −.272）、大林 .084 vs .312，recall .93–1.00 但 pred/gt 152（其他 22 張）／11.9（大林），為目標域大面積誤報（約 27% 像素判油，真實約 .004），偽標籤油比例由 .015（VE1）單調升至 .318（VE21）。這是自我訓練對此幾何的結果，不是 HRDA 幾何本身的新證據；H-B 暫停、補 seed、H-C 未授權。詳見 [[20261121_P61_v2_HRDA_UDA_H-A_pilot負向_結果]]。
+
+- 2026-11-22 教師訊號稽核：K2、K4 S42 在同一批 P53 非 GoM VAL 24 景中位 ROI patch 都能產生 τ=.9 偽標籤。套用 LFMDA 的 PCD 標籤縮放後，每組 1,536 格各只有 2 格油。兩組的融合路徑特徵皆為 256 通道，現有 P49 原型介面要 1024 通道。教師排序及學生訓練效益仍未判定。詳見 [[20261122_LFMDA_ctx_K2K4_S42零訓練教師稽核_結果]]。
+- P49 歷史臺灣 target 池的 512 個同窗、無標註 patch 結果中，K2、K4 S42 各有 7 窗及 9 窗至少含一個偽油格。K2 的總格數較多（42 對 13），兩組都低於事前的含偽油格窗頻率基準。數字限於固定 checkpoint 與既有 ROI 取樣。依據 [[20261122_LFMDA_ctx_K2K4_S42臺灣target油格稽核_結果]]。
+
 ## 主要風險
 
 - 大倍率降採樣會消除細長、低對比油膜，因此 context-only 不可作主架構。
@@ -103,3 +112,8 @@ Context k×256 → resize256 → shared Prithvi ─→ F_context → ROI ─┘
 
 - 2026-11-12｜新增「本專案實測狀態」，記 fixed k2/k4 pilot 不可判定｜依據 [[20261112_ctx_k2k4_v6_pilot_不可判定_結果]]
 - 2026-11-14｜「本專案實測狀態」追加補 seed 證據行｜依據 [[20261114_ctx_k2k4_補seed_探索性佐證_結果]]
+- 2026-11-19｜「本專案實測狀態」追加 P58（HRDA 式整包）單 seed 結果：不可判定，閘門 1 仍未確認｜依據 [[20261119_P58_HRDA式監督多解析度_不可判定_結果]]
+- 2026-11-19｜「本專案實測狀態」追加 P59（HRDA 式 H-B，context 1024）單 seed 結果：不可判定，H-A／H-B 皆未勝過對應 ctx 對照｜依據 [[20261119_P59_HRDA式監督多解析度H-B_不可判定_結果]]
+- 2026-11-21｜「本專案實測狀態」追加 P61 v2 H-A（HRDA＋自我訓練 UDA）單 seed 結果：pilot 負向，目標域誤報｜依據 [[20261121_P61_v2_HRDA_UDA_H-A_pilot負向_結果]]
+- 2026-11-22｜補固定倍率模型作為教師的偽標籤格支持及 PCD 介面限制｜依據 [[20261122_LFMDA_ctx_K2K4_S42零訓練教師稽核_結果]]
+- 2026-11-22｜補固定倍率教師在臺灣 target ROI 池的偽油格分布｜依據 [[20261122_LFMDA_ctx_K2K4_S42臺灣target油格稽核_結果]]

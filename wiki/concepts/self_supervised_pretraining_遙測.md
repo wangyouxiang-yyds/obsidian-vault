@@ -48,6 +48,8 @@ MAE/data2vec 之所以無法套用在 CNN，是因為卷積運算需要連續、
 
 **重要提醒（來自 SSL4EO-S12 論文的反例）**：預訓練+fine-tune 並非「全面碾壓」無預訓練——OSCD 變化偵測任務中，SSL4EO-S12 預訓練的 precision 反而是四組最低（因類別嚴重不平衡，rand.init 的高 precision 只是「什麼都不判」的假象）。評估預訓練效益時，必須看具體指標與資料集的類別分布特性，不能只看單一總分。
 
+**本專案的 CROMA 實測（P54，2026-11-15）**：把 P53 全球流程的 encoder 換成 CROMA optical-large（PANGAEA 式輸入、缺 B05/B06/B07/B09 補 0）＋DeepLabV3，單 seed 42；訓練 VE1 後塌縮（VE2–VE9 VAL 全 0），臺灣評估用 VE1 checkpoint：大林 .5975（對 P53 S42 .2971，worth_more_seeds）、其他 22 張 .094（對 .199，indistinguishable）。單 seed 只能判是否值得補 seed，尚不能說 foundation encoder 在本任務有穩定增益。來源：[[20261115_P54_CROMA_global_結果]]。
+
 **目前已確認的研究缺口**：截至本會話的文獻調查（含閱讀 2025 回顧文獻 remotesensing-17-03681），尚無任何遙測專屬 SSL/foundation model（SSL4EO-S12、Prithvi、SatMAE、RingMo 等）被應用在**光學**海面油汙偵測上；既有相關工作僅限於高光譜、同域內自監督（Duan et al. 2021/2022、Kang et al. 2023 SSTNet），SAM 則僅作為 SAR 影像的標註加速工具。若本專案嘗試將 SSL 預訓練引入光學油汙分割，具有一定新穎性。
 
 ## 相關頁面
@@ -61,3 +63,4 @@ MAE/data2vec 之所以無法套用在 CNN，是因為卷積運算需要連續、
 ## 變更紀錄
 
 - 2026-11-13：相關頁面新增 CROMA；正文無新證據（尚無 CROMA 在本專案的結果），未改寫。依據 [[Fuller2023_CROMA]]。
+- 2026-11-15｜應用節補 P54 CROMA 單 seed 實測（塌縮、大林 worth_more_seeds）；原「尚無 CROMA 結果」不再適用｜依據 [[20261115_P54_CROMA_global_結果]]
