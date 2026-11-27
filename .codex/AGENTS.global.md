@@ -10,7 +10,7 @@ For work under the oil-spill research repositories or Obsidian vault:
 Available custom agents:
 - code-reviewer: explicit read-only reviews.
 - obsidian-vault-manager: vault search and writes.
-- (antigravity-consultant: DISABLED 2026-09-17 by user decision. Do not dispatch. Adapter renamed *.toml.disabled-20260917; revival procedure in institution 10_model_dispatch.md.)
+- antigravity-consultant: bridge to Antigravity (agy) for tri-party ideation/consensus (2026-11-24 to 2026-12-24 trial) and read-only consultations. See institution 10_model_dispatch.md.
 - paper-extractor: fact-only literature extraction.
 
-Claude Code and Codex are peer primary harnesses. Never block reversible work solely because the other harness is unavailable. Never claim consensus from an unavailable harness. Kill/launch, deletion, commit/push, publication, and irreversible dataset/method changes require explicit user authorization.
+During the 2026-11-24 to 2026-12-24 trial, Claude Code, Codex, and Antigravity (agy) are peer primary harnesses (converge all three on major decisions/ideation; agy uses Neon XHigh first, then Claude Opus 5.5 High on quota exhaustion). Never block reversible work solely because another harness is unavailable. Never claim consensus from an unavailable harness. Kill/launch, deletion, commit/push, publication, and irreversible dataset/method changes require explicit user authorization.

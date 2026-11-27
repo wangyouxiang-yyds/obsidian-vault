@@ -9,10 +9,18 @@
 
 ## 實驗紀錄
 
+- [P66 GT-centric K4 S42 結果](wiki/experiments/20261123_P66_GTcentric_K4低於歷史容忍_結果.md) — GoM 歷史容忍判定、誤報診斷及臺灣影像推論收據。
 - [LFMDA × ctx K2／K4 S42 臺灣 target 油格稽核結果](wiki/experiments/20261122_LFMDA_ctx_K2K4_S42臺灣target油格稽核_結果.md) — 既有臺灣 target ROI 取樣下的偽油格供應。
 - [LFMDA × ctx K2／K4 S42 零訓練教師稽核結果](wiki/experiments/20261122_LFMDA_ctx_K2K4_S42零訓練教師稽核_結果.md) — 配對偽標籤、資料隔離和 PCD 特徵介面檢查。
 - [20261113_P52_GoM_stratval_macro3_結果](wiki/experiments/20261113_P52_GoM_stratval_macro3_結果.md) — P52 GoM-only 分層 VAL＋macro-3 三 seed 的結果與判定邊界。
 - [20261119_P58_HRDA式監督多解析度_不可判定_結果](wiki/experiments/20261119_P58_HRDA式監督多解析度_不可判定_結果.md) — P58 HRDA 式整包單 seed 對 ctx K2 S42 的 VAL 判定與臺灣描述性對照。
+- [20261124_P70_HRDA式滑窗取樣_事前設計](wiki/experiments/20261124_P70_HRDA式滑窗取樣_事前設計.md) — P70 事前設計與結果：HRDA 式 H-B 只改訓練取樣為推論格全組合滑窗，單 seed 判 inconclusive。
+- [20261127_P71補seed_S43_S44_inconclusive_結果](wiki/experiments/20261127_P71補seed_S43_S44_inconclusive_結果.md) — P71 補 seed S43／S44 vs P70 同 seed，判 inconclusive。
+- [20261126_P71_GTcentric_LR窗置中_pilot負向_結果](wiki/experiments/20261126_P71_GTcentric_LR窗置中_pilot負向_結果.md) — P71 HRDA H-B 訓練 LR 窗改 GT 置中清單政策，單 seed 對 P70 S42 判 pilot 負向（不可歸因置中本身）。
+- [20261125_P70補seed_S43_S44_事前設計](wiki/experiments/20261125_P70補seed_S43_S44_事前設計.md) — P70 補 seed S43／S44 事前設計與結果（探索性、主分類只用新 seed vs P59 S42；11-26 完成，判 inconclusive）。
+- [20261126_P72_HRDA_HA512滑窗三seed_vs_P70_事前設計](wiki/experiments/20261126_P72_HRDA_HA512滑窗三seed_vs_P70_事前設計.md) — P72 HRDA H-A（context 512）沿用 P70 滑窗，三 seed vs P70 H-B 1024；FROZEN v1，事前設計，11-27 16:22 已自動接跑。
+- [20261127_P73_H1-A-v3_ctxK4共享LR窗_S42_事前設計](wiki/experiments/20261127_P73_H1-A-v3_ctxK4共享LR窗_S42_事前設計.md) — P73（H1-A-v3，ctx K4 特徵融合＋共享 LR 窗）S42 單 seed pilot 事前設計；FROZEN v1，已完成。
+- [20261127_P73_H1-A-v3_ctxK4共享LR窗_S42_結果](wiki/experiments/20261127_P73_H1-A-v3_ctxK4共享LR窗_S42_結果.md) — P73 S42 結果：品質在容忍內、推論成本約 K4 的 .529 倍，分類值得考慮補 seed（非方法支持）。
 - [20261119_P59_HRDA式監督多解析度H-B_不可判定_結果](wiki/experiments/20261119_P59_HRDA式監督多解析度H-B_不可判定_結果.md) — P59 HRDA 式 H-B（context 1024）單 seed 對 ctx K4 S42 的 VAL 判定與臺灣描述性對照。
 - [20261122_P62-D4_老師stride檢查_結果](wiki/experiments/20261122_P62-D4_老師stride檢查_結果.md) — P62-D4 不訓練檢查：P59 固定模型改外層 stride，precision 落差主要來自 20210609 15RVM 單張。
 - [20261122_P62-D2_老師偽油錯誤類型_blob_dominant_結果](wiki/experiments/20261122_P62-D2_老師偽油錯誤類型_blob_dominant_結果.md) — P62-D2 不訓練分析：GoM VAL 上 P59 老師 τ 偽油 FP 多離 GT 超過 16 px（整塊誤判為主，僅描述）。
@@ -91,6 +99,21 @@
 
 ## 實驗設計與逐案決策
 
+- [HRDA 與 ctx K4 融合架構可行性與前置閘門（三方共識）](.agents/decisions/20261125_HRDA與ctxK4融合架構可行性與前置閘門_三方共識.md) — 特徵層融合候選與零訓練前置驗證。H1 整景配對幾何見[勘誤](wiki/corrections.md)。
+- [P71 補 seed S43／S44：授權與啟動紀錄](.agents/decisions/20261126_P71補seed_S43_S44_啟動.md) — 使用者裁決的探索性延伸，與 P70 做同 seed 配對比較。
+- [P71 HRDA 式 GT 置中 LR 窗（事前設計，FROZEN v1）](.agents/decisions/20261125_P71_HRDA式GTcentric_LR窗置中_事前設計.md) — P70 H-B 只改訓練 LR 1024 窗為以油元件置中，單 seed S42 vs P70 S42。
+- [GT-centric HRDA 路線 1b 的 LR 窗定位（1b-M，三方共識）](.agents/decisions/20261125_GTcentric_HRDA路線1bM_LR窗定位_三方共識.md) — Claude×Codex×agy 四輪收斂：群組錨定 5 對角位置、背景 pair 層級 sha256 對齊 P70、階段 A 硬閘門 G1–G5（非凍結卡、階段 A 待授權、未授權 GPU）。
+- [GT-centric HRDA 設計方向與前置閘門（三方共識）](.agents/decisions/20261124_GTcentric_HRDA設計方向與前置閘門_三方共識.md) — Antigravity×Claude×Codex 三輪收斂：GT-centric 套入 HRDA 之三路線、四紅線、事前背景規則與零訓練稽核／推論診斷閘門（非凍結卡、未授權訓練）。
+- [三方對等 Harness 試行：Antigravity 納入 Primary](.agents/decisions/20261124_三方對等Harness試行_agy納入Primary.md) — 2026-11-24～12-24 一個月三方對等試行、agy 模型優先序（Neon XHigh→Opus 5.5 High）與三方收斂規則。
+- [P68 固定 context 與 HRDA 式整包尺度配對事前設計](.agents/decisions/20261123_P68_HRDA式與固定context尺度配對_事前設計.md) — 比較 context 範圍與使用方式的配對、尺寸分層及判讀規則。
+- [P66 GT-centric 原窗與 K4 單組事前設計](.agents/decisions/20261123_P66_GTcentric1737_K4單組_事前設計.md) — K4 S42 名冊、歷史參照、GoM 判準與臺灣影像推論範圍。
+- [P65 GT-centric 原窗與 K1／K4 事前設計](.agents/decisions/20261123_P65_GTcentric1737_K1K4_事前設計.md) — 名冊、標籤口徑、GoM 比較與臺灣影像推論範圍。
+- [GT-centric K4 優先方向修訂](.agents/decisions/20261122_GTcentric_K4優先方向修訂.md) — K1／K4 配對小試、整包歸因與資料稽核條件。
+- [GT-centric 取窗與 local/context 雙分支方向討論](.agents/decisions/20261122_GTcentric_local_context雙分支方向討論.md) — 固定訓練窗清單的 K1／K2 比較、歸因範圍與資料稽核條件。
+- [P67 LFMDA 全自然比例 Stage 1 事前設計與共識](.agents/decisions/20261123_P67_LFMDA自然比例_事前設計.md) — SegFormer 學生＋固定 P52 S42 老師、CTRL／PCD 各一 run 的 Stage 1 設計、判讀與 Claude×Codex 三輪共識；已於 11-23 停止、執行無效（事前卡見 [[20261123_P67_LFMDA_自然比例_Stage1_事前設計]]）。
+- [P64 LFMDA Stage 1 ctx學生 事前設計與結果](wiki/experiments/20261122_P64_LFMDA_ctx學生_Stage1_事前設計.md) — K2／K4 × CTRL／PCD 單 seed pilot：事前卡與結案判定（K2 不可判定、K4 pilot 負向）。
+- [P64 LFMDA Stage 2 ctx學生 事前設計與共識（DRAFT）](.agents/decisions/20261122_P64_LFMDA_ctx學生_Stage2_事前設計.md) — 自訓練＋SAM LRH 的 6 run（K2／K4 × A／B／C）設計、判讀與 Claude×Codex 六輪共識；未凍結、未開跑。
+- [P64 LFMDA Stage 1 ctx學生 事前設計與共識](.agents/decisions/20261122_P64_LFMDA_ctx學生_Stage1_事前設計.md) — K2／K4 × CTRL／PCD 單 seed pilot 設計、判讀規則與 Claude×Codex 四輪共識；正式訓練未授權（卡全文見 wiki/experiments 同名頁）。
 - [LFMDA × ctx K2／K4 S42 零訓練教師稽核](.agents/decisions/20261122_LFMDA_ctx_K2K4_S42零訓練教師稽核_事前設計.md) — 固定權重配對前向的取樣、隔離與技術判準。
 - [LFMDA × ctx K2／K4 S42 臺灣 target 油格稽核](.agents/decisions/20261122_LFMDA_ctx_K2K4_S42臺灣target油格稽核_事前設計.md) — P49 歷史 target 池的無標註抽樣、降格與頻率判準。
 - [LFMDA × ctx 零訓練教師稽核首步](.agents/decisions/20261122_LFMDA_ctx_教師稽核首步_共識.md) — 技術驗證、資料隔離與配對教師訊號的首步規劃。
@@ -283,6 +306,7 @@
 
 ## 分析輸出
 
+- [lint 2026-11-27](outputs/lint_20261127.md) — 首次雙週健檢：已修項、勘誤表作廢中 49 列、待使用者裁決清單。
 - [20261111_AI協作Harness現況快照](outputs/20261111_AI協作Harness現況快照.md) — Claude／Codex 雙入口與現行容器狀態架構快照。
 - [20261111_GT-centric階段結果快照](outputs/20261111_GT-centric階段結果快照.md) — 轉向 ROI 前的代表性結果與不可比口徑。
 - [20260711_AI協作Harness現況快照](outputs/20260711_AI協作Harness現況快照.md) — 分析與背景資料。

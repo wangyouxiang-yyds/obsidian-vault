@@ -1071,3 +1071,175 @@
 ## [2026-11-22] result | LFMDA × ctx K2／K4 S42 臺灣 target 油格稽核
 - 新增 `wiki/experiments/20261122_LFMDA_ctx_K2K4_S42臺灣target油格稽核_結果.md`，更新 `index.md` 與 `.agents/handoff.md`。
 - 更新 `wiki/models/LFMDA.md`、`wiki/concepts/尺度自適應_Global-Local分割.md` 與 `wiki/concepts/研究問題與未解事項.md`。
+
+## [2026-11-22] infra | 新 NAS 歸類完成（05_organize_nas.sh）
+- 新 NAS `/mnt/Oil_new_nas/alanyh/` 已歸類（索引 `README.md`）：`local_dataset_copy_20261120/`→`dataset_copies/local_20261120/`、`old_nas_alanyh_backup_snapshot/`→`archive/old_nas_snapshot_20261120/`；快照內 9 個重複結果夾（95.6G）已刪；歸類後檔數核對無缺漏；舊 NAS 未動。
+- 更新 `.agents/handoff.md`（新 NAS 條：新路徑、歸類結果、key model 比對改為「使用者表示已跑，輸出未經 agent 核對」）。
+
+## [2026-11-22] decision | P64 LFMDA Stage 1（ctx K2／K4 學生）事前設計凍結與 Claude×Codex 四輪共識
+- 新增 `.agents/decisions/20261122_P64_LFMDA_ctx學生_Stage1_事前設計.md`（共識紀錄）與 `wiki/experiments/20261122_P64_LFMDA_ctx學生_Stage1_事前設計.md`（事前卡）；repo commit ef86ce2，R4 ACCEPT、BLOCKING []；正式訓練未授權、未啟動，無成效數字。
+- 改寫 `wiki/concepts/研究問題與未解事項.md`；已加 index 一行並覆寫 handoff（`.agents/handoff.md`）。
+
+## [2026-11-22] experiment | P64 LFMDA Stage 1（ctx K2／K4 學生）啟動
+- 使用者授權後 17:43:30 啟動 `launch.sh`（launch commit b328f14，本地未 push）：K2 CTRL → K2 PCD → K4 CTRL → K4 PCD（S42，各 40,000 步）接臺灣預測（只讀影像），預估約 15 小時；不含 Stage 2，不開臺灣 GT、不評分；無成效結果。
+- 已補 decision record「啟動紀錄」（`.agents/decisions/20261122_P64_LFMDA_ctx學生_Stage1_事前設計.md`）、覆寫 handoff（`.agents/handoff.md`）、更新 `wiki/concepts/研究問題與未解事項.md`；事前卡只改 frontmatter status。
+
+## [2026-11-22] decision | P64 Stage 2（自訓練＋SAM LRH）設計 Claude×Codex 六輪收斂，DRAFT 未凍結
+- 新增 `.agents/decisions/20261122_P64_LFMDA_ctx學生_Stage2_事前設計.md`（R6 ACCEPT、BLOCKING []，限設計與讀碼層級；repo CARD_S2.md、程式 commit f8628ba）；GPU preflight 與 smoke 未執行，未凍結、未開跑，無成效數字、臺灣 GT 未開。
+- 已加 index 一行、覆寫 handoff（`.agents/handoff.md`）、更新 `wiki/concepts/研究問題與未解事項.md`。
+
+## [2026-11-22] decision | GT-centric local/context 雙分支方向討論
+- 新增 `.agents/decisions/20261122_GTcentric_local_context雙分支方向討論.md`，更新 `index.md` 與 `.agents/handoff.md`。
+
+## [2026-11-22] decision | GT-centric K4 優先方向修訂
+- 新增 `.agents/decisions/20261122_GTcentric_K4優先方向修訂.md`，更新 `index.md` 與 `.agents/handoff.md`。
+
+## [2026-11-23] result | P64 Stage 1 完成並評分（K2 不可判定、K4 pilot 負向）
+- 四個 run EXIT=0（08:48:07）；臺灣 GT 經使用者授權後以凍結函式評分（commit 109285a）：K2 ΔAll24 +.098（Δ其他22 −.073）、K4 ΔAll24 −.147；PCD 未顯示改善。Stage 2 仍 DRAFT、未 launch，且不再對 Stage 1 成效盲。
+- 結案補記於 `wiki/experiments/20261122_P64_LFMDA_ctx學生_Stage1_事前設計.md`；改寫 `wiki/concepts/研究問題與未解事項.md`、`wiki/models/LFMDA.md`；補記 `.agents/decisions/20261122_P64_LFMDA_ctx學生_Stage2_事前設計.md`；已覆寫 handoff（`.agents/handoff.md`）。
+
+## [2026-11-23] prereg | P65 GT-centric 原窗與 K1／K4 事前設計
+- 新增 `.agents/decisions/20261123_P65_GTcentric1737_K1K4_事前設計.md`，更新 `index.md` 與 `.agents/handoff.md`。
+
+## [2026-11-23] experiment | P65 GT-centric K1／K4 正式啟動
+- 09:52:54 Asia/Taipei 啟動，launch commit `350f2cb`。事前卡 `.agents/decisions/20261123_P65_GTcentric1737_K1K4_事前設計.md`，執行紀錄 `/home/alanyh/oil_dataset/new/_p65_gtcentric_ctx_k4_20261123/pipeline.log`。
+- 已更新 `.agents/handoff.md` 的執行狀態與授權範圍。
+
+## [2026-11-23] experiment | P65 依使用者範圍修正中止
+- 使用者指定先做 K4 單組。P65 K1 約 4,400 步時以 Ctrl-C 中止，K4 未開始，無正式配對結果或臺灣推論。
+- 中斷紀錄留在 `/home/alanyh/oil_dataset/new/_p65_gtcentric_ctx_k4_20261123/train_K1.log`。更新 `.agents/handoff.md`，K4 單組另立 P66。
+
+## [2026-11-23] prereg | P66 GT-centric 原窗與 K4 單組事前設計
+- 新增 `.agents/decisions/20261123_P66_GTcentric1737_K4單組_事前設計.md`，更新 `index.md` 與 `.agents/handoff.md`。
+
+## [2026-11-23] experiment | P66 GT-centric K4 單組正式啟動
+- Runner 於 10:11:10 Asia/Taipei 啟動，launch commit `9c16031`。事前卡 `.agents/decisions/20261123_P66_GTcentric1737_K4單組_事前設計.md`，執行紀錄 `/home/alanyh/oil_dataset/new/_p66_gtcentric_k4_20261123/pipeline.log`。
+- 已更新 `.agents/handoff.md` 的執行狀態與授權範圍。
+
+## [2026-11-23] experiment | 依使用者授權清理 P65 中斷的 K1 本機產物
+- 10:14:35 Asia/Taipei 刪除 `train_K1_S42/` 與 `train_K1.log`，共 23 項、約 2.34 GiB。收據 `/home/alanyh/oil_dataset/new/_p65_gtcentric_ctx_k4_20261123/K1_DELETION_20261123.json`。
+- 保留原 `pipeline.log`、凍結卡與遠端 W&B。P66 清理前後驗證均為 PASS，已更新 `.agents/handoff.md`。
+
+## [2026-11-23] result | P66 GT-centric K4 S42 結案
+- 新增 `wiki/experiments/20261123_P66_GTcentric_K4低於歷史容忍_結果.md`，更新 `index.md` 與 `.agents/handoff.md`。
+- 改寫 `wiki/concepts/尺度自適應_Global-Local分割.md`、`wiki/concepts/背景比例研究線.md`、`wiki/concepts/研究問題與未解事項.md`。
+
+## [2026-11-23] decision | P67 LFMDA 全自然比例 Stage 1 事前設計凍結並啟動
+- 新增 `.agents/decisions/20261123_P67_LFMDA自然比例_事前設計.md` 與 `wiki/experiments/20261123_P67_LFMDA_自然比例_Stage1_事前設計.md`（status running）；Codex 三輪 R3 ACCEPT、BLOCKING []；2026-11-23 16:28:47 啟動（launch commit 664152f），CTRL→PCD→臺灣影像預測約 6 小時。
+- 無成效結果、臺灣 GT 評分未授權；已加 index 一行並覆寫 handoff（`.agents/handoff.md`），無知識頁變更。
+
+## [2026-11-23] experiment | P67 使用者停止、執行無效
+- 20:41:57 SIGTERM：CTRL 完成 40,000 步但 GoM VAL 全判背景（collapse，W&B 49zberqg）；PCD 停在約 29,200 步、無 final.pt（W&B hnbeijgx）；依卡 §7 第 1 條執行無效，未開臺灣 GT、無臺灣預測；根因未確認，不可推論自然比例架構不行。
+- 已補 `wiki/experiments/20261123_P67_LFMDA_自然比例_Stage1_事前設計.md` 執行結果段與 `.agents/decisions/20261123_P67_LFMDA自然比例_事前設計.md` 補記、覆寫 handoff（`.agents/handoff.md`），無知識頁變更。
+
+## [2026-11-23] experiment | P68 固定 context 與 HRDA 式尺度配對啟動
+- 事前卡 `.agents/decisions/20261123_P68_HRDA式與固定context尺度配對_事前設計.md` 已建立並加到 `index.md`。
+- `.agents/handoff.md` 更新啟動狀態，收據見 `/home/alanyh/oil_dataset/new/_p68_hrda_scale_seedext_20261123/launch.log`。
+
+## [2026-11-23] experiment | P68 smoke 通過並開始 H-A S43 正式訓練
+- 正式開訓時間及 PID 已記在 `.agents/handoff.md`，收據見 `/home/alanyh/oil_dataset/new/_p68_hrda_scale_seedext_20261123/launch.log`。
+
+## [2026-11-24] harness | 啟動一個月三方對等 Harness 試行（Claude Code × Codex × Antigravity）
+- 使用者拍板 `2026-11-24`～`2026-12-24` 開放 agy 為對等 primary；討論／共識優先 Neon XHigh，額度用完切 Claude Opus 5.5 High，並走三方收斂。
+- 已更新 institution 正本（README/00/10/20/40/50/commit-msg/agy_GEMINI）、vault `consensus.md`／`handoff.md` 與 `antigravity-consultant`／Codex global adapters；決策卡見 `.agents/decisions/20261124_三方對等Harness試行_agy納入Primary.md`。
+- Break-glass 註記：本次 vault 寫入由 agy 依使用者明示指令直接執行（agy 尚無 parity-audited `obsidian-vault-manager` adapter）。
+
+## [2026-11-24] experiment | P70 HRDA 式滑窗取樣事前設計與啟動
+- 新增 `wiki/experiments/20261124_P70_HRDA式滑窗取樣_事前設計.md`（status running，無結果；repo 卡凍結 c3792cc），21:40:32 啟動、正式訓練 21:41:52 開始；已加 index 一行並覆寫 `.agents/handoff.md`。
+- 補 `wiki/concepts/尺度自適應_Global-Local分割.md` 取樣事實（source 端 HR 本為滑窗、僅 context 隨機），不含結果結論。
+
+## [2026-11-24] decision | GT-centric HRDA 設計方向與前置閘門（三方共識，首案試行收斂）
+- Antigravity（Neon XHigh 主持）× Claude Code（Opus 5/high, session `0c472e9f-ed31-456d-b0b0-5654b5de49c5`）× Codex（`gpt-6-sol`/high, session `01a20dea-54af-7492-b724-67ddc1b86d74`）三輪收斂（三方 `ACCEPT`/`BLOCKING: []`）：提出 LR 層級 GT 篩選＋7×7 HR 滑窗＋事前鎖定全 1024 零油背景等三路線、四紅線與零訓練 CPU 稽核／等 P70＋探索性推論診斷閘門；非凍結卡、未授權 GPU／訓練。
+- 決策檔 `.agents/decisions/20261124_GTcentric_HRDA設計方向與前置閘門_三方共識.md`、已加 `index.md` 並回寫 `oil_spill_project_status.md` 0-34；Break-glass 註記：agy 尚無 parity-audited `obsidian-vault-manager` adapter，依 `consensus.md` 第 9 條直接寫入並記錄原因。
+
+## [2026-11-25] result | P70 HRDA 式滑窗取樣結案（inconclusive，單 seed）
+- 於 `wiki/experiments/20261124_P70_HRDA式滑窗取樣_事前設計.md` 加 §6 結果並改 status completed（W&B ssgcam55）；判定檔見該卡。
+- 改寫 `wiki/concepts/尺度自適應_Global-Local分割.md`（補 P70 結果、更正「啟動中」）；index 摘要同步；覆寫 `.agents/handoff.md`（P70 已結案、GPU 無 P70 程序；P68 process 不存在標註待釐清）。
+
+## [2026-11-25] result | P70 大林 attention 探索性診斷（假設否定）
+- 於 `wiki/experiments/20261124_P70_HRDA式滑窗取樣_事前設計.md` 附 §7（使用者 11-25 同意；非凍結卡、無判定）：P70 大林內部漏判來自 LR 分支本身判背景，非融合偏向 HR。
+- 改寫 `wiki/concepts/尺度自適應_Global-Local分割.md` P70 條與變更紀錄；更新 `.agents/handoff.md` P70 條。
+
+## [2026-11-25] result | P70 大林逐 LR 窗拆解（探索性）
+- 於 `wiki/experiments/20261124_P70_HRDA式滑窗取樣_事前設計.md` 附 §7.1（使用者 11-25 同意）：P70 LR 分支在 1024 窗內油佔比約 >20% 時判背景、P59 不會；原因未查。
+- 更新 `.agents/handoff.md` P70 條；概念頁未動。
+
+## [2026-11-25] result | P70 GoM TRAIN context 油佔比稽核（探索性）
+- 於 `wiki/experiments/20261124_P70_HRDA式滑窗取樣_事前設計.md` 附 §7.2（使用者 11-25 同意）：P70 訓練時看到高油佔比 context 的比例約為 P59 的 1.4 倍（≥.20：.25% vs .17%），「訓練很少見高油佔比 context」假設否定；原因仍未查。
+- 更新 `.agents/handoff.md` P70 條；概念頁未動。
+
+## [2026-11-25] result | P70 高油佔比 context 不同窗數稽核（探索性）
+- 於 `wiki/experiments/20261124_P70_HRDA式滑窗取樣_事前設計.md` 附 §7.3（使用者 11-25 同意）：P70 高油 context（≥.20）不同窗 67（4 景）、每窗重複約 39 次；P59 預期不同窗 758、重複約 1.35；多樣性不足候選相符但非因果證據。
+- 更新 `.agents/handoff.md` P70 條；概念頁未動。
+
+## [2026-11-25] decision | GT-centric HRDA 路線 1b 的 LR 窗定位（1b-M，三方共識，R4 收斂）
+- 新增 `.agents/decisions/20261125_GTcentric_HRDA路線1bM_LR窗定位_三方共識.md`：群組錨定 5 對角位置（128 格；>1024 stride 512）、背景 pair 層級 sha256 對齊 P70 含油分率、階段 A 硬閘門 G1–G5。
+- 非凍結卡；階段 A 待使用者授權、未立卡、未授權 GPU／訓練；未動既有實驗卡與知識頁。
+
+## [2026-11-25] result | P70 GoM VAL 逐 LR 窗檢查（探索性）
+- 於 `wiki/experiments/20261124_P70_HRDA式滑窗取樣_事前設計.md` 附 §7.4（使用者 11-25 同意）：GoM VAL 油佔比 ≥.10 的 22 窗全來自 20210609 15RVM，其姊妹景 20210607 15RVM 在 TRAIN → VAL 無法檢驗未見過的大油團，既不支持也不否定大林現象。
+- 更新 `wiki/concepts/評估口徑.md`（補 GoM VAL 限制一行）、`.agents/handoff.md` P70 條。
+
+## [2026-11-25] experiment | P70 補 seed S43／S44 啟動
+- 新增 `wiki/experiments/20261125_P70補seed_S43_S44_事前設計.md`（status running）：使用者 11-25 裁決停止大林 LR 多樣性診斷線、補兩 seed 並授權 launch；FROZEN v1 commit 3c467c8，10:35:35 啟動（tmux `p70_seedext`，pid 140218），約 20 h；目前無結果。
+- 母卡 `wiki/experiments/20261124_P70_HRDA式滑窗取樣_事前設計.md` 檔尾加指向行；更新 `.agents/handoff.md` P70 條與 GPU 狀態；無知識頁影響。
+
+## [2026-11-25] decision | HRDA 與 ctx K4 融合架構可行性與前置閘門（三方共識，R4 收斂）
+- Antigravity（Neon XHigh 主持）× Claude Code（Opus 5/high, session `352c9209-7e1a-43e8-b71b-b88d537bbd0b`）× Codex（`gpt-6-sol`/high, session `01a2107a-0194-7913-9b49-8a2903d24ad8`）四輪收斂（三方 `ACCEPT`/`BLOCKING: []`/`HIGH`）：確認 HR 主體＋特徵層 LR 注入套入 HRDA 幾何可行（屬 HRDA 衍生設計），主候選 H1（−384 邊帶 225 LR 窗單配對、推論 1.58×／訓練同 K4）、備選 H1-ens／H2／H0 與零訓練階段 A（CPU A1–A3）／B（GPU B1–B2）閘門；非凍結卡、未授權改碼／GPU／訓練。
+- 決策檔 `.agents/decisions/20261125_HRDA與ctxK4融合架構可行性與前置閘門_三方共識.md`、已加 `index.md` 並回寫 `oil_spill_project_status.md` 0-34；Break-glass 註記：agy 尚無 parity-audited `obsidian-vault-manager` adapter，依 `consensus.md` 第 9 條直接寫入並記錄原因。
+
+## [2026-11-25] correction | H1 跨 ROI 配對幾何
+- `wiki/corrections.md` 登錄受 CPU 稽核影響的 H1 整景配對主張與複審狀態，`index.md` 加勘誤指引。
+
+## [2026-11-25] decision | H1-A-v3 設計複審
+- `wiki/corrections.md` 補記三方設計共識與實驗凍結前的待驗項目，複審收據見該列。
+
+## [2026-11-25] prereg | P71 GT 置中 LR 窗立卡凍結並排隊
+- 新增 `.agents/decisions/20261125_P71_HRDA式GTcentric_LR窗置中_事前設計.md`（repo 凍結 commit 5bbb2a3，Codex R3 ACCEPT）；使用者已授權，排在 P70 補 seed 之後自動開跑；`index.md` 加一行、覆寫 `.agents/handoff.md` 快照。
+- 1b-M 使用者未採用（未執行、未被否定），於 `.agents/decisions/20261125_GTcentric_HRDA路線1bM_LR窗定位_三方共識.md` 檔尾加「後續」段；無知識頁影響（尚無結果）。
+
+## [2026-11-26] result | P70 補 seed S43／S44 結案（inconclusive）
+- 結果補在 `wiki/experiments/20261125_P70補seed_S43_S44_事前設計.md` §8–§9（status→completed）；母卡 `wiki/experiments/20261124_P70_HRDA式滑窗取樣_事前設計.md` §7 加「診斷只在 S42」註記。
+- 改寫知識頁 `wiki/concepts/尺度自適應_Global-Local分割.md`（P70 條）；`index.md` 改一行摘要、覆寫 `.agents/handoff.md` 快照；無勘誤表變更。
+
+## [2026-11-26] result | P71 GT 置中 LR 窗 HRDA H-B S42 結案（pilot_negative）
+- 新增 `wiki/experiments/20261126_P71_GTcentric_LR窗置中_pilot負向_結果.md`；改寫 `wiki/concepts/尺度自適應_Global-Local分割.md`、`wiki/concepts/研究問題與未解事項.md`。
+- `index.md` 加一行並更新 P71 事前卡摘要；覆寫 `.agents/handoff.md` 快照（精簡）；無勘誤表變更，凍結卡未改。
+
+## [2026-11-26] experiment | P71 補 seed S43→S44 啟動（09:40:24，使用者授權）
+- 新增 `.agents/decisions/20261126_P71補seed_S43_S44_啟動.md`（repo 卡 FROZEN v1，commit d2f3f0f）；`index.md` 加一行。
+- 覆寫 `.agents/handoff.md` 快照；目前無結果，知識頁與勘誤表未動。
+
+## [2026-11-26] experiment | P71 補 seed 進度＋H1-A-v3 S42 授權＋P72 排隊
+- P71 S43 訓練＋臺灣推論 16:57 完成，S44 訓練中（21:44 step 56000）；使用者 21:15 授權 H1-A-v3 S42 自動接手（只此一次）；新增 P72（HRDA H-A 512→256，三 seed vs P70 H-B）排隊、使用者預先授權 launch（卡凍結＋本機 commit 後，只限三 seed，任一閘門失敗即停）。
+- 覆寫 `.agents/handoff.md` 快照；無結果，知識頁與勘誤表未動。
+
+## [2026-11-26] experiment | P72 凍結並排隊（H1 S42 後自動啟動）
+- 新增 `wiki/experiments/20261126_P72_HRDA_HA512滑窗三seed_vs_P70_事前設計.md`（repo 卡 FROZEN v1，commit 7a12544，三方審卡 ACCEPT）；tmux `p72_queue` 22:37 起無鎖等待 H1-A-v3 S42 complete.json。
+- `index.md` 加一行、覆寫 `.agents/handoff.md` 快照（含 H1 期間不可 commit 等注意事項）；無結果，知識頁與勘誤表未動。
+
+## [2026-11-27] result | P71 補 seed S43／S44 結案（inconclusive）
+- 新增 `wiki/experiments/20261127_P71補seed_S43_S44_inconclusive_結果.md`；母結果卡 §9 加一行指標；`index.md` 加一行。
+- 改寫知識頁 `wiki/concepts/尺度自適應_Global-Local分割.md`、`wiki/concepts/研究問題與未解事項.md`；勘誤表無變動；覆寫 `.agents/handoff.md` 快照。
+
+## [2026-11-27] writeback | P71 補 seed 結果卡補記九項指標、臺灣三 seed 平均與視覺化位置
+- 只改 `wiki/experiments/20261127_P71補seed_S43_S44_inconclusive_結果.md`；判定不變，知識頁、index、handoff、勘誤表未動。
+
+## [2026-11-27] experiment | H1-A-v3 S42 前置閘門 B2 失敗、S42 未啟動；P72 因而不會開跑
+- B2 cache 等價檢查失敗（K4 S42、三景 VAL）：混淆矩陣逐整數相等，但 logits 最大差 AMP 0.12–0.33、FP32＋TTA 0.031–0.070，門檻 1e-5；GPU 差值疑 TF32／批次組成（未驗證）。B1、臺灣跨 owner、smoke 未跑；無 commit。證據 W `_h1_a_v3_s42_preflight/`。
+- tmux `p72_queue` 仍等 H1 complete.json，故 P72 不開跑；待使用者決定：查因改閘門（重審）、是否先跑 P72、H1 後續編號（建議 P73）。覆寫 `.agents/handoff.md` 快照；知識頁與勘誤表未動。
+
+## [2026-11-27] experiment | P73（H1-A-v3 S42）凍結並啟動；P72 改等 P73
+- P73 FROZEN v1（GT_expand commit 747d1c4，卡 `analysis/hrda_ctx_h1_20261125/CARD_P73_S42.md`；凍結時唯一修訂 §5a cache 等價診斷改嚴格 FP32＋相對門檻，未重新三方審查，依使用者指示）；前置證據全 PASS；tmux `p73_h1` 08:38 起訓練（第 200 步 5.41 it/s），最長約 8 小時；輸出 W `_h1_a_v3_s42_20261126/`。
+- 新增 `wiki/experiments/20261127_P73_H1-A-v3_ctxK4共享LR窗_S42_事前設計.md`、`index.md` 一行；覆寫 `.agents/handoff.md` 快照（刪「H1 閘門查因」「H1 命名」待決）。P72 `p72_queue` 在 P73 `complete.json` 後自動接跑；知識頁與勘誤表未動。
+
+## [2026-11-27] result | P73（H1-A-v3 S42）結案：值得考慮補 seed（單 seed，非方法支持）
+- 新增 `wiki/experiments/20261127_P73_H1-A-v3_ctxK4共享LR窗_S42_結果.md`；事前設計頁標已完成並更正啟動時間為 08:14:40；`index.md` 更新。
+- 改寫知識頁 `wiki/concepts/尺度自適應_Global-Local分割.md`、`wiki/concepts/研究問題與未解事項.md`；勘誤表無變動；覆寫 `.agents/handoff.md` 快照（P72 16:22 已自動接跑）。
+
+## [2026-11-27] experiment | P72（H-A 512 滑窗三 seed）自動啟動 16:22
+- P73 `complete.json` ok=true 後 `p72_queue` 接跑：launch 收據 commit 747d1c4eda4f、pid 491473；preflight PASS 16:22:37、smoke PASS 16:23:19、S42 訓練 16:23 起（約 5.9 it/s、12.9 GiB，每 seed 預估 5–9 h）。卡 `wiki/experiments/20261126_P72_HRDA_HA512滑窗三seed_vs_P70_事前設計.md` 標執行中，覆寫 `.agents/handoff.md` 快照；無知識頁影響（尚無結果）。
+
+## [2026-11-27] lint | 首次雙週健檢（WP4）：無斷鏈／矛盾；P56、P60、P51 無結果卡等 10 項待裁決
+- 新增 `outputs/lint_20261127.md`；`index.md` 加一行；勘誤表「作廢中」49 列、未動。
+- 修 `CLAUDE.md` 檔頭（下次 2026-12-09）與 §6、P67 事前卡 status、LFMDA 稽核結果卡一處連結語法。

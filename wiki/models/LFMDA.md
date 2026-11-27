@@ -30,9 +30,12 @@ P49 的 Stage 1 以 source GT 和 target 教師訊號一起做 PCD。固定 H1�
 
 在 P49 歷史臺灣 24 景 target ROI 母池均勻抽 512 窗，固定 K2／K4 S42 以 τ=.90 前向後，含至少一個 32×32、75% 多數偽油格的窗為 7／512（1.367%）和 9／512（1.758%）。兩組 Wilson 95% 上界均低於事前 15.9104% 基準，支持現有取窗方式下 target 偽油格供應稀少。兩組接受率仍超過 99.99%。本輪臺灣 GT 封存，教師準確度與學生效益仍待驗證。依據 [[20261122_LFMDA_ctx_K2K4_S42臺灣target油格稽核_結果]]。
 
+2026-11-23 P64 Stage 1（ctx K2／K4 學生＋固定 H1′ S43 老師，PCD 包 vs CTRL，單 seed S42，各 40,000 步，transductive）：臺灣 pooled OilIoU（大林／其他22／All24）K2 CTRL .386/.239/.296、PCD .634/.167/.395；K4 CTRL .763/.218/.530、PCD .598/.183/.383。凍結判定 K2 不可判定、K4 pilot 負向，PCD 未顯示改善；估計量為 PCD 包整體。GoM VAL 老師看過，不作正向證據。見 [[wiki/experiments/20261122_P64_LFMDA_ctx學生_Stage1_事前設計]]。Stage 2 未 launch。
+
 ## 變更紀錄
 
 - 2026-11-11｜把 P37–P49 的不同資料制度收回同一模型主題｜依據 [[20261101_P37_LFMDA_SegFormerB2_sourceonly_結果]]、[[20261110_P49_LFMDA搬到ROI_三seed_執行紀錄]]
 - 2026-11-19｜釐清 P49 Stage 1 target 路徑、Stage 2 快取與歷史教師的資料曝光｜依據 [[20261119_LFMDA_ctx_研究方向與教師稽核_共識]]
 - 2026-11-22｜更新 K2／K4 固定教師的偽標籤診斷與 PCD 特徵介面限制｜依據 [[20261122_LFMDA_ctx_K2K4_S42零訓練教師稽核_結果]]
 - 2026-11-22｜補足 P49 實際臺灣 target 池的偽油格供應判定｜依據 [[20261122_LFMDA_ctx_K2K4_S42臺灣target油格稽核_結果]]
+- 2026-11-23｜追加 P64 Stage 1（ctx 學生 PCD）臺灣結果：PCD 未顯示改善｜依據 [[wiki/experiments/20261122_P64_LFMDA_ctx學生_Stage1_事前設計]]

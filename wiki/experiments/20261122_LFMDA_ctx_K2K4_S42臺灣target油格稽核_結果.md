@@ -35,7 +35,7 @@ PCD 格計數使用 32×32 像素格及 75% 多數門檻。K4 相對 K2 新增 8
 
 本輪只讀臺灣影像與取樣名冊，九項 GT 指標缺少標註分母。來源為 `result.json` 和 `frozen_sample.json`，報告含逐景分布。Excel 已讀回確認三頁與兩組九項欄位。
 
-- [報告](/home/alanyh/oil_dataset/new/_lfmda_ctx_taiwan_target_audit_20261122/REPORT.md)
+- 報告：`/home/alanyh/oil_dataset/new/_lfmda_ctx_taiwan_target_audit_20261122/REPORT.md`
 - [Excel](/home/alanyh/oil_dataset/new/_lfmda_ctx_taiwan_target_audit_20261122/LFMDA_CTX_TAIWAN_TARGET_S42_restructured.xlsx)
 
 ## 8. Answer / Finding

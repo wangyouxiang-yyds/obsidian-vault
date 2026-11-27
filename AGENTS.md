@@ -1,6 +1,6 @@
 # AGENTS.md — Codex 入口
 
-這是油汙偵測研究 Obsidian vault。Codex 與 Claude Code 是對等的主要協作入口；Antigravity 一般顧問入口依使用者 2026-09-17 決定停用。
+這是油汙偵測研究 Obsidian vault。Codex 與 Claude Code 是對等的主要協作入口。Antigravity 唯讀顧問的分工見 institution `10_model_dispatch.md`。
 
 ## 開場讀取
 
