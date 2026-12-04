@@ -124,6 +124,14 @@ GoM v6 VAL 九項(各 run best checkpoint;來源 seedext_result.json)
 - Excel `S43/P71_restructured.xlsx`、`S44/P71_restructured.xlsx`
 - 視覺化 `W/figures_taiwan_best/`（`T00`–`T23` `.png`＋`index.csv`；RGB｜P70 S42｜P71 S43，各依 GoM VAL macro-3 挑最好 seed，不看臺灣）；腳本 GT_expand `analysis/p71_seedext_20261126/render_best_taiwan.py`（commit `db78634`）。2026-11-27 產出，全部 24 景逐景 TP／FP／FN 與彙總核對通過。
 
+## 補充：臺灣描述性事後圖（2026-11-28 附加，不改上方判定）
+
+> 純描述、事後產出，**未用於任何設計或判定**。W＝`/home/alanyh/oil_dataset/new/_p71_gtcentric_hrda_20261125/seedext/`。
+- 熱圖：臺灣 24 景 × {舊 GT 置中基線 P12（全球 source；ROI 3840 預測取自 P44 run，臺灣 24 pooled .209／.217／.223）、GeoAgent K4、HRDA 滑窗 P70、HRDA GT 置中 P71} Oil IoU，後三者為 3 seed 平均。大林 2 張：.339／.581／.572／.634；其他 22 張：.166／.255／.282／.337。檔案 `W/heatmap_taiwan24_p12/`（`taiwan24_oil_iou_heatmap.png`、`.csv`）。
+- 6 景對照圖 `W/figures_taiwan_selected6_p12/`：20230801_L9_50QRL、20230801_L9_50QRK、20260924_S2_51RTK、20230912_S2_50QRL、20261001_S2_50QPM、20260529_L8_50QRK。
+- 更正：先前 `W/heatmap_taiwan24/` 誤把 P56 當「舊 GT 置中」（使用者指的是 P12），2026-11-28 使用者說「刪掉吧」，該目錄（`taiwan24_oil_iou_heatmap.png`＋`.csv`）已刪除（`/home/alanyh/oil_dataset/new/_p71_gtcentric_hrda_20261125/seedext/heatmap_taiwan24/`），有效版本為 `heatmap_taiwan24_p12/`。
+- 臺灣依大小分（GoM 最大元件尺寸口徑；8／10／6 景，小／中／大）：滑窗 P70 .161／.246／.496；GT 置中 P71 .202／.227／.567。
+
 ## 相關頁面
 
 - [[20261126_P71_GTcentric_LR窗置中_pilot負向_結果]]、[[20261124_P70_HRDA式滑窗取樣_事前設計]]、[[20261125_P70補seed_S43_S44_事前設計]]

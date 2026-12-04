@@ -1243,3 +1243,183 @@
 ## [2026-11-27] lint | 首次雙週健檢（WP4）：無斷鏈／矛盾；P56、P60、P51 無結果卡等 10 項待裁決
 - 新增 `outputs/lint_20261127.md`；`index.md` 加一行；勘誤表「作廢中」49 列、未動。
 - 修 `CLAUDE.md` 檔頭（下次 2026-12-09）與 §6、P67 事前卡 status、LFMDA 稽核結果卡一處連結語法。
+
+## [2026-11-28] result | P72（H-A 512 滑窗三 seed vs P70 H-B 1024）結案：no_decisive_difference
+- 新增 `wiki/experiments/20261128_P72_HRDA_HA512滑窗三seed_no_decisive_difference_結果.md`；事前設計頁標已完成並指向結果卡；`index.md` 加一行並更新 P72 事前卡摘要。
+- 改寫知識頁 `wiki/concepts/尺度自適應_Global-Local分割.md`、`wiki/concepts/研究問題與未解事項.md`；勘誤表無變動；覆寫 `.agents/handoff.md` 快照。
+
+## [2026-11-28] decision | P74 物理底噪尺度雜訊三方共識（v3 底模 ctx K4）與 11-28 增修（底模改 P70）；事前設計頁
+- 新增 `.agents/decisions/20261128_P74_物理底噪尺度雜訊_三方共識與底模改P70.md`、`wiki/experiments/20261128_P74_HRDA_HB1024_物理底噪尺度雜訊_S42pilot_事前設計.md`；`index.md` 加兩行。階段 1（CPU 閘門）完成，未凍結、未 commit、未 launch，不構成 GPU 授權。
+- 改寫 `wiki/concepts/研究問題與未解事項.md`（新增「待驗」列）、`wiki/concepts/尺度自適應_Global-Local分割.md`（待驗註記）；覆寫 `.agents/handoff.md` 快照；勘誤表無變動。
+
+## [2026-11-28] experiment | P74（物理底噪尺度雜訊 S42 pilot）凍結並啟動，S42 訓練 12:00 起
+- 使用者授權 S42 pilot（不含 S43／S44、臺灣）；FROZEN v1（GT_expand 本機 commit 3b9e3b3，未 push），launch 10:08:26、tmux `p74`、pid 888798；G2b／GPU preflight／G7 smoke／G6b（P70 三 best.pt 歷史 VAL 完全重現、Δmacro3=0）全過；P70 部署基準 M_dep mean .3802。預計 21:30–22:00 完成，dep_S42→decide 自動接跑後停。
+- 更新 `wiki/experiments/20261128_P74_HRDA_HB1024_物理底噪尺度雜訊_S42pilot_事前設計.md`（狀態與階段 2 執行紀錄）、`index.md` 摘要、覆寫 `.agents/handoff.md` 快照；知識頁與勘誤表無變動（尚無結果）。
+
+## [2026-11-28] experiment | P75（HRDA H-A 512 GT 置中三 seed）凍結並排隊於 P74 之後
+- 新增 `wiki/experiments/20261128_P75_HRDA_HA512_GT置中_三seed_事前設計.md`（FROZEN v1，GT_expand 本機 commit f8086a3 未 push；16:44 tmux `p75` 無鎖等 P74 EXIT=0，之後自動 S42／S43／S44；使用者授權限三 seed）、index 一行、覆寫 `.agents/handoff.md` 快照；知識頁與勘誤表無變動（尚無結果）。
+- 同日於 `wiki/experiments/20261127_P71補seed_S43_S44_inconclusive_結果.md` 附加「補充」節：臺灣 24 景熱圖（含舊基線 P12 版）、六景對照圖與大小分層描述數字（事後、描述性，未用於設計）。
+
+## [2026-11-28] cleanup | 刪除誤用 P56 的臺灣 24 景熱圖舊目錄
+- 使用者說「刪掉吧」，`/home/alanyh/oil_dataset/new/_p71_gtcentric_hrda_20261125/seedext/heatmap_taiwan24/`（png＋csv）已刪除，有效版為 `heatmap_taiwan24_p12/`；已更新 `wiki/experiments/20261127_P71補seed_S43_S44_inconclusive_結果.md` 對應句。
+
+## [2026-11-28] result | P74（物理底噪尺度雜訊 S42 pilot）結案：inconclusive
+- 新增 `wiki/experiments/20261128_P74_HRDA_HB1024_物理底噪尺度雜訊_S42pilot_inconclusive_結果.md`；事前設計頁標已完成並指向結果卡；`index.md` 加一行並更新事前卡摘要。ΔM −.019、Δ_dep −.012，臺灣未評，S43／S44 未授權。
+- 改寫知識頁 `wiki/concepts/尺度自適應_Global-Local分割.md`、`wiki/concepts/研究問題與未解事項.md`；勘誤表無變動；覆寫 `.agents/handoff.md` 快照（GPU 交 P75）。
+
+## [2026-11-28] experiment | P74 臺灣描述評估排隊於 P75 之後（tmux p74tw）
+- 使用者 20:05 要求 P74 臺灣推論圖並選「排在 P75 後面」；GT_expand 本機 commit 70e839b（taiwan_p74.py＋taiwan_queue.sh），tmux `p74tw` 20:05:29 啟動，等 P75 `launch.out` rc＋120 s、取 GPU flock，predict→eval→render；尚無臺灣數字，僅描述，GoM 判定不變。
+- 更新 `wiki/experiments/20261128_P74_HRDA_HB1024_物理底噪尺度雜訊_S42pilot_inconclusive_結果.md`（臺灣已排隊、尚無結果）、覆寫 `.agents/handoff.md` 快照（STATUS_AS_OF 20:10）；知識頁與勘誤表無變動。
+
+## [2026-11-29] result | P74 臺灣描述評估完成（大林 2／其他 22，僅描述）
+- tmux `p74tw` EXIT=0（14:17:45；commit 70e839b）。pooled oil IoU：大林 P74 S42 .661 vs P70 三 seed .426／.599／.691；其他 22 .309 vs .275／.240／.331；皆在 P70 範圍內，單 seed 無法與 seed 變異區分；GoM 判定 inconclusive 不變。
+- 更新 `wiki/experiments/20261128_P74_HRDA_HB1024_物理底噪尺度雜訊_S42pilot_inconclusive_結果.md`（§8 臺灣段改為結果）、覆寫 `.agents/handoff.md` 快照（STATUS_AS_OF 14:30）；無知識頁影響、勘誤表無變動。P75 鏈 launch.out rc=0，其結案由另一 session 負責，未寫。
+
+## [2026-11-29] result | P75（H-A 512 GT 置中三 seed vs P72 滑窗）結案：no_decisive_difference
+- 新增 `wiki/experiments/20261129_P75_HRDA_HA512_GT置中_三seed_no_decisive_difference_結果.md`（含 P70／P71／P72／P75 2×2 總表）；事前設計頁標已完成；`index.md` 加一行並更新事前卡摘要。
+- 改寫知識頁 `wiki/concepts/尺度自適應_Global-Local分割.md`、`wiki/concepts/研究問題與未解事項.md`；更正 P72 Δsmall +.005→+.004（`wiki/experiments/20261128_P72_HRDA_HA512滑窗三seed_no_decisive_difference_結果.md`、上列知識頁），登錄 `wiki/corrections.md` 一列；覆寫 `.agents/handoff.md` 快照。
+
+## [2026-11-30] decision | P76（P71＋V3+ 像素 stem）設計凍結，Claude×Codex×agy 三方收斂
+- 新增 `.agents/decisions/20261130_P76_P71加V3+像素stem設計_三方共識.md`（凍結卡 1–6＋共識紀錄；Codex 設計 R1→R2→R3 ACCEPT、凍結前 R4 REVISE→R5 ACCEPT；agy R1 REVISE→R2 ACCEPT，最終 BLOCKING=[]；Codex T14 未採納）；`index.md` 加一行。
+- 無知識頁改寫、勘誤表無變動（尚無結果）；不構成對 kill／刪檔／push 的授權。
+
+## [2026-11-30] experiment | P76 啟動（tmux `p76`，S42→S43→S44 依序）
+- 2026-11-30 00:15 Asia/Taipei，launch commit ce2a628（GT_expand 本機，未 push）；GPU preflight 通過、smoke 正常、S42 exposure gate passed；預估每 seed 5–10 h、三 seed＋臺灣約 15–30 h。
+- 覆寫 `.agents/handoff.md` 快照；結案依凍結卡 §6，結果卡待寫。
+
+## [2026-11-30] decision | 臺灣 Context 後續、1024／舊 GT-centric 導入 LFMDA 與 UDA 規劃、V3→V3+ 決策（Claude×Codex×agy 三方收斂）
+- 新增 `.agents/decisions/20261130_臺灣Context後續_GTcentric導入LFMDA與UDA規劃_V3plus決策_三方共識.md`（agy Neon XHigh 主持、Claude Opus 5 × Codex GPT-6.1 Sol 五輪收斂至 v4 全 `ACCEPT / BLOCKING=[] / HIGH`，break-glass 寫入並更新 `index.md` 與現況檔 ④）。
+- 定案重點：高度不建議原形「舊 256 GT-centric 老師＋local/context 學生」入 LFMDA（Stage 2 SAM+LRH 維持關閉）；排序 Rank 0 評估儀器＋分支別 BN／融合／Verifier 零訓練診斷 → Rank 1 P71 配方增補 L8/L9 與非 GoM → Rank 2 無偽標籤物理表徵 → Rank 3 選擇性 Context → Rank 4 P63 演化 HRDA-UDA（優於 Rank 5 改良 LFMDA，且必過分層 gate 與 B1 AND B2）；P76 第一層嚴守凍結卡 §6、第二層工程把關僅否決不追認（非凍結卡、無任何執行授權）。
+
+## [2026-11-30] harness | Codex 接手 Antigravity 的 GoM→臺灣 LFMDA Stage 1 設計，更新 `.agents/handoff.md` 快照
+
+## [2026-11-30] result | P76（P71＋V3+ 像素 stem 三 seed vs P71 同 seed）結案：inconclusive
+- 新增 `wiki/experiments/20261130_P76_P71加V3+像素stem三seed_inconclusive_結果.md`（thin8 Δ −.003、se .019；small 安全線 −.037 未過；無新增塌縮；臺灣非盲，S42／S43 判定前已檢視；附 attention 整景遠處 FP 診斷＝事後探索、結果「部分」）；`index.md` 加一行。
+- 改寫知識頁 `wiki/concepts/尺度自適應_Global-Local分割.md`、`wiki/concepts/研究問題與未解事項.md`、`wiki/models/Prithvi_DeepLabV3.md`；勘誤表無變動；覆寫 `.agents/handoff.md` 快照（P76 完成、GPU 空、attention 與下一步待使用者決定）。
+
+## [2026-12-01] writeback | 使用者裁決：attention 診斷遠處 FP 依 GT 即為 FP，撤回「影像未看／可能有未標註油」標註
+- 使用者 12-01：「那些FP就是FP…這種不要再懷疑了」（GT 背景上判油一律 FP，不質疑標註、不重標、不改口徑）；影像已於 12-01 看過，細節見 GT_expand `analysis/scale_attention_lit_20261130/HANDOFF.md` §10。判定與數字不變。
+- 改 `wiki/experiments/20261130_P76_P71加V3+像素stem三seed_inconclusive_結果.md`、`wiki/concepts/尺度自適應_Global-Local分割.md`、`wiki/concepts/研究問題與未解事項.md`、`.agents/handoff.md`。
+
+## [2026-12-01] result | attention 診斷最後一步：30 景 HR FP 拆分，判讀 3（不可判定），建議收掉 attention 重訓線
+- 依 GT_expand `analysis/scale_attention_lit_20261130/HANDOFF.md` §11（HR-only 佔遠處 FP：all30 36.1%／23.0%／46.5%、thin8 77.3%／42.1%／71.5%；排除兩景後 72–100%；fused 擋多數但漏 thin8 真油 69%／92%／61%）；不是 attention 被證明無效，遠處 FP 依 GT 即 FP。
+- 改寫 `wiki/concepts/尺度自適應_Global-Local分割.md`、`wiki/concepts/研究問題與未解事項.md`；覆寫 `.agents/handoff.md` 快照；P76 結果卡未動。
+
+## [2026-12-01] experiment | P78（P76 vs P71 補 seed S45／S46）使用者要求停止，無判定
+- 12-01 00:14 launch、13:57 停止；完成 P76 S45，P71 S45 中斷（step≈52,000），S46 與 decide 未跑；細節見 GT_expand `analysis/p78_v3plus_seedext_20261201/CARD.md` 與 `.agents/handoff.md`。
+- 加註 `wiki/experiments/20261130_P76_P71加V3+像素stem三seed_inconclusive_結果.md` §9；P76 判定不變、未寫 P78 結果卡；覆寫 `.agents/handoff.md` 快照。
+
+## [2026-12-01] decision | P79 設計草稿（V3+ low-level 改由 Prithvi tap 5＋反卷積）：使用者裁決與 agy 審查，DRAFT 未凍結、未授權 launch
+- 新增 `.agents/decisions/20261201_P79_V3plus_tap5反卷積_設計草稿討論_使用者裁決與agy審查.md`（使用者 12-01 要求做同骨幹版 V3+、放大用反卷積；agy R1 REVISE→R3 ACCEPT，Codex 未參與；n=3 固定 S42–S44、禁補 seed）；來源 GT_expand `analysis/p79_v3plus_tap5_20261201/DRAFT.md`（commit fc1f83d）。
+- `index.md` 加一行；覆寫 `.agents/handoff.md` 快照加 P79 條目；無知識頁變動（尚無結果）。
+
+## [2026-12-01] experiment | P79 凍結（commit 1c353e1）並 launch：S42 14:25:08 開訓，GPU 由 P79 佔用
+- 使用者 12-01：「可以 現在啟動訓練吧 看是怎樣了」；agy R4 實作審查 ACCEPT（Codex 未參與）；14:23:44 啟動、S42→S43→S44→decide→taiwan_eval→report，約 18 h（估計）。細節見 `.agents/decisions/20261201_P79_V3plus_tap5反卷積_設計草稿討論_使用者裁決與agy審查.md` §6。
+- 改該決策檔補 §6；覆寫 `.agents/handoff.md` 快照（STATUS_AS_OF、GPU 佔用、P79 條目）；index 行不變。
+
+## [2026-12-01] experiment | P79 在 taiwan_S42 中斷（無判定）：臺灣 5 景 VRT 來源影像已被刪除，GPU 閒置
+- 18:31 中斷（非 kill；RasterioIOError，臺灣第 3 景 B02 No such file）；S42 訓練與 thin_S42 完成，S43／S44、decide、taiwan_eval、report 未跑；原因與可復原性見 `.agents/decisions/20261201_P79_V3plus_tap5反卷積_設計草稿討論_使用者裁決與agy審查.md` §7。
+- 補該決策檔 §7；覆寫 `.agents/handoff.md` 快照（P79 移出進行中、GPU 閒置、待授權加第 0 項）；未寫結果卡、未改 P79 凍結卡。
+
+## [2026-12-01] experiment | P79 修復臺灣 5 景來源路徑（symlink）後於 18:45:01 續跑，GPU 由 P79 佔用
+- 使用者授權改路徑並繼續；VRT 未改、SHA 全符；commit 5576898、pid 2027041；S42 不重訓，流程 taiwan_S42→S43→S44→decide→taiwan_eval→report；舊位置 5 個 symlink 勿刪。細節見 `.agents/decisions/20261201_P79_V3plus_tap5反卷積_設計草稿討論_使用者裁決與agy審查.md` §8。
+- 補該決策檔 §8；覆寫 `.agents/handoff.md` 快照（P79 移回進行中、待授權第 0 項移除）；`index.md` 該行改；無結果卡、無判定。
+
+## [2026-12-01] experiment | P79 S42 判定前提前檢視（使用者要求，非正式、非盲）；S43 訓練中
+- 使用者要求先看 S42 分數（含臺灣）；S43／S44 未提前看，卡與判定規則不變，結案須揭露；taiwan_S42 19:09 完成。數字與 20260529_L8_50QRK TP=0 觀察見 `.agents/decisions/20261201_P79_V3plus_tap5反卷積_設計草稿討論_使用者裁決與agy審查.md` §9。
+- 補該決策檔 §9；覆寫 `.agents/handoff.md` 快照（STATUS_AS_OF、P79 條目）；無結果卡、知識頁變動。
+
+## [2026-12-01] decision | 早停合理性、訓練品質與欠擬合／過擬合診斷（三方共識，無執行授權）
+- 新增 `.agents/decisions/20261201_早停合理性_訓練品質與欠擬合過擬合診斷_三方共識.md`（agy Neon XHigh 主持×Claude Opus 5×Codex GPT-6.1 Sol 四輪全 `ACCEPT`，break-glass 直接寫入）：稽核 35 run 確認 30/33 `LR@best>50%`、排除 `best_ve` 後 HRDA-18 `macro3` 持平微升但 11/18 呈少報與 `P↑R↓` 取捨（優先檢驗作業點漂移 H1，不排除混合退化／BN），排序 D0（純 CPU）→D1（單次存機率圖 `best vs last`）→D2/D3 與 B0／T1–T4 單因子驗證。
+- `index.md` 加一行；同步寫入 institution `oil_spill_project_status.md` ④；無改碼、推論或訓練授權，未動 P79。
+
+## [2026-12-02] result | P79（P71＋V3+，low-level 由 Prithvi tap 5＋反卷積，三 seed vs P71／P76）結案：兩項皆 inconclusive
+- 新增 `wiki/experiments/20261202_P79_V3plus_tap5反卷積三seed_inconclusive_結果.md`（RQ1 vs P71 Δ −.011、RQ2 vs P76 Δ −.008；臺灣非盲描述；揭露 S42 判定前檢視、路徑中斷續跑）；`index.md` 加一行並改決策檔行摘要。
+- 改寫知識頁 `wiki/models/Prithvi_DeepLabV3.md`、`wiki/concepts/尺度自適應_Global-Local分割.md`、`wiki/concepts/研究問題與未解事項.md`；補決策檔 §10；勘誤表無變動；覆寫 `.agents/handoff.md` 快照（P79 移出進行中、GPU 空閒）。
+
+## [2026-12-02] decision | 使用者裁決：V3+ 說明以 stem（P76）為準；後續底座 P71 或 P76 待確認
+- 原話「我覺得還是以stem為準好了」；為說明口徑，不是 stem 較好的證據（P79 vs P76 inconclusive）；補 `.agents/decisions/20261201_P79_V3plus_tap5反卷積_設計草稿討論_使用者裁決與agy審查.md` §11。
+- 改 `wiki/models/Prithvi_DeepLabV3.md` 一句與變更紀錄；覆寫 `.agents/handoff.md` 待決項。
+
+## [2026-12-02] decision | 使用者裁決：後續實驗與 LFMDA Stage 1 底座定為 DeepLabV3+ stem 版（P76 設定）
+- 原話「這邊決策用deeplabv3+和 stem版本的」，取代先前待確認與 Claude 建議的 P71；不是 stem 已證明較好（inconclusive），不含 launch 授權；補 `.agents/decisions/20261201_P79_V3plus_tap5反卷積_設計草稿討論_使用者裁決與agy審查.md` §11。
+- 改 `wiki/models/Prithvi_DeepLabV3.md` 一句與變更紀錄；覆寫 `.agents/handoff.md`（LFMDA 項與待決第 2 項標已決）。
+
+## [2026-12-02] decision | 使用者最終裁決：DeepLabV3+ 採 stem 版；P77 LFMDA Stage 1 底座由 P71 改為 P76（只改檔，待使用者最後確認才開跑）
+- 原話「實驗結果出來我這邊裁定就是使用stem版本的deeplabv3+好了…最後我再確認一下就可以開始進行實驗了」；取代 P77 卡「P76 須先判 support」規則（P76 實為 inconclusive，報告須揭露）；非 stem 較優證據；老師 P76 S43 best、學生 P76 S42 配方，CPU 驗證通過，未用 GPU、未 launch，P77 目錄未進 git。補決策檔 §12；SAM Stage 2 離線測試 12-01 16:49 停止（D 8/95 窗、無結果）。
+- 改 `wiki/models/LFMDA.md` 一段與變更紀錄；`wiki/models/Prithvi_DeepLabV3.md` 僅修一處變更紀錄換行；覆寫 `.agents/handoff.md`（移除舊 P77／P71 底座描述，待授權清單更新）。
+
+
+## [2026-12-02] experiment | P77 LFMDA Stage 1（P76 stem 底座）10:38:48 launch，10:43:23 正式訓練開始
+- 使用者授權「可以開始進行實驗吧」；C2 選 A（一起更新、卡片原案）；G5 未過（其他 22 景陽性足跡 14＜16）使用者選「覆寫，照跑」，報告須揭露。FROZEN v1 commit 3ef3d87，tmux `p77`，W&B 10216o21，約 2.3 it/s，最多 40 VE 約 25 h；鏈後續自動做臺灣 24 推論→ref_check→decide。
+- 補決策檔 §13（`.agents/decisions/20261201_P79_V3plus_tap5反卷積_設計草稿討論_使用者裁決與agy審查.md`）；覆寫 `.agents/handoff.md` 快照（GPU 由 P77 佔用）。非結案，無知識頁變動。
+
+## [2026-12-02] result | P77 LFMDA Stage 1（P76 stem 底座）結案：undetermined（其他 22 Δ+.035、大林 Δ−.356 護欄未過）
+- 新增 `wiki/experiments/20261202_P77_LFMDA_Stage1_PCDenc_P76stem底座_undetermined_結果.md`；單 seed、臺灣非盲，GPU 空閒、tmux `p77` 已結束。
+- 改寫 `wiki/models/LFMDA.md`（P77 段、已有結果表）、`wiki/concepts/研究問題與未解事項.md`（光學自訓練列）；無作廢；index 加一行；覆寫 `.agents/handoff.md` 快照。
+
+## [2026-12-02] result | P77 事後診斷（D1 λ=0 重跑、D2 HRDA 融合拆解）：判定 undetermined 不變
+- 結果卡追加 §10；更正「其他 22 有增益」「越練越保守是 PCD 造成」；大林崩壞確為 PCD（D1 大林 .748 vs P77 .271），LR context 分支翻背景，原因未證實。來源 GT_expand `analysis/p77_diag_20261202/DIAG.md`（b64e074）。
+- 改 `wiki/models/LFMDA.md`（P77 段、變更紀錄）；覆寫 `.agents/handoff.md` 快照。
+
+## [2026-12-02] decision | P77 修復三方共識（Claude×Codex×agy，R4 收斂）：A 零訓練診斷＋B 最多一種單一修法
+- 決議：先做不讀臺灣 GT 的 A1–A5 機制診斷，依事前切點 RC1／RC2／RC3 擇一進 B（分支 BN／臺灣 LR logits KL 錨定／分開 clip），M1 止血閘→M2 pilot→3 seed；agy 少數意見主張 A 後收線轉 Rank 1／2。
+- 新增 `.agents/decisions/20261202_P77修復_三方共識_A診斷B單一修法.md`；覆寫 `.agents/handoff.md` 快照。未授權任何 A／B 執行。
+
+## [2026-12-03] decision | P77 修復 A 階段已執行並三方判讀（R7 ACCEPT）：RC2 未達、RC1 不可判定、RC3 局部達線；建議不進 B，待使用者裁決
+- 零訓練、不讀臺灣 GT（12-03 00:00–01:02）；B 未執行。判讀見 `.agents/decisions/20261202_P77修復_三方共識_A診斷B單一修法.md` §7；結果卡 `wiki/experiments/20261202_P77_LFMDA_Stage1_PCDenc_P76stem底座_undetermined_結果.md` §11。
+- 覆寫 `.agents/handoff.md` 快照（P77 項）。
+
+## [2026-12-03] result | P77 事後診斷第一步 S44 配對完成：大林崩壞在第二個學生 seed 重現（.736 vs .115），判定 undetermined 不變
+- 使用者 12-03「先不要收線」並授權第一步；S44 λ=0 vs λ=1 皆停 VE2；其他22 配對 +.036／+.030（n=2、臺灣非盲，不算增益）；第二步待授權。結果卡 §12：`wiki/experiments/20261202_P77_LFMDA_Stage1_PCDenc_P76stem底座_undetermined_結果.md`。
+- 改寫 `wiki/models/LFMDA.md`、`wiki/concepts/研究問題與未解事項.md`；覆寫 `.agents/handoff.md` 快照（P77 項，GPU 空閒、等使用者決定第二步）。
+
+## [2026-12-03] decision | P77 PCD 本體修繕（路線 X）三方共識（agy 主持，R5 三方 ACCEPT、BLOCKING 空）：設計共識，非凍結卡，無執行授權
+- 凍結 W=I＋G6 原型、平方間隔 cosine loss、q 折減、λ 延遲 warmup、ρ=0.20 限幅＋D-arm；M0-a/b/c→M1（約 5 h）→M2→3-seed（全套 48–66 h）；G5=14<16 須重簽；揭露 S44 臺灣結果 10:46 已被讀、交接稿 11:12 才到，S44 分流僅供參考。
+- 新增 `.agents/decisions/20261203_P77_PCD本體修繕路線X_三方共識.md`；index 加一行；未動 handoff。
+
+## [2026-12-03] result | P77 S44 分流（共識 §二）為 S1：Δ大林 −.621、LR_flip_reproduced=True、Δ其他22 +.0359（僅高門檻 .006）；時序上僅供參考
+- S0a 通過（初始化逐位元相同只在 S42 驗過）、S0b 未觸發；待使用者裁決：授權實作＋M0＋M1（約 5–6 h、不讀 GT）、G5 重簽、與 Rank 1／2 權衡。
+- 寫入決策卡 §9 `.agents/decisions/20261203_P77_PCD本體修繕路線X_三方共識.md`、結果卡 §12 後指標；覆寫 `.agents/handoff.md` 快照（第二步三因素提案由路線 X 取代）。
+
+## [2026-12-03] result | P80 路線 X M0：M0-a 24/24 通過，M0-b 老師 GoM 參照閘未過（油格 δ>0 58.8%<75%），判 Tier-1 工程 no-go，X／CTRL／M0-c／M1 未跑
+- 使用者授權實作＋M0＋M1 並重簽 G5；結論僅為「凍結 G6 單一原型當固定參照的前提在本資料不成立」，非路線 X 或 PCD 的科學否定；T_max 共識 40k 誤記（原配方 160k）、D 組延後、GPU smoke cuDNN 錯誤未查；下一步待使用者裁決（三方重議或收線轉 Rank 1／2）。
+- 新增 `wiki/experiments/20261203_P80_路線X_M0_老師G6參照閘未過_TierNoGo_結果.md`；改 `.agents/decisions/20261203_P77_PCD本體修繕路線X_三方共識.md` §10、`wiki/models/LFMDA.md`、`wiki/concepts/研究問題與未解事項.md`；覆寫 `.agents/handoff.md` 快照。
+
+## [2026-12-03] correction | P80 M0 的「GPU smoke cuDNN 錯誤原因未查」更正：是 smoke 腳本自身 bug（合成 batch 6 通道 vs 模型 8 slot，index_select 越界、非同步報在 conv3d），修正後 8/8 PASS；no-go 仍只來自老師 G6 參照閘（來源 M0_RESULT §5，b37bed9）；已改結果卡、決策卡 §10、handoff。
+
+## [2026-12-03] result | SAM Stage 2 離線檢查（0-45，GoM VAL30，不訓練）：所有 SAM 組「未顯示有用」，Stage 2 SAM 維持關閉
+- 使用者「先跑跑看吧」後照 12-01 事前判準執行；thin8 四條件全未過（補油像素 precision .014–.029<.60、LRH 擦掉 3,471 真油、IoU 低於 P 與 t5）；95 窗 71 窗單區域，與 P39 機制相同；限制：單老師 seed、窗抽樣用 GT、只測 ViT-H、GoM 不等於臺灣。
+- 新增 `wiki/experiments/20261203_SAM_Stage2_離線檢查_GoM_VAL30_未顯示有用_結果.md`；改 `wiki/models/LFMDA.md`；index 加一行；覆寫 `.agents/handoff.md` 快照。
+
+## [2026-12-03] 啟動 | P80（P77 路線 X）使用者覆寫 M0 老師參照閘後 13:02 開跑，未結案
+- 使用者裁決覆寫 G6 參照閘（GoM VAL 油格 δ>0 58.8%<75%）；commit 4624bae；鏈 CTRL（λ=0,S42,到 VE2）→M0-c→X→M1，約 3 h GPU，不讀臺灣 GT；W `/home/alanyh/oil_dataset/new/_p80_pcd_routex_20261203/`，日誌 `m1_chain.log`。結果標「M0 老師參照覆寫＋G5 覆寫的有界探索」。
+- 追加 `wiki/experiments/20261203_P80_路線X_M0_老師G6參照閘未過_TierNoGo_結果.md` 末節、`.agents/decisions/20261203_P77_PCD本體修繕路線X_三方共識.md` §10 末行；覆寫 `.agents/handoff.md` 快照。
+
+## [2026-12-03] result | P80 路線 X M1：X 組通過 M1（止血與機制成立），臺灣 IoU 未知；M2 待授權，P80 未整體結案
+- 15:26 EXIT=0；S42 單 seed、M0 老師參照覆寫＋G5 覆寫的有界探索、未讀臺灣 GT；對老師 G6 原型違反率仍 .38／.44，a_o 為 CTRL 的 4–5 倍。
+- 新增 `wiki/experiments/20261203_P80_路線X_M1_X組通過_止血與機制_結果.md`；改 M0 結果卡末行、`.agents/decisions/20261203_P77_PCD本體修繕路線X_三方共識.md` §10 末行、`wiki/models/LFMDA.md`、`wiki/concepts/研究問題與未解事項.md`；index 加一行；覆寫 `.agents/handoff.md` 快照。
+
+## [2026-12-03] experiment | P80 路線 X M2 開跑（16:37，commit 913fdc3；非結案，無結論）
+- 使用者於 M1 通過後授權 M2（「好 做」）；S42 單 seed，CTRL＋X 各最多 40k 步 → seal（重過 M1 閘）→ 只開一次臺灣 GT；預計 12-04 02:15 完成，日誌 `/home/alanyh/oil_dataset/new/_p80_pcd_routex_20261203/m2_chain.log`。
+- 追加：`wiki/experiments/20261203_P80_路線X_M1_X組通過_止血與機制_結果.md`（M2 開跑一節）、`.agents/decisions/20261203_P77_PCD本體修繕路線X_三方共識.md` §10 末行；局部覆寫 `.agents/handoff.md` 快照。
+
+## [2026-12-03] 授權 | P80 路線 X 條件式 3-seed 使用者預先授權（21:19；非結案，無結論）
+- 原話「我覺得接著跑吧，因為那個時候我不可能是醒著的 你就接這繼續幫我跑3seed」；commit 65b0b4a；`run_s3.sh` 等 M2 結束，僅 M2 判 `X_promotes_to_3seed` 才跑（否則 EXIT=5）；S44、S45 各 CTRL＋X，先 smoke；預算約 19–20 h，預計 12-04 約 22:00；日誌 `s3_chain.log`。M2 進度：CTRL 完成（VE9 best，GoM macro-3 .377），X 預計 12-04 02:30 結束。
+- 追加：`wiki/experiments/20261203_P80_路線X_M1_X組通過_止血與機制_結果.md`（3-seed 預先授權一節）、`.agents/decisions/20261203_P77_PCD本體修繕路線X_三方共識.md` §10 末行；局部覆寫 `.agents/handoff.md` 快照。
+
+## [2026-12-04] result | P80 路線 X M2：判 X_stops_at_M2，大林崩壞修復、其他22 未達 3-seed 門檻，依共識收線
+- 04:27 結束；S42 單 seed、有界探索、臺灣非盲；其他22 Δ +.0286（門檻 +.03），條件式 3-seed 未啟動（EXIT=5）；大林 Δ +.093；P80 整體結案，去留待使用者裁決。
+- 新增 `wiki/experiments/20261204_P80_路線X_M2_X止步_大林修復_其他22未達門檻_結果.md`；改 M1 結果卡末節、`.agents/decisions/20261203_P77_PCD本體修繕路線X_三方共識.md` §10 末行、`wiki/models/LFMDA.md`、`wiki/concepts/研究問題與未解事項.md`；index 加一行；覆寫 `.agents/handoff.md` 快照。
+
+## [2026-12-04] experiment | P80 路線 X：使用者覆寫 M2 升階閘，3-seed（S44、S45）啟動（非結案）
+- 08:15 使用者要求補跑 seed；commit e164e13（`OVERRIDE_M2.md`、`run_s3_override.sh`）；每 seed CTRL＋X 40k 步＋臺灣 GT 一次，大林 Δ<−.10 即停；約 19–20 h，預計 12-05 清晨，GPU 占用；Stage 2 待設計／待授權。
+- 追加：`wiki/experiments/20261204_P80_路線X_M2_X止步_大林修復_其他22未達門檻_結果.md`（「後續」節）、`.agents/decisions/20261203_P77_PCD本體修繕路線X_三方共識.md` §10 末行；覆寫 `.agents/handoff.md` 快照。
+
+## [2026-12-04] writeback | SAM1＋LRH HRDA 改碼與 CPU 驗證獲使用者授權，實作進行中
+- 覆寫 `.agents/handoff.md` 目前狀態與授權邊界；保留 P80 3-seed GPU 保護，最新進度未核實；GPU／正式訓練仍待另行授權。
+- `index.md` 修正 handoff 的快照說明；本次僅記錄開始與授權，不建凍結卡或結果卡；Claude 討論來源與待收尾見 handoff。
+
+## [2026-12-04] writeback | SAM1＋LRH HRDA 實作與 CPU 準備完成，GPU／訓練仍待授權
+- 覆寫 `.agents/handoff.md` 的 SAM1 當前狀態與下一步；工程收據見產物目錄 `verification.json`、`cpu_preparation.json`，歷史診斷產物見 `historical/`。
+- 僅工程完成記錄，未凍結、未開訓，未產生新科學結論；保留 P80 GPU 保護；index 摘要仍正確，未新增頁面。

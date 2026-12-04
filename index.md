@@ -18,9 +18,21 @@
 - [20261127_P71補seed_S43_S44_inconclusive_結果](wiki/experiments/20261127_P71補seed_S43_S44_inconclusive_結果.md) — P71 補 seed S43／S44 vs P70 同 seed，判 inconclusive。
 - [20261126_P71_GTcentric_LR窗置中_pilot負向_結果](wiki/experiments/20261126_P71_GTcentric_LR窗置中_pilot負向_結果.md) — P71 HRDA H-B 訓練 LR 窗改 GT 置中清單政策，單 seed 對 P70 S42 判 pilot 負向（不可歸因置中本身）。
 - [20261125_P70補seed_S43_S44_事前設計](wiki/experiments/20261125_P70補seed_S43_S44_事前設計.md) — P70 補 seed S43／S44 事前設計與結果（探索性、主分類只用新 seed vs P59 S42；11-26 完成，判 inconclusive）。
-- [20261126_P72_HRDA_HA512滑窗三seed_vs_P70_事前設計](wiki/experiments/20261126_P72_HRDA_HA512滑窗三seed_vs_P70_事前設計.md) — P72 HRDA H-A（context 512）沿用 P70 滑窗，三 seed vs P70 H-B 1024；FROZEN v1，事前設計，11-27 16:22 已自動接跑。
+- [20261126_P72_HRDA_HA512滑窗三seed_vs_P70_事前設計](wiki/experiments/20261126_P72_HRDA_HA512滑窗三seed_vs_P70_事前設計.md) — P72 HRDA H-A（context 512）沿用 P70 滑窗，三 seed vs P70 H-B 1024；FROZEN v1，事前設計；已完成，結果見下行。
 - [20261127_P73_H1-A-v3_ctxK4共享LR窗_S42_事前設計](wiki/experiments/20261127_P73_H1-A-v3_ctxK4共享LR窗_S42_事前設計.md) — P73（H1-A-v3，ctx K4 特徵融合＋共享 LR 窗）S42 單 seed pilot 事前設計；FROZEN v1，已完成。
 - [20261127_P73_H1-A-v3_ctxK4共享LR窗_S42_結果](wiki/experiments/20261127_P73_H1-A-v3_ctxK4共享LR窗_S42_結果.md) — P73 S42 結果：品質在容忍內、推論成本約 K4 的 .529 倍，分類值得考慮補 seed（非方法支持）。
+- [20261128_P72_HRDA_HA512滑窗三seed_no_decisive_difference_結果](wiki/experiments/20261128_P72_HRDA_HA512滑窗三seed_no_decisive_difference_結果.md) — P72 H-A 512 滑窗三 seed vs P70 H-B 1024 三 seed，GoM VAL 判 no_decisive_difference，工程選擇 512。
+- [20261128_P74_HRDA_HB1024_物理底噪尺度雜訊_S42pilot_事前設計](wiki/experiments/20261128_P74_HRDA_HB1024_物理底噪尺度雜訊_S42pilot_事前設計.md) — P74 P70 H-B 底模＋分波段底噪尺度訓練雜訊，單 seed S42 pilot 事前設計；已完成，結果見下行。
+- [20261128_P74_HRDA_HB1024_物理底噪尺度雜訊_S42pilot_inconclusive_結果](wiki/experiments/20261128_P74_HRDA_HB1024_物理底噪尺度雜訊_S42pilot_inconclusive_結果.md) — P74 S42 pilot vs P70：ΔM −.019、Δ_dep −.012，判 inconclusive；臺灣未評，補 seed 未授權。
+- [20261128_P75_HRDA_HA512_GT置中_三seed_事前設計](wiki/experiments/20261128_P75_HRDA_HA512_GT置中_三seed_事前設計.md) — P75 HRDA H-A 512 GT 置中訓練 context 窗三 seed vs P72 滑窗，補齊 2×2；FROZEN v1，已完成，結果見下一行。
+- [20261129_P75_HRDA_HA512_GT置中_三seed_no_decisive_difference_結果](wiki/experiments/20261129_P75_HRDA_HA512_GT置中_三seed_no_decisive_difference_結果.md) — P75 H-A 512 GT 置中三 seed vs P72 滑窗，GoM VAL 判 no_decisive_difference；含 P70／P71／P72／P75 2×2 總表。
+- [20261130_P76_P71加V3+像素stem三seed_inconclusive_結果](wiki/experiments/20261130_P76_P71加V3+像素stem三seed_inconclusive_結果.md) — P76 P71＋V3+ 像素 stem 三 seed vs P71 同 seed，thin8 判 inconclusive；臺灣非盲；附 attention 整景遠處 FP 診斷（事後探索）。
+- [20261202_P79_V3plus_tap5反卷積三seed_inconclusive_結果](wiki/experiments/20261202_P79_V3plus_tap5反卷積三seed_inconclusive_結果.md) — P79 P71＋V3+（low-level 由 Prithvi tap 5＋反卷積）三 seed vs P71／P76，thin8 兩項皆 inconclusive；臺灣非盲描述；V3+ low-level 支線收線。
+- [20261203_SAM_Stage2_離線檢查_GoM_VAL30_未顯示有用_結果](wiki/experiments/20261203_SAM_Stage2_離線檢查_GoM_VAL30_未顯示有用_結果.md) — 不訓練的離線診斷（0-45）：原版 SAM ViT-H 修補 P71 S43 老師偽標籤，LRH 與補油組在 thin8 四條件全未過（補油像素 precision .014–.029、LRH 擦掉真油、95 窗 71 窗單區域同 P39），t5 門檻可取代；Stage 2 SAM 維持關閉；限制含單老師 seed、窗抽樣用 GT、只測 ViT-H。
+- [20261204_P80_路線X_M2_X止步_大林修復_其他22未達門檻_結果](wiki/experiments/20261204_P80_路線X_M2_X止步_大林修復_其他22未達門檻_結果.md) — P80 路線 X M2：S42 單 seed 判 X_stops_at_M2；大林崩壞修復，其他22 未達 3-seed 門檻且在 seed 變異內，依共識收線；有界探索、臺灣非盲。
+- [20261203_P80_路線X_M1_X組通過_止血與機制_結果](wiki/experiments/20261203_P80_路線X_M1_X組通過_止血與機制_結果.md) — P80 路線 X（PCD 本體修繕）M1：S42 單 seed 判 X_passes_M1（止血與機制成立）；覆寫下的有界探索、未讀臺灣 GT，臺灣 IoU 未知，M2 待授權。
+- [20261203_P80_路線X_M0_老師G6參照閘未過_TierNoGo_結果](wiki/experiments/20261203_P80_路線X_M0_老師G6參照閘未過_TierNoGo_結果.md) — P77 路線 X（PCD 本體修繕）M0：M0-a 24/24 通過，M0-b 老師 GoM 參照閘未過（油格 δ>0 58.8%<75%），判 Tier-1 工程 no-go、X 組未訓練；結論限於「凍結 G6 單一原型當固定參照的前提不成立」，非路線 X 否定；G5 覆寫探索、不讀臺灣 GT。
+- [20261202_P77_LFMDA_Stage1_PCDenc_P76stem底座_undetermined_結果](wiki/experiments/20261202_P77_LFMDA_Stage1_PCDenc_P76stem底座_undetermined_結果.md) — P77 LFMDA Stage 1（HRDA 師生 PCD-enc，P76 stem V3+ 底座）單 seed vs P76 S42，判 undetermined；臺灣非盲
 - [20261119_P59_HRDA式監督多解析度H-B_不可判定_結果](wiki/experiments/20261119_P59_HRDA式監督多解析度H-B_不可判定_結果.md) — P59 HRDA 式 H-B（context 1024）單 seed 對 ctx K4 S42 的 VAL 判定與臺灣描述性對照。
 - [20261122_P62-D4_老師stride檢查_結果](wiki/experiments/20261122_P62-D4_老師stride檢查_結果.md) — P62-D4 不訓練檢查：P59 固定模型改外層 stride，precision 落差主要來自 20210609 15RVM 單張。
 - [20261122_P62-D2_老師偽油錯誤類型_blob_dominant_結果](wiki/experiments/20261122_P62-D2_老師偽油錯誤類型_blob_dominant_結果.md) — P62-D2 不訓練分析：GoM VAL 上 P59 老師 τ 偽油 FP 多離 GT 超過 16 px（整塊誤判為主，僅描述）。
@@ -99,6 +111,13 @@
 
 ## 實驗設計與逐案決策
 
+- [P77 PCD 本體修繕（路線 X，三方共識）](.agents/decisions/20261203_P77_PCD本體修繕路線X_三方共識.md) — agy 主持 R5 收斂（皆 ACCEPT）：凍結 W=I 與 G6 原型、平方間隔 cosine loss、q 折減、λ 延遲 warmup、ρ=0.20 限幅與 D-arm 對照；M0-a/b/c→M1→M2→3-seed 分階閘門、S0a–S4 分流；揭露 S44 臺灣結果先於交接稿被讀（分流僅供參考）；設計共識、無執行授權、G5 須重簽。
+- [P77 大林崩壞修復：A 診斷與 B 單一修法（三方共識）](.agents/decisions/20261202_P77修復_三方共識_A診斷B單一修法.md) — Claude 主持四輪收斂：先做零訓練、不讀臺灣 GT 的 A1–A5 診斷與 RC1／RC2／RC3 事前切點，B 最多一種單一修法；agy 少數意見主張收線轉 Rank 1／2；§7 12-03 A 階段已執行並三方判讀（建議不進 B，待使用者裁決）。
+- [早停合理性、訓練品質與欠擬合／過擬合診斷（三方共識）](.agents/decisions/20261201_早停合理性_訓練品質與欠擬合過擬合診斷_三方共識.md) — agy 主持四輪收斂：35-run 訓練動態稽核，釐清早停與 Cosine 排程錯配、排除 `best_ve` 後之作業點漂移與少數退化候選，定出 D0→D1→D2/D3 診斷與 B0／T1–T4 單因子驗證優先序（無執行授權）。
+- [P79 設計草稿：V3+ low-level 改由 Prithvi tap 5＋反卷積（使用者裁決與 agy 審查）](.agents/decisions/20261201_P79_V3plus_tap5反卷積_設計草稿討論_使用者裁決與agy審查.md) — 使用者要求做同骨幹版 V3+；agy R1–R5 審查（非三方）；12-02 結案 inconclusive（結果見下一行），經 symlink 修復臺灣影像路徑後續跑。
+- [臺灣 Context 後續、1024／舊 GT-centric 導入 LFMDA 與 UDA 規劃、V3→V3+ 決策（三方共識）](.agents/decisions/20261130_臺灣Context後續_GTcentric導入LFMDA與UDA規劃_V3plus決策_三方共識.md) — agy 主持五輪收斂：評估舊 GT-centric 老師＋context 學生入 LFMDA 風險、提出 Rank 0–5 排序與分層零訓練 gate、P76 兩層決策與反向封閉（無執行授權）。
+- [P76 P71＋V3+ 像素 stem 設計凍結：Claude×Codex×agy 三方共識](.agents/decisions/20261130_P76_P71加V3+像素stem設計_三方共識.md) — 實驗卡 1–6 凍結版與逐輪共識紀錄；以 P71 為底，主指標 GoM VAL 八細景 pooled IoU。
+- [P74 物理底噪尺度雜訊：三方共識 v3 與底模改 P70 增修](.agents/decisions/20261128_P74_物理底噪尺度雜訊_三方共識與底模改P70.md) — agy 主持 v3（底模 ctx K4）＋Claude 主持 11-28 增修；設計簽核，不構成 launch 授權。
 - [HRDA 與 ctx K4 融合架構可行性與前置閘門（三方共識）](.agents/decisions/20261125_HRDA與ctxK4融合架構可行性與前置閘門_三方共識.md) — 特徵層融合候選與零訓練前置驗證。H1 整景配對幾何見[勘誤](wiki/corrections.md)。
 - [P71 補 seed S43／S44：授權與啟動紀錄](.agents/decisions/20261126_P71補seed_S43_S44_啟動.md) — 使用者裁決的探索性延伸，與 P70 做同 seed 配對比較。
 - [P71 HRDA 式 GT 置中 LR 窗（事前設計，FROZEN v1）](.agents/decisions/20261125_P71_HRDA式GTcentric_LR窗置中_事前設計.md) — P70 H-B 只改訓練 LR 1024 窗為以油元件置中，單 seed S42 vs P70 S42。
@@ -327,7 +346,7 @@
 
 - [作廢清冊](wiki/corrections.md) — 整頁與單項作廢紀錄的查閱入口。
 - [README](.agents/README.md) — 協作文件、agent 與 skill 的入口。
-- [handoff](.agents/handoff.md) — 最近工作與接手摘要；舊條目保留歷史。
+- [handoff](.agents/handoff.md) — 目前進行中與待授權工作的可覆寫交接快照。
 - [consensus](.agents/consensus.md) — 協商紀錄與逐案決議的入口。
 
 ## 舊版獨立筆記
