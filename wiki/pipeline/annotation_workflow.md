@@ -1,4 +1,5 @@
 ---
+date: 2026-05-12
 type: pipeline
 tags: [annotation, labelme, qgis, gpkg, json, mask]
 related: [OIL_PROJECT_VRT_0422.md]
@@ -93,3 +94,7 @@ Sentinel-2 的 tile 邊界是固定的 UTM 座標，acolite 和 sen2like 處理�
 
 - `gpkg_to_labelme.py` 目前為單場景硬編碼，若要批次處理多個場景需要改寫成接受資料夾或命令列參數的版本
 - REF_TIF 路徑規則：`images/{scene_name}/10m/S2A_MSI_*.tif`，可用 glob 自動配對
+
+## 變更紀錄
+
+- 2026-12-10｜補建此節（lint）｜依據 [[lint_20261210]]

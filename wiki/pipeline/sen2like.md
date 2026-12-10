@@ -1,4 +1,5 @@
 ---
+date: 2026-05-04
 type: pipeline
 stage: preprocess
 tags: [sen2like, sentinel-2, landsat, fusion, harmonization, atmospheric-correction]
@@ -125,3 +126,7 @@ Sen2Like 以下列「共同波段」進行跨衛星光譜一致化，**訓練模
 
 - CPU / 記憶體：`htop`
 - 磁碟空間：`df -h`（`run_pipeline.py` 會自動清理，仍需確認）
+
+## 變更紀錄
+
+- 2026-12-10｜補建此節（lint）｜依據 [[lint_20261210]]

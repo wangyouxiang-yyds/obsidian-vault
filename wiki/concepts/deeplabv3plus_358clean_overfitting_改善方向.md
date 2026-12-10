@@ -175,3 +175,7 @@ backbone.conv1 = new
 
 - [[DeepLabV3+]] — 工程紀錄：現行 ResNet-50 架構、8 通道設定、class_weights
 - [[deeprx_vae_架構與運作機制]] — v3/v9 stage1 VAE 路線（本頁改善方向要超越的對象）
+
+## 變更紀錄
+
+- 2026-12-10｜補建此節（lint）｜依據 [[lint_20261210]]

@@ -1,4 +1,5 @@
 ---
+date: 2026-06-03
 type: concept
 tags: [unsupervised, anomaly-detection, isolation-forest, oil-spill, sentinel-2, cloud-masking]
 related: [Duan2022_HOSD_IsolationForest, hard_negative_mining, cloud_optimized_geotiff]
@@ -132,3 +133,7 @@ Lee et al. 先遮罩 land／cloud／ship，再以 N-FINDR `p=2` 從同一 Sentin
 - [[hard_negative_mining]] — HNM 亦可與 iForest pseudo label 結合
 - [[DeepLabV3+]] — 下游語義分割模型
 - [[Lee2025_NFINDR_SAM_小型油污]] — N-FINDR + SAM 方法、限制與 verifier 消融建議
+
+## 變更紀錄
+
+- 2026-12-10｜補建此節（lint）｜依據 [[lint_20261210]]

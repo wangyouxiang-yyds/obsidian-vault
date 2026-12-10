@@ -1,4 +1,5 @@
 ---
+date: 2026-05-22
 type: dataset
 name: MS6_sen2like
 location: /home/alanyh/oil_dataset/new/full_band/

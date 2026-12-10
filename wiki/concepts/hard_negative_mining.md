@@ -1,4 +1,5 @@
 ---
+date: 2026-05-22
 type: concept
 tags: [training, technique, imbalance]
 related: []
@@ -22,3 +23,7 @@ related: []
 
 ## 相關頁面
 - [OIL_PROJECT_VRT_0422.md](../pipeline/OIL_PROJECT_VRT_0422.md)
+
+## 變更紀錄
+
+- 2026-12-10｜補建此節（lint）｜依據 [[lint_20261210]]

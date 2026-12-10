@@ -1,4 +1,5 @@
 ---
+date: 2026-06-24
 type: pipeline
 tags: [preprocess, vrt, sen2like, patch, fold-split, hnm, 8band, oil-detection]
 project: OIL_PROJECT_MutiBand_VRT

@@ -364,3 +364,7 @@ v9 強化「先排陸地+雲」正好就是在避免**真正會出問題**的 co
 - [[unsupervised_oil_detection]] — Unsupervised 油汙偵測方法總覽
 - [[20260603_Unsupervised油汙偵測初探]] — 本專案初探實驗
 - [[20260613_iForest_LocalContrast_B4B8B11_全場景實驗總結]] — 全場景實驗結果
+
+## 變更紀錄
+
+- 2026-12-10｜補建此節（lint）｜依據 [[lint_20261210]]

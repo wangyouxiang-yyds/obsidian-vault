@@ -1,3 +1,9 @@
+---
+date: 2026-05-05
+type: environment
+tags: [gemini-cli, mcp, docker]
+---
+
 # Gemini CLI MCP 在 Docker 容器內的設定與持久化
 
 ## 問題分析
@@ -63,3 +69,7 @@ docker run -it --rm \
 gemini mcp list
 ```
 應顯示 `✓ obsidian: ... - Connected`。
+
+## 變更紀錄
+
+- 2026-12-10｜補建此節（lint）｜依據 [[lint_20261210]]

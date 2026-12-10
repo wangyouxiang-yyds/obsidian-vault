@@ -1531,3 +1531,16 @@
 ## [2026-12-09] decision | P87 LFMDA Prithvi 全流程 S42 凍結與 launch（無結果數字）
 - 使用者裁決：smoke 產物（75 GB）刪除、只跑 S42；REVISIONS 併入凍結 CARD（GT_expand `0fc937f`，FROZEN.sha256）。16:24:52 launch `run_p87.sh 42`（Stage 1→SAM1→Stage 2，持 GPU flock）；S44 未授權。
 - 新增 `.agents/decisions/20261209_P87_LFMDA_Prithvi全流程_S42_凍結卡.md`；里程碑決策卡末尾加「後續」；更新 `index.md`、`.agents/handoff.md`；無知識頁改動、無作廢。
+
+## [2026-12-10] lint | 第二次雙週健檢（延後 1 天）與 CLAUDE.md 檔頭／§6 日期更新
+- 報告 `outputs/lint_20261210.md`；修 `index.md`（15 行超長摘要縮短、補 P67 事前設計頁與 lint 各一行）、`wiki/experiments/20261203_P80_路線X_M0_老師G6參照閘未過_TierNoGo_結果.md`（status 改 completed）、`.agents/handoff.md`（Git 節）、`CLAUDE.md`（檔頭下次檢查 2026-12-23、§6 版本日期）。
+- 勘誤表無變動；上次 10 項裁決皆仍待決，新增 P86 無結果卡等 4 項待使用者裁決。
+
+## [2026-12-10] result | 補建 P51／P56／P60／P86 四張結果卡並改寫知識頁（事後補寫，使用者裁決）
+- 新增 `wiki/experiments/20261111_P51_GoM_only_ROI三seed_no_decisive_difference_結果.md`、`20261118_P56_GTcentric背景比例r10r13r15_背景放大壓低臺灣FP_結果.md`、`20261120_P60_ROI限制新增背景_臺灣FP未穩定下降_inconclusive_結果.md`、`20261209_P86_HRLR雙尺度PCD_兩seed_不可判定_結果.md`；P52 結果卡加「設計凍結與執行紀錄」節（自 index 移入）。
+- 改寫 `wiki/concepts/背景比例研究線.md`、`wiki/concepts/研究問題與未解事項.md`、`wiki/models/LFMDA.md`；更新 `index.md`（P51 完成行與 P52 凍結細節行縮為一行、新增三行）、`.agents/handoff.md`；無新增作廢；institution 現況檔由主對話回寫。
+
+## [2026-12-10] lint | 使用者裁決 lint §3 待決項並執行（模型路線、評估口徑、中止紀錄、格式批次、清理）
+- 改 `wiki/models/模型路線總覽.md`（補五列）、`wiki/concepts/評估口徑.md`（擴充）、P56／P86 結果卡（裁決一行）；新增 P84、P68 中止紀錄頁；`CLAUDE.md` §3.2 加類型歸類對照；` sen2like.md` 搬 `outputs/20260504_sen2like_舊版筆記.md`，`20260711` harness 快照標作廢（`wiki/corrections.md` 新增 1 列）。
+- 格式批次（45 頁補 date／變更紀錄節／frontmatter、8 頁論文 status 對應 D3）與逐項紀錄見 `outputs/lint_20261210.md` §5。
+

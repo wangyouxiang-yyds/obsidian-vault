@@ -1,4 +1,5 @@
 ---
+date: 2026-06-03
 type: paper
 title: "Hyperspectral Oil Spill Detection with Unsupervised Learning (HOSD Dataset)"
 authors: Duan et al.

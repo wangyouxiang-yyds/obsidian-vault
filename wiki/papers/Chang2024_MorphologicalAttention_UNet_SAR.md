@@ -1,6 +1,8 @@
 ---
+date: 2026-08-25
 type: paper
-status: methods-read
+status: running
+reading_status: methods-read
 reading_scope: abstract-introduction-and-methods
 title: "Marine Oil Pollution Monitoring Based on a Morphological Attention U-Net Using SAR Images"
 authors: Lena Chang, Yi-Ting Chen, Ching-Min Cheng, Yang-Lang Chang, Shang-Chih Ma

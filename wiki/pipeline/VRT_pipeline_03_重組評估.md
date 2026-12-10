@@ -1,4 +1,5 @@
 ---
+date: 2026-06-24
 type: pipeline
 tags: [reconstruction, evaluation, sliding-window, tta, cloud-mask, prevalence, oil-detection, annot-only]
 project: OIL_PROJECT_MutiBand_VRT
@@ -230,3 +231,7 @@ result-seg/
 - [[DeepLabV3+]] — 模型工程紀錄
 - [[20260614_DeepRX_EM_v3_全場景實驗總結]] — 無監督對照（Recall=0.371）
 - [[deeplabv3plus_358clean_overfitting_改善方向]] — A1/A4/A3 改善計畫
+
+## 變更紀錄
+
+- 2026-12-10｜補建此節（lint）｜依據 [[lint_20261210]]

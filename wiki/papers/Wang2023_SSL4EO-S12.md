@@ -1,4 +1,5 @@
 ---
+date: 2026-07-14
 type: paper
 title: "SSL4EO-S12: A Large-Scale Multimodal, Multitemporal Dataset for Self-Supervised Learning in Earth Observation"
 authors: Yi Wang, Nassim Ait Ali Braham, Zhitong Xiong, Chenying Liu, Conrad M. Albrecht, Xiao Xiang Zhu

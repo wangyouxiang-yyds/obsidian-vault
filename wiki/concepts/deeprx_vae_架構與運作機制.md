@@ -686,3 +686,7 @@ NDOI z-score 也過不了關 → 整 patch 被誤判為油汙
 - [[unsupervised_oil_detection]] — Unsupervised 油汙偵測方法總覽
 - [[20260614_DeepRX_EM_v3_全場景實驗總結]] — v9 DeepRX+EM 全場景實驗結果（Recall=0.371，16.4× vs iForest）
 - [[柯弈仲2008_光學衛星影像海洋異常物偵測]] — 早期光學衛星海洋異常偵測文獻
+
+## 變更紀錄
+
+- 2026-12-10｜補建此節（lint）｜依據 [[lint_20261210]]

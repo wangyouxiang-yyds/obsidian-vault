@@ -1,6 +1,8 @@
 ---
+date: 2026-08-25
 type: paper
-status: preliminary
+status: running
+reading_status: preliminary
 title: "Detection of oil spill based on CBF-CNN using HY-1C CZI multispectral images"
 authors: Kai Du, Yi Ma, Zongchen Jiang, Xiaoqing Lu, Junfang Yang
 year: 2022

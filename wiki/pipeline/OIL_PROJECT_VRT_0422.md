@@ -1,3 +1,9 @@
+---
+date: 2026-05-05
+type: pipeline
+tags: [0422-vrt, sliding-window]
+---
+
 # OIL_PROJECT_MutiBand_0422_VRT_training 專案說明
 
 **核心理念：全面虛擬化與動態讀取**
@@ -76,3 +82,7 @@
 - **Dataset (NAS)**: \`/mnt/backup/oil_dataset/new/full_band/\`
 - **VRT Files**: \`/mnt/backup/oil_dataset/new/full_band/vrt/\`
 - **Results**: \`OIL_PROJECT_MutiBand_0422_VRT_training/result-seg/\`
+
+## 變更紀錄
+
+- 2026-12-10｜補建此節（lint）｜依據 [[lint_20261210]]

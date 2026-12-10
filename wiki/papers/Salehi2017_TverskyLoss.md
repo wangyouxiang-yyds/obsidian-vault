@@ -1,4 +1,5 @@
 ---
+date: 2026-07-14
 type: paper
 title: "Tversky loss function for image segmentation using 3D fully convolutional deep networks"
 authors: Seyed Sadegh Mohseni Salehi, Deniz Erdogmus, Ali Gholipour

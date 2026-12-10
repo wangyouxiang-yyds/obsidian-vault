@@ -1,4 +1,5 @@
 ---
+date: 2026-10-01
 type: concept
 reading_status: partial_abstract_introduction
 tags: [PEFT, fine-tuning, transfer-learning, foundation-model, Prithvi, LoRA]
@@ -67,3 +68,7 @@ segmentation decoder
 - [[self_supervised_pretraining_遙測]] — 預訓練、linear probing 與 fine-tuning 的上游概念
 - [[deeplabv3plus_358clean_overfitting_改善方向]] — 本專案既有 pretrained backbone 與微調策略脈絡
 - [[跨海域_source-only_zero-shot油污偵測]] — source-only、UDA 與 target-blind 的協定區分
+
+## 變更紀錄
+
+- 2026-12-10｜補建此節（lint）｜依據 [[lint_20261210]]

@@ -1,4 +1,5 @@
 ---
+date: 2026-05-11
 type: model
 tags: [OSDMamba, SwinUMambaD, Mamba, SSM, segmentation, RTX5090]
 related: [DeepLabV3+.md, ../papers/OSDMamba_摘要.md, ../pipeline/project_overview.md]

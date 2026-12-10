@@ -2,7 +2,11 @@
 date: 2026-07-11
 type: pipeline
 tags: [harness, ai-collaboration, institution, agent-dispatch, multi-agent, snapshot, claude-code, antigravity, codex, oil-detection]
+validity: superseded
+superseded_by: "[[20261111_AI協作Harness現況快照]]"
 ---
+
+> ⚠ 已作廢（2026-12-10，使用者授權由 vault 維護者決定）：harness 制度已大幅變更；現行正本為 institution（`/home/alanyh/.agents/institution/README.md`），晚一版的 vault 快照見 [[20261111_AI協作Harness現況快照]]
 
 # AI 協作 Harness 現況快照（2026-07-11）
 

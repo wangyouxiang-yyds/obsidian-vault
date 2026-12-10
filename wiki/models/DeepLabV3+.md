@@ -1,4 +1,5 @@
 ---
+date: 2026-05-11
 type: model
 tags: [DeepLabV3+, ResNet50, segmentation, baseline, FocalLoss]
 related: [OSDMamba.md, ../pipeline/project_overview.md]

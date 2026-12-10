@@ -1,4 +1,5 @@
 ---
+date: 2026-05-30
 updated: 2026-07-24
 validity: superseded
 superseded_by: "[[來源分折與封存測試]]"
@@ -94,3 +95,7 @@ superseded_by: "[[來源分折與封存測試]]"
 - 曾規劃作為外部驗證的「A-only cohort」（非正式估計約 84 景量級）實測精確組成為 90 景＝36 具名事故 Atlantic 相關景＋53 GoM 景＋1 秘魯景，**零個新事件**——語料內目前沒有乾淨的事件級 out-of-distribution 驗證集。
 
 因此「策略二：特定事件留出法」所設想的效果，在現行 3-fold（策略四）下並未真正達成；策略二式的驗證需要額外建立獨立的 holdout（見 [[GT_expand_pipeline]] 中 named-incident OOD holdout 的封存清單，`analysis/named_incident_holdout/`）。完整稽核結果、統計方法論修正（Evaluation Contract v1.0）與後續路線見 [[20260716_資料溯源洩漏與評估合約v1]]。
+
+## 變更紀錄
+
+- 2026-12-10｜補建此節（lint）｜依據 [[lint_20261210]]

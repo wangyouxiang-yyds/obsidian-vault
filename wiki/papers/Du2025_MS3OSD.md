@@ -1,6 +1,8 @@
 ---
+date: 2026-08-25
 type: paper
-status: preliminary
+status: running
+reading_status: preliminary
 title: "MS3OSD: A Novel Deep Learning Approach for Oil Spills Detection Using Optical Satellite Multisensor Spatial-Spectral Fusion Images"
 authors: Kai Du, Yi Ma, Zhongwei Li, Rongjie Liu, Zongchen Jiang, Junfang Yang
 year: 2025

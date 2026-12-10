@@ -1,4 +1,5 @@
 ---
+date: 2026-05-04
 type: pipeline
 tags: [overview, OSDMamba, DeepLabV3+, multiband, segmentation]
 ---

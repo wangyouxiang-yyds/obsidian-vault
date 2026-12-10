@@ -1,6 +1,8 @@
 ---
+date: 2026-08-25
 type: paper
-status: preliminary-needs-fulltext
+status: running
+reading_status: preliminary-needs-fulltext
 title: "人工智慧之U-Net架構用於海上油污的光學影像偵測"
 authors: 周芷蘭（Chih-Lan Chou）
 year: 2021

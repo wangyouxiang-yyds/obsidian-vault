@@ -1,6 +1,8 @@
 ---
+date: 2026-08-25
 type: paper
-status: preliminary
+status: running
+reading_status: preliminary
 title: "Detection of Marine Oil Spill from PlanetScope Images Using CNN and Transformer Models"
 authors: Jonggu Kang, Chansu Yang, Jonghyuk Yi, Yangwon Lee
 year: 2024

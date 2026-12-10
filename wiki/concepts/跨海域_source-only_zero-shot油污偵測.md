@@ -1,4 +1,5 @@
 ---
+date: 2026-08-25
 type: concept
 tags: [domain-generalization, source-only, zero-shot, cross-region, target-blind, optical, oil-spill]
 related: [wiki/datasets/dataset_split_strategy.md, wiki/concepts/acolite_vs_sen2like.md]

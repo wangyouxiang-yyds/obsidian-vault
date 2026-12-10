@@ -42,3 +42,7 @@ project: OIL_PROJECT_MutiBand_0422_VRT_training
 - [[GT_expand_pipeline]] — fork 版本（GT-centric patch，對照實驗）
 - [[deeplabv3plus_358clean_overfitting_改善方向]] — 共用改善方向分析（A1/A2/C1~C4）
 - [[DeepLabV3+]] — 模型工程紀錄
+
+## 變更紀錄
+
+- 2026-12-10｜補建此節（lint）｜依據 [[lint_20261210]]

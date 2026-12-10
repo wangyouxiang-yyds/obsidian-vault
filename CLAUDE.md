@@ -4,7 +4,7 @@
 Codex 經 `AGENTS.md` 也讀本檔；規則與 harness 無關，雙方都照做。
 
 > **更新節奏（使用者 2026-11-11 裁決）**：本檔每 14 天檢查並更新一次，與 §4 健檢 lint 同次執行。
-> - 最後全面更新：**2026-11-27**　下次檢查：**2026-12-09**
+> - 最後全面更新：**2026-12-10**　下次檢查：**2026-12-23**
 > - 「規則」各節（目錄、記錄格式、Git、啟動）只在制度改變時修改；
 >   「§6 目前研究基線快照」每 14 天依近期結論更新，舊內容不在本檔保留（歷史在 wiki 頁面與 log.md）。
 > - 實驗結論變動很快，不以本檔為準：最新研究數字以 `/home/alanyh/.agents/institution/research/oil_spill_project_status.md`、
@@ -68,6 +68,7 @@ obsidian-vault/
 ### 3.2 log.md — 操作紀錄
 - 每筆一個標題：`## [YYYY-MM-DD] 類型 | 一句話說明`，下面最多 3 行條列（改了哪些檔、指向哪頁）。
 - 類型：`ingest`、`experiment`、`prereg`、`result`、`decision`、`correction`、`writeback`、`lint`、`restore`、`harness`。
+- 不在清單內的類型照下列歸類（使用者 2026-12-10 裁決「照我們定的規則去歸類」，不新增類型；舊紀錄不改）：啟動／停止／授權（`process` 同）→ `experiment`（實驗的 process）或 `harness`（環境、容器、工具）；共識（`consensus`）→ `decision`；清理（`cleanup`）→ `harness`；`infra` → `harness`。
 - **不要**用 `- YYYY-MM-DD｜…` 條列體記新紀錄（2026-11-01～11-11 曾如此，已不再沿用；舊紀錄不改）。
 - 細節（數字、時間線、seed 結果）寫在 wiki 頁面，log 只留指標。只能 append，不改舊紀錄。
 
@@ -148,7 +149,7 @@ superseded_by: "[[取代它的頁面]]"   # validity 為 superseded 時必填
 
 ---
 
-## 6. 目前研究基線快照（每 14 天更新；本版 2026-11-27）
+## 6. 目前研究基線快照（每 14 天更新；本版 2026-12-10）
 
 > 只放「寫筆記時需要對齊的口徑與設定」，不放最新實驗數字。
 

@@ -1,4 +1,5 @@
 ---
+date: 2026-06-06
 type: paper
 title: "Isolation Forest"
 authors: Fei Tony Liu, Kai Ming Ting, Zhi-Hua Zhou

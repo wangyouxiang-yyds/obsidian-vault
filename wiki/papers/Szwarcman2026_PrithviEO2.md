@@ -1,4 +1,5 @@
 ---
+date: 2026-08-31
 type: paper
 title: "Prithvi-EO-2.0: A Versatile Multi-Temporal Foundation Model for Earth Observation Applications"
 authors: Szwarcman, Roy, Fraccaro et al. (IBM Research / NASA IMPACT / 多機構)

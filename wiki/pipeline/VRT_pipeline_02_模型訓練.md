@@ -1,4 +1,5 @@
 ---
+date: 2026-06-24
 type: pipeline
 tags: [training, deeplabv3+, resnet50, focal-loss, ema, 8band, oil-detection, fold-cv]
 project: OIL_PROJECT_MutiBand_VRT

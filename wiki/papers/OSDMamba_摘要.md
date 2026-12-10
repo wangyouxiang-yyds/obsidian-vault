@@ -1,3 +1,9 @@
+---
+date: 2026-05-06
+type: paper
+tags: [OSDMamba, oil-spill]
+---
+
 # OSDMamba 論文摘要整理
 
 **論文標題**：OSDMamba: Enhancing Oil Spill Detection From Remote Sensing Images Using Selective State-Space Model (IEEE LGRS, 2025)

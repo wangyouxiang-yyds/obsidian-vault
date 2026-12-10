@@ -1,4 +1,5 @@
 ---
+date: 2026-08-31
 type: concept
 tags: [scale-adaptive, global-local, dynamic-routing, reinforcement-learning, semantic-segmentation, Prithvi]
 related: [Liu2023_GeoAgent_尺度自適應分割, Szwarcman2026_PrithviEO2, 20260731_ASPP_rate適配實驗, GT_expand_pipeline]

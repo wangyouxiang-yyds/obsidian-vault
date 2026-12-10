@@ -1,4 +1,5 @@
 ---
+date: 2026-07-14
 type: concept
 tags: [self-supervised-learning, pretraining, backbone, linear-probing, fine-tuning, foundation-model]
 related: [Wang2023_SSL4EO-S12, DeepLabV3+, deeplabv3plus_358clean_overfitting_改善方向, unsupervised_oil_detection]

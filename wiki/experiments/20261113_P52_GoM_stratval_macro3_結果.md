@@ -52,3 +52,8 @@ tags: [p52, gom-only, roi3840, stratified-val, macro3, three-seed, taiwan24, no-
 - [[研究問題與未解事項]]：「GoM-only 的資料制度有利臺灣嗎？」列補入 P52 結果（no_decisive_difference；seed 變異較小）。
 - [[P44_ROI滑窗基線]]：未改（baseline 數字未變；其「P51 結果未核實」句屬 P51 結案欄，P51 結果卡尚未建立，另行處理）。
 - 被推翻的舊說法：無，勘誤表不變。
+
+## 設計凍結與執行紀錄（2026-12-10 自 index 移入）
+- 設計卡 repo `analysis/p52_gom_stratval_20261111/P52_CARD.md`，**FROZEN v3（2026-11-11），GT_expand commit 774d57f**（「P52: GoM-only＋v6 大中小分層 VAL＋macro-3 選模卡與程式凍結 v3」）；程式 `train_p52.py` 包凍結的 `train_p44`，seed 42／43／44。判讀：主要對自然比例 baseline、次要對 P51；臺灣只報大林／其他 22。
+- Codex 審查（gpt-5.6-sol）：R1 REVISE（BLOCKING 4 項：GPU 鎖前後 `preflight()` 防 TOCTOU、wrapper SHA 與 receipt 綁定、機器驗證 ctx k2k4 K1／K2／K4 完成〔`ctx_gate`〕、evaluate 內完整釘住 P51）→ R2 ACCEPT、BLOCKING=[]（CONFIDENCE 0.97）。
+- launch：`bash analysis/p52_gom_stratval_20261111/launch.sh`；取得共用 GPU 鎖後，`ctx_gate` 驗證 `_ctx_k2k4_20261111/train_K{1,2,4}_S42/train_complete.json` 皆 ok 才執行（k2k4 重建共用切分則拒跑）。實際 2026-11-12 18:55 起訓，見上方第 7 節。

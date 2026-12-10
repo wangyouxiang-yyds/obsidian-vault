@@ -1,4 +1,5 @@
 ---
+date: 2026-08-31
 type: paper
 title: "Seeing Beyond the Patch: Scale-Adaptive Semantic Segmentation of High-resolution Remote Sensing Imagery based on Reinforcement Learning"
 authors: Yinhe Liu, Sunan Shi, Junjue Wang, Yanfei Zhong

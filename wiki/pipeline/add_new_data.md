@@ -1,4 +1,5 @@
 ---
+date: 2026-05-25
 type: pipeline
 stage: preprocess
 tags: [COG, VRT, new-data, ms6, sen2like]

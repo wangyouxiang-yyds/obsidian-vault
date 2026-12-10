@@ -1,4 +1,5 @@
 ---
+date: 2026-10-01
 type: paper
 title: "Fine-tune Smarter, Not Harder: Parameter-Efficient Fine-Tuning for Geospatial Foundation Models"
 authors: Francesc Marti Escofet, Benedikt Blumenstiel, Linus Scheibenreif, Paolo Fraccaro, Konrad Schindler

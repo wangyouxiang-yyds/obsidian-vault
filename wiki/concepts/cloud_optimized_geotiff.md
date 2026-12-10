@@ -1,4 +1,5 @@
 ---
+date: 2026-05-22
 type: concept
 tags: [optimization, io, geotiff, COG, strip]
 related: [wiki/datasets/ms6_sen2like.md, wiki/pipeline/add_new_data.md]
@@ -123,3 +124,7 @@ VRT 自己沒有像素資料，快不快取決於它指向的 TIF 格式。COG �
 - [ms6_sen2like.md](../datasets/ms6_sen2like.md)
 - [add_new_data.md](../pipeline/add_new_data.md)
 - [20260521_MS6_Pipeline執行紀錄.md](../experiments/20260521_MS6_Pipeline執行紀錄.md)
+
+## 變更紀錄
+
+- 2026-12-10｜補建此節（lint）｜依據 [[lint_20261210]]

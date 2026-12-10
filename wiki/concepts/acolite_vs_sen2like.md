@@ -1,4 +1,5 @@
 ---
+date: 2026-05-25
 type: concept
 tags: [acolite, sen2like, data-format, atmospheric-correction, band]
 related: [wiki/datasets/ms6_sen2like.md, wiki/pipeline/sen2like.md, wiki/experiments/20260525_架構演進與差異彙整.md]
@@ -95,3 +96,7 @@ Acolite 給 float32 直接反射率、全波段、各波段原生解析度；Sen
 - [sen2like.md](../pipeline/sen2like.md)
 - [ms6_sen2like.md](../datasets/ms6_sen2like.md)
 - [20260525_架構演進與差異彙整.md](../experiments/20260525_架構演進與差異彙整.md)
+
+## 變更紀錄
+
+- 2026-12-10｜補建此節（lint）｜依據 [[lint_20261210]]

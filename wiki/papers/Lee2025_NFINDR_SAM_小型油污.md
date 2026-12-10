@@ -1,7 +1,8 @@
 ---
 date: 2026-08-26
 type: paper
-status: full-text-read
+status: completed
+reading_status: full-text-read
 title: "Detection and Dispersion of Small-Scale Oil Spills in Pristine Coastal Waters Using Sentinel-2 Satellite Imagery: A Case Study From Jeju Island"
 authors: [Jin-Ho Lee, Kyung-Ae Park, Kwang-Seok Moon, Jae-Jin Park, Tae-Sung Kim, Moonjin Lee, Min-Sun Lee]
 year: 2025

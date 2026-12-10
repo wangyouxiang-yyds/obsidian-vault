@@ -1,4 +1,5 @@
 ---
+date: 2026-06-07
 type: paper
 title: "Deep-RX for Hyperspectral Anomaly Detection"
 authors: Yingjie Song, Shuaikai Shi, Jie Chen

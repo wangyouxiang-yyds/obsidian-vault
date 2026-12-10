@@ -1,3 +1,9 @@
+---
+date: 2026-05-05
+type: environment
+tags: [claude-code, mcp, docker]
+---
+
 # Claude Code MCP 在 Docker 容器內無法掛載的解決方案
 
 ## 問題描述
@@ -116,3 +122,7 @@ docker run -it --rm \
 | `No MCP servers configured` | `.claude.json` 沒有掛載，或工作目錄路徑不符 | 加上 `-v ~/.claude.json:/root/.claude.json` |
 | `✗ Failed to connect` | binary 路徑錯誤 | 用 `which mcp-obsidian` 確認實際路徑再 `claude mcp add` |
 | Docker 把 `.claude.json` 建成目錄 | 容器內目標路徑不存在 | Dockerfile 加 `RUN touch /root/.claude.json` |
+
+## 變更紀錄
+
+- 2026-12-10｜補建此節（lint）｜依據 [[lint_20261210]]
