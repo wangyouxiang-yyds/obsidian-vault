@@ -9,6 +9,10 @@
 
 ## 實驗紀錄
 
+- [P76 S42 HR特徵t-SNE探索預覽](wiki/experiments/20261208_P76_S42_HR特徵tSNE_探索預覽.md) — 質性視覺診斷的特徵接層、抽樣與證據限制。
+- [P82 S42 Taiwan24 描述性外部評估補充記錄](wiki/experiments/20261206_P82_S42_Taiwan24描述性外部評估_補充記錄.md) — 臺灣ROI、固定dev5與P22 patch readout完整結果，附各scope及背景proxy限制。
+- [P82 D2LS S42 FP32 完成：單 seed VAL 結果](wiki/experiments/20261206_P82_D2LS_S42_FP32完成_單seed_VAL結果.md) — 固定訓練與六範圍完整結果；單 seed 選模評估的證據範圍與限制。
+- [P82 S42 AMP 非有限梯度技術中止](wiki/experiments/20261206_P82_S42_AMP非有限梯度_技術中止.md) — 首次嘗試的工程失敗、保留證據與恢復範圍；非科學結案。
 - [P66 GT-centric K4 S42 結果](wiki/experiments/20261123_P66_GTcentric_K4低於歷史容忍_結果.md) — GoM 歷史容忍判定、誤報診斷及臺灣影像推論收據。
 - [LFMDA × ctx K2／K4 S42 臺灣 target 油格稽核結果](wiki/experiments/20261122_LFMDA_ctx_K2K4_S42臺灣target油格稽核_結果.md) — 既有臺灣 target ROI 取樣下的偽油格供應。
 - [LFMDA × ctx K2／K4 S42 零訓練教師稽核結果](wiki/experiments/20261122_LFMDA_ctx_K2K4_S42零訓練教師稽核_結果.md) — 配對偽標籤、資料隔離和 PCD 特徵介面檢查。
@@ -29,6 +33,8 @@
 - [20261130_P76_P71加V3+像素stem三seed_inconclusive_結果](wiki/experiments/20261130_P76_P71加V3+像素stem三seed_inconclusive_結果.md) — P76 P71＋V3+ 像素 stem 三 seed vs P71 同 seed，thin8 判 inconclusive；臺灣非盲；附 attention 整景遠處 FP 診斷（事後探索）。
 - [20261202_P79_V3plus_tap5反卷積三seed_inconclusive_結果](wiki/experiments/20261202_P79_V3plus_tap5反卷積三seed_inconclusive_結果.md) — P79 P71＋V3+（low-level 由 Prithvi tap 5＋反卷積）三 seed vs P71／P76，thin8 兩項皆 inconclusive；臺灣非盲描述；V3+ low-level 支線收線。
 - [20261203_SAM_Stage2_離線檢查_GoM_VAL30_未顯示有用_結果](wiki/experiments/20261203_SAM_Stage2_離線檢查_GoM_VAL30_未顯示有用_結果.md) — 不訓練的離線診斷（0-45）：原版 SAM ViT-H 修補 P71 S43 老師偽標籤，LRH 與補油組在 thin8 四條件全未過（補油像素 precision .014–.029、LRH 擦掉真油、95 窗 71 窗單區域同 P39），t5 門檻可取代；Stage 2 SAM 維持關閉；限制含單老師 seed、窗抽樣用 GT、只測 ViT-H。
+- [20261206_P81_PCD改Tversky_大林仍崩_單seed_pilot_結果](wiki/experiments/20261206_P81_PCD改Tversky_大林仍崩_單seed_pilot_結果.md) — P81：PCD 損失改逐域 Tversky 單 seed pilot，大林仍崩、其他22 無增益；有界探索、臺灣非盲、單 run。
+- [20261205_P80_路線X_3seed_Inconclusive_結果](wiki/experiments/20261205_P80_路線X_3seed_Inconclusive_結果.md) — P80 路線 X 3-seed（S42／S44／S45）判 Inconclusive：大林崩壞修復、其他22 三 seed 同號增益但大林下界未過；覆寫下的有界探索、臺灣非盲。
 - [20261204_P80_路線X_M2_X止步_大林修復_其他22未達門檻_結果](wiki/experiments/20261204_P80_路線X_M2_X止步_大林修復_其他22未達門檻_結果.md) — P80 路線 X M2：S42 單 seed 判 X_stops_at_M2；大林崩壞修復，其他22 未達 3-seed 門檻且在 seed 變異內，依共識收線；有界探索、臺灣非盲。
 - [20261203_P80_路線X_M1_X組通過_止血與機制_結果](wiki/experiments/20261203_P80_路線X_M1_X組通過_止血與機制_結果.md) — P80 路線 X（PCD 本體修繕）M1：S42 單 seed 判 X_passes_M1（止血與機制成立）；覆寫下的有界探索、未讀臺灣 GT，臺灣 IoU 未知，M2 待授權。
 - [20261203_P80_路線X_M0_老師G6參照閘未過_TierNoGo_結果](wiki/experiments/20261203_P80_路線X_M0_老師G6參照閘未過_TierNoGo_結果.md) — P77 路線 X（PCD 本體修繕）M0：M0-a 24/24 通過，M0-b 老師 GoM 參照閘未過（油格 δ>0 58.8%<75%），判 Tier-1 工程 no-go、X 組未訓練；結論限於「凍結 G6 單一原型當固定參照的前提不成立」，非路線 X 否定；G5 覆寫探索、不讀臺灣 GT。
@@ -111,6 +117,13 @@
 
 ## 實驗設計與逐案決策
 
+- [P87 LFMDA Prithvi 全流程 S42 凍結卡](.agents/decisions/20261209_P87_LFMDA_Prithvi全流程_S42_凍結卡.md) — 12-09 凍結（GT_expand `0fc937f`）並 launch；單 seed pilot 判準（Δ＝Stage 2 step 6000 學生−Stage 1 交接學生，大林 2／其他 22 分列＋塌縮守門）；整包軌跡差、非單因子；S44 未授權。
+- [LFMDA Prithvi 全流程：agy 共識與 smoke（未凍結）](.agents/decisions/20261209_LFMDA_Prithvi全流程_agy共識與smoke.md) — 12-09 僅與 agy 三輪收斂（R3 ACCEPT，未經 Codex）＋程式與 smoke 完成；無正式訓練、無結果數字；已凍結為 P87（見上一行）。
+- [P82 S42 Taiwan24 固定 checkpoint ROI 評估 protocol](.agents/decisions/20261206_P82_S42_Taiwan24固定checkpoint_ROI評估protocol.md) — 外部推論的支持域、算子、標籤假設與交付邊界。
+- [HRDA 原生 UDA 與 GT-centric 1024 套用老師端（三方共識）](.agents/decisions/20261206_HRDA原生UDA與GTcentric1024套用老師端_三方共識.md) — agy 主持四輪收斂（R4 三方 ACCEPT）：方法論評估與零訓練閘門 G0–G5 共識，非凍結卡、不授權訓練。
+- [P84 HRDA 原生 UDA 套 P76（S44 暖啟動）啟動紀錄](.agents/decisions/20261206_P84_HRDA原生UDA套P76_S44_啟動.md) — 使用者覆寫 P83 G2 FAIL 後的整包 UDA 單 seed；事前判定與授權邊界，使用者 12-07 中止（VE1–4 GoM VAL 單調下降），無主判定。
+- [P82 D2LS 原生六波段 GoM S42 事前設計](.agents/decisions/20261206_P82_D2LS原生六波段GoM_S42設計.md) — 原始 AMP 設計歷史卡；後續啟動正本見 v2 與 corrections。
+- [P82 v2 D2LS S42 FP32 技術重試設計](.agents/decisions/20261206_P82_v2_D2LS_S42_FP32技術重試設計.md) — 數值精度恢復的事前卡，保留原科學設計與授權範圍。
 - [P77 PCD 本體修繕（路線 X，三方共識）](.agents/decisions/20261203_P77_PCD本體修繕路線X_三方共識.md) — agy 主持 R5 收斂（皆 ACCEPT）：凍結 W=I 與 G6 原型、平方間隔 cosine loss、q 折減、λ 延遲 warmup、ρ=0.20 限幅與 D-arm 對照；M0-a/b/c→M1→M2→3-seed 分階閘門、S0a–S4 分流；揭露 S44 臺灣結果先於交接稿被讀（分流僅供參考）；設計共識、無執行授權、G5 須重簽。
 - [P77 大林崩壞修復：A 診斷與 B 單一修法（三方共識）](.agents/decisions/20261202_P77修復_三方共識_A診斷B單一修法.md) — Claude 主持四輪收斂：先做零訓練、不讀臺灣 GT 的 A1–A5 診斷與 RC1／RC2／RC3 事前切點，B 最多一種單一修法；agy 少數意見主張收線轉 Rank 1／2；§7 12-03 A 階段已執行並三方判讀（建議不進 B，待使用者裁決）。
 - [早停合理性、訓練品質與欠擬合／過擬合診斷（三方共識）](.agents/decisions/20261201_早停合理性_訓練品質與欠擬合過擬合診斷_三方共識.md) — agy 主持四輪收斂：35-run 訓練動態稽核，釐清早停與 Cosine 排程錯配、排除 `best_ve` 後之作業點漂移與少數退化候選，定出 D0→D1→D2/D3 診斷與 B0／T1–T4 單因子驗證優先序（無執行授權）。

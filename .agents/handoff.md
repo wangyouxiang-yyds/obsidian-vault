@@ -7,37 +7,44 @@
 
 ## 目前狀態（每次覆寫本節）
 
-- STATUS_AS_OF：2026-12-04 12:33（臺灣時間，vault-manager；CPU 準備收據已核對）；**SAM1＋LRH HRDA 實作與 CPU 準備已完成，狀態 `CPU_PREPARATION_VERIFIED`／`diagnostic_only/unfrozen`；GPU／正式訓練待另行授權。P80 3-seed 保守維持執行中**（主代理最新唯讀 ps 仍見 `run_s3_override`＋S44 CTRL，無結案確認）。M2 仍判 `X_stops_at_M2`；既有 SAM 離線版本結論不變，未有新 SAM 效益結果。
-- 本快照 12-03 精簡過；已結案細項見 `log.md` 與各結果卡。W 根目錄 `/home/alanyh/oil_dataset/new/`。
+- STATUS_AS_OF：2026-12-09 約 17:30 Asia/Taipei。**正在跑：P87 S42**（見下）；其他 session 程序未逐一核驗。已結案細項見 `log.md` 與各結果卡；W 根目錄 `/home/alanyh/oil_dataset/new/`。
 
-### 進行中／等裁決
-- **P80 3-seed 執行中（12-04 約 08:15 起；最新進度未核實）**：M2 判 `X_stops_at_M2`（大林 Δ +.093、其他22 Δ +.0286 未達 +.03、GoM macro-3 Δ −.006），依共識 3-seed 未自動啟動；使用者覆寫升階閘（原話「那就再幫我補跑」），GT_expand commit e164e13 `OVERRIDE_M2.md`／`run_s3_override.sh`；S44→S45，各 CTRL＋X 40k 步、各開一次臺灣 GT，任一 seed 大林 Δ<−.10 即停，判準同 S3_ADDENDUM。標籤：M0 老師參照覆寫＋G5 覆寫＋M2 升階閘覆寫下的有界探索、臺灣非盲；n=3 時 2×SE 約 .05，.03 左右效應多半不可判定。原預計 12-05 清晨完成，期間 GPU 保護、勿 launch 他案；本輪未確認結案。決策卡 §10 末行已追加覆寫紀錄。
-- **SAM1＋LRH HRDA 實作／CPU 準備完成（12-04，未凍結、未開訓）**：`analysis/stage2_sam1_hrda_20261204/` 已建立；產物 `/home/alanyh/oil_dataset/new/_stage2_sam1_hrda_20261204/` 的 `verification.json`、`cpu_preparation.json` 為收據。CPU 18/18 PASS，獨立 code-reviewer 18/18 PASS、無未修 P1/P2；歷史 95 窗／380 列 parity 通過，`historical/{manifest.json,report.json,SAM1_historical_diagnostic.xlsx}` 已產出（16 組、公版三頁與九項核對）。僅工程與歷史診斷完成；未跑 SAM／P76 真推論、GPU preflight、臺灣 GT 或訓練。P80 X best 作學生起點、固定 P76 S43 老師，關閉原型 refine／update；非完整原 LFMDA 重現。
-- **SAM1 討論來源與待收尾**：依使用者指定僅與 Claude Opus 5 同 session 三輪討論；`21010a19-1395-45d8-80ad-cfb2ac650446` 最後為 REVISE，主持方接受改稱「固定提示預算上下文方案」並加相對面積次報，尚未回送複核；非三方正式共識。原生紀錄 `/root/.claude/projects/-mnt-backup-alanyh-oil-IR-Fullband-OIL-PROJECT-MutiBand-GT-expand/21010a19-1395-45d8-80ad-cfb2ac650446.jsonl`；本輪未找 agy，CPU 準備完成不代表設計定案。
-- **路線 X 共識與 S44 分流**：決策卡 `.agents/decisions/20261203_P77_PCD本體修繕路線X_三方共識.md`（§9 S44 分流、§10 執行結果）。S44 分流 S1（僅參考，Claude 端 10:47 已先看到 S44 結果）：Δ大林 −.621、LR_flip 重現、Δ其他22 +.0359。原「第二步三因素」提案已被路線 X 取代。
-- **P77 本身已結案 `undetermined`**（結果卡 `wiki/experiments/20261202_P77_LFMDA_Stage1_PCDenc_P76stem底座_undetermined_結果.md`，§10 事後診斷、§11 A 階段、§12 S44 配對）：大林崩壞確為 PCD、兩學生 seed 皆重現（S42 .748→.271、S44 .736→.115），LR context 分支翻背景；其他22 +.035／+.030 在 P76 seed 變異內，不算增益。12-02 修復共識 A 階段（零訓練）建議不進 B，已由路線 X 共識接續。W `_p77_lfmda_hrda_teacher_student_20261130/`；P77 三頁 Excel 未製作。
-- **P78 已停止**（12-01，無判定；卡 `analysis/p78_v3plus_seedext_20261201/CARD.md`）；**SAM Stage 2 離線檢查 0-45 已於 12-03 完成**（`analysis/sam_stage2_offline_20261201/RESULT.md`，b53b7ed；結果卡 `wiki/experiments/20261203_SAM_Stage2_離線檢查_GoM_VAL30_未顯示有用_結果.md`）：thin8 四條件全未過，該離線版本無待續跑，訓練維持關閉；新 SAM1 改裝僅按上列改碼授權進行，未改變既有結果。**attention 重訓線**依使用者同意規則建議收掉（HANDOFF §8–11）。
-- **P79、P76 已結案（皆 inconclusive）**；V3+ 後續底座定為 P76 stem 版（使用者 12-02，非 stem 已證明較好）。**P79 舊位置 5 個臺灣影像 symlink（指向 `/home/alanyh/oil_dataset/new/full_band/MS6_sen2like/`）勿刪。** P71／P76 S42–S44 產物「勿動」限制是否解除待決（搬移需授權）。P75／P74／P73／P72／P71／P70 已結案（P72 平手規則選 512 待確認）。
+### 正在跑
+- **P87 LFMDA Prithvi 全流程 S42**：2026-12-09 16:24:52 launch，`setsid nohup ./run_p87.sh 42`（GT_expand `analysis/lfmda_prithvi_fullflow_20261209/`），持有 GPU flock `/home/alanyh/oil_dataset/new/.gpu_main_runner.lock`，一條鏈跑完 Stage 1 → plan → SAM1 → Stage 2。log `/home/alanyh/oil_dataset/new/_lfmda_prithvi_fullflow_20261209/P87_S42/p87_S42.log`；中斷可重跑同一指令（從 last_bundle／ckpt_latest 續跑）。預估 Stage 1 約 14 h（若如 P86 於 VE10 早停；跑滿 40 VE 約 58 h）＋SAM 約 3 h＋Stage 2 約 3 h。凍結卡 `.agents/decisions/20261209_P87_LFMDA_Prithvi全流程_S42_凍結卡.md`（`0fc937f`）。
+
+### 近期完成（vault 尚無 P86 卡；以 GT_expand git 為線索，數字請讀其結果檔，不在此推論）
+- **LFMDA Prithvi 全流程（12-09 agy 共識＋程式＋smoke 完成，已凍結為 P87，見「正在跑」）**：里程碑卡 `.agents/decisions/20261209_LFMDA_Prithvi全流程_agy共識與smoke.md`；僅與 agy 討論（未經 Codex）。smoke 產物 75 GB 已依使用者刪除，小型證據 392 KB 留於 GT_expand `smoke_evidence/`。
+- **PCD Stage 1 雙尺度設計稿 D1 探針與 D0-2 GPU A/A 重播（12-09 14:01–14:32，零訓練診斷、非編號實驗、無凍結卡）**：結果 `analysis/pcd_stage1_design_20261207/RUN_RESULT_20261209.md`；GT_expand `945f65d`（程式）、`5286b0a`（結果與修正），未 push。
+  - D1（64 批、無更新）：起點重建與歷史逐位元同；D(1) 起點 .362 → step 8000 短版 .013、完整版 .035；兩份歷史紀錄一致單選表 R2（外層 λ 前 1000 步 .5→1 暖身）。FP32 探針、AMP 跳步與 Adam 更新缺測。
+  - A/A（兩獨立 process、各 1 步更新）：輸入、RNG、step 0 forward loss 全同；第一處差異是 step 0 source backward 梯度（非確定性 backward），step 1 loss 差約 1e−6，與 P86 S42 短版／完整版歷史分岔同量級。依 DESIGN「無法對齊不進入效果比較」，現行設定下效果比較前提不成立。
+- **P86 S42 完整版** 12-08 07:25 EXIT=0（best VE2 GoM VAL .366）；**P86 S44 完整版** 12-09 11:41 EXIT=0（best VE16 .382；由另一 session 啟動）。結果見 GT_expand `0fb1ab0`、`f617935`、`cdac512`、`f554e7e`、`cc4ef4b`；結果回寫 vault 狀態待確認（vault 尚無 P86 結果卡）。
+- P76 S42 HR 特徵 t-SNE 探索預覽已完成並驗收（結果卡 `wiki/experiments/20261208_P76_S42_HR特徵tSNE_探索預覽.md`，不改 P76 判定）。
 
 ### 待使用者決定／授權
-1. **P80 3-seed 跑完前不裁決去留；SAM1 實作／CPU 驗證完成，GPU Step 0／preflight 與正式訓練待另行授權**。P80 完成後才考慮 GPU；science gate 限真 P76 單 crop＋主 SAM 1024／minarea 1024／原 RGB／AMG＋outer-window matched D，side 256／16384 僅診斷。缺凍結數字判準不得 PASS／launch；仍須事前卡定案與訓練授權，不得擠占 P80 GPU。P80 結果出來後再決定 PCD 線去留或其他研究方向。
-2. P74 S43／S44、P73 S43／S44 補 seed：未授權。P73 是否查大林漏判原因。
-3. P71 是否另做 v2；P70 後續（停在此／context 隨機抖動立卡／另建大油團 held-out；P59 S43／S44；agy 兩項推論診斷未授權）。
-4. P68 狀態待釐清（11-23 H-A S43 開訓、process 11-24 晚消失；卡 `.agents/decisions/20261123_P68_HRDA式與固定context尺度配對_事前設計.md`）。
-5. P60 已完成待結案（11-20 EXIT=0，預登記 inconclusive；結果卡未寫）。P66 臺灣 GT 評分需授權。P67 執行無效，重跑需另立版本。P64 Stage 2 擱置。
-6. HRDA UDA：P61 H-A 產物與 W&B 是否刪除待決；P62 中止；P63／UDA／HNM 未授權。GoM HNM 稽核結果（`_gom_hnm_audit_20261119/full/`）待看，未授權 mining／train。
-7. P55 三折是否當對照；P53／P54 塌縮處理（不計／補 seed／查機制／改早停）；ctx 推論加速（test 改 AMP 須新卡＋VAL parity）；UDA（DACS＋MIC）、Stage 1 自動找框僅有方向共識；P57／P58 報告是否接著寫。
+0. **P87 後續**：鏈跑完後寫評估（臺灣 GT 只開一次，`eval_p77` 算子，兩個 checkpoint：Stage 1 交接學生與 Stage 2 step 6000 學生）並結案；**S44 未授權**。
+1. **PCD Stage 1 設計稿後續**：(a) 依 DESIGN「無法對齊不進入效果比較」，下一步選項＝開確定性設定重跑 A/A、接受非確定性改以配對多 seed 處理、或停止；(b) R2 是否立卡；(c) G5 處理。**新訓練未放行。**
+2. **P84 後續方向（雙老師）待決**：P84 已由使用者 12-07 中止（VE1–4 GoM VAL macro-3 .382／.360／.320／.306，單調下降，無主判定；target-test 標註未讀；產物 `_p84_hrda_uda_p76_20261206/`）。瓶頸疑為老師目標域油 recall；提議 GoM-only GT-centric 256 油候選老師＋雙老師分歧處忽略，先零訓練量偽標籤品質；未授權任何實驗。
+3. **push**：vault 與 GT_expand 的 commit／push 均未授權（GT_expand 本機未 push：P87 凍結 `0fc937f`、LFMDA 全流程 `ae93527`、P83 `44bc439`、P84 `73f97c4`／`02dad99`／`2629cbb`、PCD 設計稿 `945f65d`／`5286b0a`、P86 各 commit）。
+4. **下一步與舊待辦**：P80／P81 後 Stage 2 設計、拆解消融、收線轉 Rank 1／2；SAM1＋LRH GPU 與正式訓練須另行授權（實作／CPU 準備完成於 `analysis/stage2_sam1_hrda_20261204/`，未凍結）；P82 S43／S44 與選參未授權。
+5. P74／P73 補 seed 未授權；P71 v2、P70 後續、P68 狀態待釐清；P60 待結案（結果卡未寫）；P66 臺灣 GT 評分需授權；P64 Stage 2 擱置。
+6. HRDA UDA：P61 H-A 產物與 W&B 是否刪除待決；GoM HNM 稽核結果待看，未授權 mining／train。
+7. P55 三折是否當對照；P53／P54 塌縮處理；ctx 推論加速須新卡；P57／P58 報告是否接著寫。
+8. P71／P76 S42–S44 產物「勿動」限制是否解除待決；**P79 舊位置 5 個臺灣影像 symlink（指向 `/home/alanyh/oil_dataset/new/full_band/MS6_sen2like/`）勿刪**。
+
+### 未認領改動（非本 session 所寫，未碰）
+- institution `research/oil_spill_project_status.md` 的 0-54 列已就地更新為 P87 launch 狀態，但該檔在 institution repo 中混有他人未 commit 的改動，本 session 未 commit。
+- GT_expand `main/main_runner.py` 有未提交修改；未追蹤：`analysis/d2ls_native_20261203/`、`analysis/p80_stage2_sam2_design_20261204/`、`analysis/stage2_sam1_hrda_20261204/`、`wandb/`、`analysis/gom_size_balanced_3fold_v1_20261111/` 等舊檔，commit 與否待使用者／原作者決定。
+- vault 工作樹含多項他人未提交修改（P80／P81／P82 回寫、decisions、corrections 等）。
 
 ### 儲存與環境（規則正本 institution `30_maintenance.md` §8、現況檔 ①-5）
-- 記錄與舊產物查新 NAS `/mnt/Oil_new_nas/alanyh`（索引 `README.md`；容器內唯讀）；舊 NAS 唯讀、**未刪**（要刪由使用者另說）；每日備份停用（主機 cron 是否移除未確認）；任何 NAS 上傳須使用者當次授權。
+- 記錄與舊產物查新 NAS `/mnt/Oil_new_nas/alanyh`（索引 `README.md`；容器內唯讀）；舊 NAS 唯讀、**未刪**；每日備份停用；任何 NAS 上傳須使用者當次授權。
 - 容器 image `oil_deeplab:v6`（舊容器 `oil_deeplab_v3_v5_old` 供回退）。
-- 未搬（B 類）：P56、P58、P59、P60、P61、ctx k2k4、P44、`_alpha_beta_sweep` 等，P60／P61 結案後再搬。對照表 `/mnt/backup/alanyh/_migration_20261120_newnas/MIGRATION_20261120.tsv`。
-- 12 個 best.pt 的 sha256 比對：使用者表示已跑 `04_check_key_models.sh`，輸出未經 agent 核對。
+- 未搬（B 類）：P56、P58、P59、P60、P61、ctx k2k4、P44、`_alpha_beta_sweep` 等。對照表 `/mnt/backup/alanyh/_migration_20261120_newnas/MIGRATION_20261120.tsv`。
 
 ### Git
-- vault HEAD e7770ac，工作樹含本次與其他 session 的未提交修改，未 add／commit／push。
-- GT_expand：P76 凍結／launch commit ce2a628（已結案）；P74 凍結 commit 3b9e3b3（P73 凍結 747d1c4 在其下），僅本機未 push；另 `analysis/gom_size_balanced_3fold_v1_20261111/` 等舊未追蹤檔 commit 與否待使用者／原作者決定。
-- institution 現況檔由主 harness 維護。
+- vault HEAD eac2888，工作樹含多 session 未提交修改；未 add／commit／push。
+- GT_expand HEAD `0fc937f`（未 push；其下含 `ae93527`、`5286b0a`）；P76 凍結／launch ce2a628（已結案）；P74 凍結 3b9e3b3（P73 747d1c4 在其下），僅本機未 push。
+- institution 現況檔由主 harness 維護（⓪ 0-52 已更新）。
 
 ## Harness continuity
 

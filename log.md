@@ -1423,3 +1423,111 @@
 ## [2026-12-04] writeback | SAM1＋LRH HRDA 實作與 CPU 準備完成，GPU／訓練仍待授權
 - 覆寫 `.agents/handoff.md` 的 SAM1 當前狀態與下一步；工程收據見產物目錄 `verification.json`、`cpu_preparation.json`，歷史診斷產物見 `historical/`。
 - 僅工程完成記錄，未凍結、未開訓，未產生新科學結論；保留 P80 GPU 保護；index 摘要仍正確，未新增頁面。
+
+## [2026-12-05] result | P80 路線 X 3-seed 結案：判 Inconclusive（檢定力不足），不補 seed／不調參
+- 13:23 EXIT=0；有界探索、臺灣非盲；其他22 三 seed 同號（mean +.034）、大林 mean−2SE −.058 為唯一未過條件；Stage 2／消融待使用者裁決。
+- 新增 `wiki/experiments/20261205_P80_路線X_3seed_Inconclusive_結果.md`；改 `wiki/models/LFMDA.md`、`wiki/concepts/研究問題與未解事項.md`、M2 結果卡後續節、`.agents/decisions/20261203_P77_PCD本體修繕路線X_三方共識.md` §10 末行。
+- index 加一行；覆寫 `.agents/handoff.md` 快照。
+
+## [2026-12-06] experiment | P81 PCD 改 Tversky 單 seed pilot 啟動（tmux p81，11:16）
+- 新增 `wiki/experiments/20261206_P81_PCD改Tversky_單seed_pilot_執行中.md`（status running，無結果）；`wiki/models/LFMDA.md` 變更紀錄加一行。
+- index 加一行；覆寫 `.agents/handoff.md` 快照；有界探索、單 seed、臺灣非盲。
+
+## [2026-12-06] result | P81 PCD 改 Tversky 單 seed pilot 結案：大林仍崩（Δ −.520）、其他22 無增益，依卡記錄後停止
+- 12:53 EXIT=0；有界探索、單 seed、臺灣非盲；「背景主導」假說被削弱（未推翻），嫌疑轉 P3／P4（未證實）；d2 零訓練拆解待使用者裁決；GPU 已釋放。
+- 啟動卡改名為結果卡 `wiki/experiments/20261206_P81_PCD改Tversky_大林仍崩_單seed_pilot_結果.md`（原檔名 `…_單seed_pilot_執行中.md` 已不存在）；改 `wiki/models/LFMDA.md`、`wiki/concepts/研究問題與未解事項.md`。
+- index 該行更新；覆寫 `.agents/handoff.md` 快照。
+
+## [2026-12-06] prereg | P82 D2LS 原生六波段 GoM S42 事前卡凍結
+- 新增 `.agents/decisions/20261206_P82_D2LS原生六波段GoM_S42設計.md`；index 加一行；覆寫 `.agents/handoff.md` 當前操作快照，未 launch、未寫結果或改知識頁。
+- 主持方依本次使用者對該架構的明確 launch 授權裁決沿已交付且經審查的 native CLI；不稱 institution 50 原有 CLI 例外，不設 dirty override，不動他人 main_runner.py。實際 launch identity 另留收據。
+
+## [2026-12-06] experiment | P82 首次嘗試技術中止，FP32 重試卡凍結
+- 新增 `wiki/experiments/20261206_P82_S42_AMP非有限梯度_技術中止.md` 與 `.agents/decisions/20261206_P82_v2_D2LS_S42_FP32技術重試設計.md`；原 v1 卡不改，無科學結案或知識頁影響。
+- `wiki/corrections.md` 登錄後續 launch 正本由 v1→v2；index 更新、handoff 覆寫。原 attempt／smoke 證據保留；實際 attempt 2 啟動另記。
+
+## [2026-12-06] experiment | P82 v2 FP32 S42 啟動並完成首個 checkpoint 工程核驗
+- 依 `W/launch_result_S42_fp32_attempt2_20261206.json`（W=`/home/alanyh/oil_dataset/new/_d2ls_native_20261203/`）記錄啟動；操作收據與當前工程狀態見 `.agents/handoff.md`。
+- 僅覆寫 handoff；兩張凍結卡不改、未結案、無科學結果或知識頁影響；不自動補 seed／跑臺灣。
+
+## [2026-12-06] decision | HRDA 原生 UDA 與 GT-centric 1024 套用老師端：三方共識歸檔
+- 新增 `.agents/decisions/20261206_HRDA原生UDA與GTcentric1024套用老師端_三方共識.md`（R4 三方 ACCEPT、BLOCKING []；方法論與零訓練閘門共識，非凍結卡、不授權訓練；僅 §5.2 G1 一處措辭微調）；index 加一行。
+- handoff 快照補一行 P83 零訓練稽核狀態；P82 狀態行未動；無知識頁影響（尚無實驗結果）。
+
+## [2026-12-06] process | P83 零訓練稽核 G0/G1/G3/G5 完成、G2 待 GPU
+- G0 PASS（dev 23 景／test 22 景，禁止交集 0，P76/P71 曝光 0）；G1 REFERENCE_ONLY（P53 曝光）；G3 C2 無優先理由；G5 power .08–.34、MDE80 全 >.10；G2 PENDING_GPU_LOCK（P82 持鎖）。預設建議轉 11-30 Rank 1，待使用者裁決。
+- 摘要 `/home/alanyh/oil_dataset/new/_p83_hrda_uda_gate_audit_20261206/p83_gate_summary.json`；僅改 handoff 該行，P82 行未動、無知識頁影響。
+
+## [2026-12-06 19:05] process | P83 G2→U 快取串接已排程等 P82 結束（只推論）
+- tmux `p83_chain_after_p82` 執行 `analysis/p83_hrda_uda_gate_audit_20261206/run_after_gpu_free.sh 3995486`；P82 結束且 GPU 鎖可取得後跑 G2 source→dev→evaluate，PASS 才建 target-U logits 與 `u_cache.py label`，FAIL 即停；不訓練。
+- log `/home/alanyh/oil_dataset/new/_p83_hrda_uda_gate_audit_20261206/logs/chain_*.log`；僅改 handoff P83 的 G2 子項，P82 行與 STATUS_AS_OF 未動、無知識頁影響。
+
+## [2026-12-06] result | P82 D2LS S42 FP32 固定訓練完成，單 seed VAL 事實結案
+- 新增 `wiki/experiments/20261206_P82_D2LS_S42_FP32完成_單seed_VAL結果.md`；完整六 scope 九項、選模端點及交付核驗見卡。
+- index 加一行；覆寫 `.agents/handoff.md` 的 P82 完成狀態；無知識頁影響或新增 corrections，兩張凍結卡不改。
+
+## [2026-12-06] experiment | P82 S42 Taiwan24 外部評估範圍澄清與準備
+- 新增 `wiki/experiments/20261206_P82_S42_Taiwan24描述性外部評估_補充記錄.md`；index 加一行，覆寫 handoff 的 P82 工作狀態。
+- 固定 GoM-selected checkpoint；loader／ROI protocol 待核對、共享 GPU 排隊，尚無臺灣分數；原凍結卡與 GoM 結果卡不改，無知識頁影響。
+
+## [2026-12-06] writeback | P82 臺灣外部評估採 ROI pooled 口徑的準備澄清
+- 更新 `wiki/experiments/20261206_P82_S42_Taiwan24描述性外部評估_補充記錄.md`：區分歷史patch manifest與評估support，記主端GT／validity口徑及background proxy限制；ROI路徑／SHA與獨立核驗仍待確認。
+
+## [2026-12-06] prereg | P82 S42 Taiwan24 固定 checkpoint ROI 外部評估方法凍結
+- 新增 `.agents/decisions/20261206_P82_S42_Taiwan24固定checkpoint_ROI評估protocol.md`；更新臺灣評估補充記錄、index與handoff，保留原GoM卡。
+- ROI／標籤與validity口徑獨立核對通過；adapter核碼與實際執行待完成，無新科學gate或知識頁影響。
+
+## [2026-12-06] experiment | P82 Taiwan24 核心CPU核驗通過，排隊待GPU
+- 更新 `wiki/experiments/20261206_P82_S42_Taiwan24描述性外部評估_補充記錄.md` 與 `.agents/handoff.md`；實際啟動PID／log待回報，尚無推論結果，凍結protocol不改。
+
+## [2026-12-06] experiment | P82 Taiwan24 已排隊等待共享GPU鎖
+- 更新臺灣評估補充記錄與 `.agents/handoff.md`，queue／adapter身份／收據來源見 `wiki/experiments/20261206_P82_S42_Taiwan24描述性外部評估_補充記錄.md`；未宣稱GPU推論開始，protocol不改。
+
+## [2026-12-06] result | P82 S42 Taiwan24 固定模型外部評估完成
+- 更新 `wiki/experiments/20261206_P82_S42_Taiwan24描述性外部評估_補充記錄.md`，三scope完整九項、Excel／獨立W&B及核驗見卡；GoM結果卡末尾追加後續評估指標連結。
+- index摘要與handoff完成狀態更新；單seed描述、background proxy限制保留，無知識頁影響或新增corrections，凍結卡不改。
+
+## [2026-12-06] result | P83 G2 FAIL：HRDA 原生 UDA 路線停止（22:52）
+- P76 S44 老師於 target-dev 23 景 raw IoU .112／P .280／R .158；M1／M2／M3 共 40 作業點皆未過聯合判準，依共識 v3 止於 G2，不建偽標籤快取、不訓練；預設轉 11-30 Rank 1 待使用者裁決。
+- 改：`.agents/decisions/20261206_HRDA原生UDA與GTcentric1024套用老師端_三方共識.md`（§七追記）、`wiki/concepts/研究問題與未解事項.md`（HRDA UDA 列＋變更紀錄）、`.agents/handoff.md`（P83 G2 行）。
+
+## [2026-12-06] writeback | P82 後續分層需求確認為臺灣P22與固定dev5
+- 更新 `wiki/experiments/20261206_P82_S42_Taiwan24描述性外部評估_補充記錄.md` 後續需求；dev5固定名單不依本輪分數挑選，大小scope操作仍待核對，不標凍結／完成，不改既有凍結卡。
+
+## [2026-12-06] writeback | P82 臺灣大小patch readout與固定dev5補充分組方法確定
+- 更新 `wiki/experiments/20261206_P82_S42_Taiwan24描述性外部評估_補充記錄.md`：既有預測補充描述方法固定、結果與獨立核驗待產；不GPU重推、不改原protocol卡或科學gate。
+
+## [2026-12-06] result | P82 臺灣P22 patch readout與固定dev5 R2補充分組完成
+- 更新 `wiki/experiments/20261206_P82_S42_Taiwan24描述性外部評估_補充記錄.md`：大小三tier及unassigned、dev5 pooled／逐景完整九項、兩Excel與獨立核驗；R1保留未採用，正式R2。
+- index摘要與handoff更新，補充W&B上傳receipt待owner；無知識頁影響或新增corrections，不改原eval／凍結卡。
+
+## [2026-12-06] writeback | P82 補充分組W&B上傳收據完成
+- 更新 `wiki/experiments/20261206_P82_S42_Taiwan24描述性外部評估_補充記錄.md` 與handoff：專用namespaced tables／scalars上傳及本機receipt修復見卡；未重複上傳、未做remote逐格讀回，score資料與凍結卡不改。
+
+## [2026-12-06] experiment | P84 HRDA原生UDA套P76（S44暖啟動）launch，只到predict
+- 新增 `.agents/decisions/20261206_P84_HRDA原生UDA套P76_S44_啟動.md`（vault 啟動紀錄，結果待補）；P83 共識卡追記 §八「使用者覆寫 → P84」。
+- 覆寫 `.agents/handoff.md` 快照（P84 執行中、待授權 target_eval／push、未認領改動、GT_expand HEAD 02dad99）；index 一行。
+
+## [2026-12-07] experiment | P84 第一次 launch OOM 中止，12-07 00:35:32 重新 launch（source workers 12）
+- 第一次（12-06 23:57:58，`02dad99`）step ~700 被 cgroup OOM 殺（peak 63.9 GB；26 個 forkserver worker）；28 個孤兒進程（37 GB）經授權 SIGTERM 清除；產物搬至 `_p84_hrda_uda_p76_20261206_aborted_oom_20261207/`。
+- 重跑 commit `2629cbb`、frozen sha `3c15af1d…`，只有 `train.workers` 不同；更新 `.agents/decisions/20261206_P84_HRDA原生UDA套P76_S44_啟動.md` §4 與覆寫 `.agents/handoff.md` 快照。
+
+## [2026-12-07] experiment | P84 使用者中止（step 17600，VE5 中段），無主判定
+- 使用者看完 VE1–4 後裁示停止；GoM VAL macro-3 .382→.360→.320→.306（基準 .369）、偽油比例 .004→.024；target-test 標註未讀、GPU 已空。
+- 改 `.agents/decisions/20261206_P84_HRDA原生UDA套P76_S44_啟動.md`（§4.3、§5、§6）、`wiki/concepts/研究問題與未解事項.md`（HRDA UDA 列＋變更紀錄）、覆寫 `.agents/handoff.md` 快照；index 摘要同步。
+
+## [2026-12-08] result | P76 S42 HR特徵t-SNE探索預覽記錄
+- 新增 `wiki/experiments/20261208_P76_S42_HR特徵tSNE_探索預覽.md`，改寫 `wiki/concepts/跨海域_source-only_zero-shot油污偵測.md` 的視覺診斷證據範圍。
+- 更新 `index.md`、`.agents/handoff.md`；來源、獨立工程驗收與抽樣限制見卡，無新增作廢；institution現況檔由主對話同日回寫。
+
+## [2026-12-09] experiment | PCD Stage 1 雙尺度設計稿 D1 探針與 D0-2 GPU A/A 重播（零訓練診斷，非編號實驗）
+- D1：D(1) 起點 .362 → step 8000 短版 .013／完整版 .035，兩份歷史一致選 R2；A/A：第一處差異為 step 0 source backward 梯度（非確定性），step 1 loss 差約 1e−6，與 P86 S42 短版／完整版分岔同量級；效果比較前提在現行設定不成立，新訓練未放行。來源 GT_expand `analysis/pcd_stage1_design_20261207/RUN_RESULT_20261209.md`（`945f65d`／`5286b0a`，未 push）。
+- 覆寫 `.agents/handoff.md` 快照；`wiki/models/LFMDA.md` 變更紀錄加一行指標。無結果卡、無作廢；institution 現況檔由主對話回寫。
+
+## [2026-12-09] decision | LFMDA Prithvi 全流程草案：agy 共識（R3 ACCEPT）＋程式與 smoke 完成（里程碑，非實驗結案）
+- 僅與 agy 討論（未經 Codex）；Stage 1＝P86 配方＋教師 V3+ 頭線上 Tversky，Stage 2＝作者 LFMDA 自訓練 6000 步；smoke S42 中斷續跑逐位元相同、+1000 偏移證實；無正式訓練、無結果數字。GT_expand `ae93527`（未 push），DESIGN.md 未 commit。
+- 新增 `.agents/decisions/20261209_LFMDA_Prithvi全流程_agy共識與smoke.md`，更新 `index.md`、`.agents/handoff.md`；未凍結，待使用者授權凍結＋2 seed 訓練；無知識頁改動、無作廢。
+
+## [2026-12-09] decision | P87 LFMDA Prithvi 全流程 S42 凍結與 launch（無結果數字）
+- 使用者裁決：smoke 產物（75 GB）刪除、只跑 S42；REVISIONS 併入凍結 CARD（GT_expand `0fc937f`，FROZEN.sha256）。16:24:52 launch `run_p87.sh 42`（Stage 1→SAM1→Stage 2，持 GPU flock）；S44 未授權。
+- 新增 `.agents/decisions/20261209_P87_LFMDA_Prithvi全流程_S42_凍結卡.md`；里程碑決策卡末尾加「後續」；更新 `index.md`、`.agents/handoff.md`；無知識頁改動、無作廢。

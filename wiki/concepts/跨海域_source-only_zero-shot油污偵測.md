@@ -55,6 +55,10 @@ related: [wiki/datasets/dataset_split_strategy.md, wiki/concepts/acolite_vs_sen2
 
 第 1–4 項不成立時，通常應依實際資料使用方式改稱 within-domain evaluation、domain adaptation 或 few-shot transfer。第 5 項不成立代表 target-test tuning／資料洩漏；第 6 項不成立則代表標註與評估範圍不足。這些情況都不能宣稱為合格的 strict source-only zero-shot 證據。
 
+## 本專案特徵視覺化的證據範圍
+
+P76 source-only S42（VE4／step16000）的HR encoder與classifier前decoder特徵已有零訓練t-SNE探索預覽，獨立工程驗收PASS。這不提供嚴格target-blind泛化、類別可分性或模型優劣證據：臺灣標註參與GT-targeted抽樣，primary油點128／144來自單一大林場景，且background依原評估raw1／2／255映射，未確認為海水負例。單checkpoint、場景／感測器／日期等混淆及薄油純度篩選限制仍在；不同fit的2D距離不可當跨域位移度量，seed42／43嵌入相同亦不證明超參數穩健。原有P76 inconclusive不變；詳見 [[20261208_P76_S42_HR特徵tSNE_探索預覽]]。
+
 ## 建議閱讀順序
 
 1. [[Sun2024_中解析度光學油污分割]]：感測器與六個共同波段最接近。
@@ -69,3 +73,7 @@ related: [wiki/datasets/dataset_split_strategy.md, wiki/concepts/acolite_vs_sen2
 - [[dataset_split_strategy]]
 - [[acolite_vs_sen2like]]
 - [[self_supervised_pretraining_遙測]]
+
+## 變更紀錄
+
+- 2026-12-08｜補HR特徵視覺預覽的GT-targeted、單景集中與背景映射證據限制，無新增泛化結論｜依據 [[20261208_P76_S42_HR特徵tSNE_探索預覽]]
