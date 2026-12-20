@@ -1544,3 +1544,150 @@
 - 改 `wiki/models/模型路線總覽.md`（補五列）、`wiki/concepts/評估口徑.md`（擴充）、P56／P86 結果卡（裁決一行）；新增 P84、P68 中止紀錄頁；`CLAUDE.md` §3.2 加類型歸類對照；` sen2like.md` 搬 `outputs/20260504_sen2like_舊版筆記.md`，`20260711` harness 快照標作廢（`wiki/corrections.md` 新增 1 列）。
 - 格式批次（45 頁補 date／變更紀錄節／frontmatter、8 頁論文 status 對應 D3）與逐項紀錄見 `outputs/lint_20261210.md` §5。
 
+
+## [2026-12-10] experiment | PCD/LFMDA 訓練效能診斷與 host THP defrag 變更（零訓練診斷，非編號實驗）
+- 根因：記憶體耗盡＋numpy hugepage madvise 觸發 THP 同步 compaction 全失敗；VAL 占總時間 40%。使用者約 10:00 在 host 將 THP defrag 由 madvise 改 defer、約 10:15 改 never（未永久化，重開機恢復 madvise；容器內 /sys 唯讀）；實測 P87 VE14 VAL 592 s（VE7–13 為 1,797–2,896 s），訓練瞬時約 1.52 it/s（madvise 下約 1.24），不影響數值。
+- 正本：institution `research/oil_spill_project_status.md` ⑤-N7 與 ⓪ 0-54 列（主對話寫）；覆寫 `.agents/handoff.md` 快照（環境變更、P87 進度、待決項 0b）。無結果卡、無知識頁改動、無作廢。
+
+## [2026-12-10] experiment | P87 S42 停電中斷與修復續跑（流程啟停，非結案）
+- Stage 1 11:53 早停完成（VE15，最佳 VE7 .3718）、plan 完成；SAM1 做到 1,150／3,784 窗時 12:52 停電中斷；15:39 經使用者授權移除 6 筆 0 byte 記錄、刪 20 個 0 byte 檔（manifest 已備份），以 `./run_p87.sh 42` 續跑（SAM 剩 2,640 窗），預計 21:00–22:00 跑完；重開機後 host THP defrag 恢復 madvise。
+- 改 `.agents/handoff.md` 快照（P87 條、THP 條、STATUS_AS_OF）與 P87 凍結卡末尾「執行紀錄」節（僅追加）；無結果卡、無知識頁、無作廢。
+
+## [2026-12-10] experiment | P87 S42 整條鏈完成（流程停止，非結案）
+- 12-10 20:26 `[p87] EXIT=0`；Stage 2 6000 步。GoM VAL 學生 step 6000 macro-3 .196（交接 .372）、recall .331（交接 .675，§6 GoM 側塌縮條件已成立）、pred/gt .503；老師 FP32 VAL macro-3 .250、recall .430。偽標：91% 步無油偽標、偽油 76% 來自大林。
+- 臺灣評估未做、結果卡未寫；覆寫 `.agents/handoff.md` 快照（P87 條、待辦 0、STATUS_AS_OF）並於 P87 凍結卡「執行紀錄」追加一行；無知識頁、無作廢。
+
+## [2026-12-10] env | host THP defrag=never 永久化
+- 使用者約 22:10 表示已在 host 將 THP defrag=never 永久化；容器內 22:12 讀回 `defrag` 為 `[never]`（`enabled` 仍 `[madvise]`）。host 端設定方式容器內看不到、未核對，下次重開機後讀回才算確認；該讀回檢查已列入 `HOST_REBOOT_CHECKLIST.md` 第三步。
+- 背景與數字見 institution 現況檔 ⑤-N7；同步覆寫 `.agents/handoff.md` 快照（STATUS_AS_OF、P87 評估已由另一 session 啟動、待辦 0b）。
+
+## [2026-12-10] result | P87 S42 結案：否定（單 seed pilot）
+- 新增 `wiki/experiments/20261210_P87_LFMDA_Prithvi全流程_S42_否定_結果.md`；凍結卡「執行紀錄」追加一行（凍結內容不動）。
+- 改寫 `wiki/models/LFMDA.md`、`wiki/concepts/研究問題與未解事項.md`、`wiki/models/模型路線總覽.md`；更新 `index.md`、覆寫 `.agents/handoff.md`；無作廢、勘誤表無變動。
+
+## [2026-12-10] experiment | P87 S44 補 seed 啟動（訓練 process 啟動）
+- 使用者 12-10 授權補 S44；23:46:38 launch `run_p87_s44.sh 44`（commit `3c28566`），範圍擴充見 repo `SEEDEXT_S44.md`；輸出 W_new `_lfmda_prithvi_fullflow_20261209/P87_S44/`（log `p87_S44.log`）。
+- P87 凍結卡「執行紀錄」追加一行（凍結內容不動）、覆寫 `.agents/handoff.md` 快照；結果卡末加後續一行；無知識頁改動、無作廢。
+
+## [2026-12-11] decision | SEGB2（暫稱 P88）LFMDA SegFormer 學生全流程設計共識（只與 agy，未凍結）
+- 新增 `.agents/decisions/20261211_SEGB2_LFMDA_SegFormer學生全流程_agy共識與設計.md`：沿 P87 S42 流程只換學生為 SegFormer-B2，使用者核可 8 點；agy R1 REVISE→R2 REVISE→R3 ACCEPT，程式完成、CPU 測試 29/29，待 GPU smoke；早停區分提議交使用者決定。
+- 更新 `index.md`（新增一行）、P87 結果卡末加後續指向、覆寫 `.agents/handoff.md` 快照（含 P87 S44 現況、`eval_p87.py --seed`）；無知識頁改動（尚無實驗結果）、無作廢。
+
+## [2026-12-11] result | P87 S44 補 seed 結案：否定（單 seed pilot，與 S42 同向）
+- 新增 `wiki/experiments/20261211_P87_LFMDA_Prithvi全流程_S44補seed_否定_結果.md`；凍結卡「執行紀錄」追加一行（凍結內容不動）；S42 結果卡末加後續指向。
+- 改寫 `wiki/models/LFMDA.md`、`wiki/concepts/研究問題與未解事項.md`、`wiki/models/模型路線總覽.md`；更新 `index.md`、覆寫 `.agents/handoff.md`（正在跑改 SEGB2 GPU smoke）；無作廢、勘誤表無變動。
+
+## [2026-12-11] experiment | P88（SEGB2）LFMDA SegFormer 學生全流程 S42：凍結並 launch
+- 新增 `.agents/decisions/20261211_P88_LFMDA_SegFormer學生全流程_S42_凍結卡.md`（照錄 repo CARD.md 第 1–6 步，FROZEN v1，commit `3678fc3`）；GPU smoke 全過（`4b83844`）後 19:08 launch `run_segb2.sh 42`，W&B `3aqraria`；設計共識頁加指向、已給號 P88。
+- 更新 `index.md`（加凍結卡一行、SEGB2 行標註已給號）、覆寫 `.agents/handoff.md`；無知識頁改動（尚無結果）、無作廢、勘誤表無變動。
+
+## [2026-12-11] experiment | P88（SEGB2）S42 中止（執行失敗）：VE3 學生 source loss 非有限
+- 21:38 Stage 1 VE3（step 10001–10200）`RuntimeError: P77 non-finite source loss`（FP16 AMP），`EXIT=1 at stage1`，非早停；已完成 VE1 macro-3 .289、VE2 .325（best_bundle step 8000）；CPU 診斷疑 logit／特徵尺度增大致 FP16 溢位，根因未定；臺灣 GT 未開。
+- 凍結卡「執行紀錄」追加一行（凍結內容不動）；`index.md` 該行改「中止，待決」；覆寫 `.agents/handoff.md`（正在跑改無，P88 列待決 A/B/C）；無知識頁改動（無結果判定）、無作廢、勘誤表無變動。
+
+## [2026-12-11] experiment | P89 LFMDA Stage 2 根因鑑識 Phase 0（Card 1）凍結（`60101ca`），即將依序執行
+- 新增 `.agents/decisions/20261211_P89_LFMDA_Stage2根因鑑識Phase0_Card1_凍結卡.md`（照錄 repo CARD.md；agy × Claude 雙邊 v5，非三方）；使用者 12-11 只做 Card 1、GPU 全授權、「就開始跑吧」。
+- 執行順序 D-CAL → D-SAM-RAD-SCALE → D-SAM-OP → D-BN → D-LOSS-GRAD → D-DET，約 3.5 GPU-h，產物 `/home/alanyh/oil_dataset/new/_p89_stage2_rootcause_phase0_20261211/`。
+- 更新 `index.md`（新增一行）、覆寫 `.agents/handoff.md`；無知識頁改動（尚無結果）、無作廢、勘誤表無變動。
+
+## [2026-12-12] result | P89 LFMDA Stage 2 根因鑑識 Phase 0（Card 1）結案：六項判定，Card 2 依 D-BN 硬暫停閘暫停
+- 新增 `wiki/experiments/20261212_P89_LFMDA_Stage2根因鑑識Phase0_Card1_結果.md`；凍結卡「執行紀錄」追加一行（凍結內容不動）。
+- 改寫 `wiki/models/LFMDA.md`、`wiki/models/模型路線總覽.md`、`wiki/concepts/研究問題與未解事項.md`；更新 `index.md`、覆寫 `.agents/handoff.md`；無作廢、勘誤表無變動。
+
+## [2026-12-12] harness | P89 暫存清理：W_new `_p89_stage2_rootcause_phase0_20261211/` 65 GB → 7.4 MB
+- 使用者 12-12 指示；刪 D-DET 各次 checkpoint 與 soft_r0 複本（含失敗那次）、D-CAL 逐景 npz、SAM 區域圖 npy；保留結果所引用的全部 JSON／CSV／log；P87 原始 soft_r0 未動。來源：GT_expand `analysis/p89_stage2_rootcause_phase0_20261211/RESULT.md` 第 9 步（commit `7fc304d`）。
+- 更新 `wiki/experiments/20261212_P89_LFMDA_Stage2根因鑑識Phase0_Card1_結果.md`、`.agents/handoff.md`（待決 000 移除 (b)）；無知識頁影響、無作廢。
+
+## [2026-12-12] decision | P90 雙尺度 SAM 偽標離線比較：Claude × Codex 協商 3 回合收斂並凍結（`6e1997c`）
+- 新增 `.agents/decisions/20261212_P90_雙尺度SAM偽標離線比較_協商與凍結卡.md`；使用者只指定 Codex（雙邊、非三方）；R1 ACCEPT → R2 REVISE（BLOCKING [1,2,3]）→ R3 ACCEPT（BLOCKING []）；Codex `gpt-6.1-sol` high、session `01a267d0-731f-71a2-b646-95566af80028`。
+- 定位為使用者指定重審的有限離線例外：不重開 P89 單尺度 AMG 路線、不解除 P89 D-BN 對 Card 2 的暫停；Q2 支持才有資格另立訓練卡。更新 `index.md`、`.agents/handoff.md`；無知識頁改動（尚無結果）、無作廢、勘誤表無變動。
+
+## [2026-12-12] experiment | P90 雙尺度 SAM 偽標比較 09:38 啟動 run_p90.sh
+- 執行鏈 `run_p90.sh`（commit `5346982`）：交接老師 GoM 推論 → SAM → 分析，GPU 步驟 flock 鎖；產物 `/home/alanyh/oil_dataset/new/_p90_dualscale_sam_20261212/`；預估約 55 分 GPU，完成後由主 session 判讀。
+- 零訓練；只覆寫 `.agents/handoff.md` 快照，無知識頁影響。
+
+## [2026-12-12] experiment | P90 雙尺度 SAM 偽標離線比較結案（09:38–10:29）：Q1 不可判定、Q2 否定、保召回否定
+- 新增 `wiki/experiments/20261212_P90_雙尺度SAM偽標離線比較_結果.md`；決策紀錄 `.agents/decisions/20261212_P90_雙尺度SAM偽標離線比較_協商與凍結卡.md` 追加執行紀錄一行（凍結內容不動）。
+- 改寫 `wiki/models/LFMDA.md`、`wiki/models/模型路線總覽.md`、`wiki/concepts/研究問題與未解事項.md`；更新 `index.md`、覆寫 `.agents/handoff.md`；無作廢、勘誤表無變動。
+
+## [2026-12-12] decision | P91 雙尺度 SAM 接入 LFMDA Stage 2：事前凍結卡（`064b871`），使用者覆寫 D-BN 暫停
+- 新增 `.agents/decisions/20261212_P91_雙尺度SAM接入LFMDA_Stage2設計.md`（卡 1–6 全文；FROZEN.sha256 `f7ec7fbf…d966`）；Claude 單邊主持、未協商。
+- 使用者覆寫 P89 D-BN 對 Stage 2 的硬暫停與 P90「Q2 未支持不導入訓練」；更新 `index.md`、覆寫 `.agents/handoff.md`；無知識頁改動（尚無結果）、勘誤表無變動。
+
+## [2026-12-12] experiment | P91 大尺度 SAM 快取 10:48 起、smoke 10:58 EXIT=0、11:53 正式鏈啟動等 GPU 鎖
+- 大尺度 SAM 快取 10:48 啟動，10:52 全無效窗中斷、修正 `677e17b` 後 10:53 接續；smoke（S42 40 步）10:58–11:42 EXIT=0（與快取同 GPU、無鎖）。
+- 11:53 `run_p91.sh` 啟動，等快取釋放 GPU 鎖（約 14:30）後 S42→S44 Stage 2→臺灣預測→計分；正式鏈約 10–12 h，預計 12-12 夜間完成。
+
+## [2026-12-12] experiment | P91 S42 14:22 取得 GPU 鎖後 record() 缺 mkdir 退出（EXIT=1），修正 `18c8f3d` 後 14:53 重新啟動
+- 14:22 正式鏈取得 GPU 鎖，S42 訓練前因 `p91_stage2.py` 的 record() 未先建立 `P91_S42/` 而 FileNotFoundError（EXIT=1；無 checkpoint、未訓練；smoke 未涵蓋該段）。L 快取 3,789 窗 14:22 完成。
+- 依凍結卡「程式錯誤修正後重跑並記錄」只加一行 mkdir（GT_expand `18c8f3d`）；CPU 驗證 provenance json 與 W&B 改名後，14:53 重啟 `run_p91.sh`（W&B `eordridv`，P91_dualscale_S2_S42）；預計 S42→S44→預測→計分 12-13 凌晨約 01–03 點完成。
+
+## [2026-12-12] experiment | P91 雙尺度 SAM 接入 LFMDA Stage 2 結案（23:01 EXIT=0）：卡 §6 支持，但仍低於 Stage 1 交接點
+- 新增 `wiki/experiments/20261212_P91_雙尺度SAM接入LFMDA_Stage2_支持但仍低於交接點_結果.md`；設計卡不動。其他 22 Δ̄ +.0596（2·se .0551）、大林 −.0046、GoM +.0379；對交接點 judge 兩 seed 皆 negative；Claude 預測錯誤。
+- 改寫 `wiki/models/LFMDA.md`、`wiki/models/模型路線總覽.md`、`wiki/concepts/研究問題與未解事項.md`；更新 `index.md`、覆寫 `.agents/handoff.md`；無作廢、勘誤表無變動。
+
+## [2026-12-13] decision | SAM 替代方法三方討論定稿（Claude×Codex×agy，三輪 ACCEPT）；補 P91 事後描述
+- 新增 `.agents/decisions/20261213_SAM替代方法_三方共識定稿.md`；P91 結果卡末補「12-13 事後描述」（24 張與大中小分層、雙尺度視覺化，不改判定）。
+- 改寫 `wiki/models/LFMDA.md`、`wiki/concepts/研究問題與未解事項.md`；更新 `index.md`、覆寫 `.agents/handoff.md`；勘誤表無變動。
+
+## [2026-12-13] ingest | Wang2026 Bridge（凍結 VFM 的遙測跨域 UDA 分割）論文頁；PDF 入 raw/papers
+- 新增 `wiki/papers/Wang2026_Bridge_VFM跨域遙測分割PEFT.md`、`raw/papers/Wang_Bridge_VFM_CrossDomain_RS_Segmentation_TGRS2026.pdf`（使用者 12-13 同意）。
+- 改寫 `wiki/concepts/parameter_efficient_fine_tuning_遙測.md`（加 Bridge 一節與連結）；更新 `index.md`；無作廢、勘誤表無變動。
+
+## [2026-12-13] experiment | P92（凍結 Prithvi＋Bridge＋V3+，S42）凍結卡寫入並啟動訓練
+- 新增 `.agents/decisions/20261213_P92_凍結Prithvi_Bridge_V3plus設計.md`（凍結 commit `87cedd2`；16:22:06 啟動，W&B `66bh3y2a`）；使用者裁決單組、不走三方討論。
+- 覆寫 `.agents/handoff.md` 快照；更新 `index.md`；尚無結果，勘誤表無變動。
+
+## [2026-12-13] experiment | P92 S42 經使用者同意於 18:05 中止（VE9，約 35,800 步）：訓練塌縮、不下方法判定
+- 新增 `wiki/experiments/20261213_P92_S42_使用者中止_訓練塌縮_未判定.md`（凍結卡不動）；VE1 後 GoM VAL 全 0，含無油 batch×Tversky 診斷；使用者裁決改單一 loss 逐一排，順序待定。
+- 改寫 `wiki/pipeline/P44_ROI滑窗基線.md`（已知限制補塌縮頻率與機制）；更新 `index.md`、覆寫 `.agents/handoff.md`；勘誤表無變動。
+
+## [2026-12-13] experiment | P87 補 seed S43 於 19:20 launch（Stage 1＋SAM 1024＋Stage 2）
+- 使用者授權補 S43（Claude 建議 S45，使用者仍選 S43；學生 seed＝老師 P76 S43 seed，不完全獨立）；`seedext.py` 放寬 SEEDS、凍結 9 檔不改，commit `3894d05`；W&B Stage 1 `g5bb3lk2`，預估 18–20 h。
+- 改寫 `.agents/decisions/20261209_P87_LFMDA_Prithvi全流程_S42_凍結卡.md`（執行紀錄加一行，凍結內容不動）；覆寫 `.agents/handoff.md` 快照；勘誤表無變動。
+
+## [2026-12-14] experiment | P87 S43 補 seed：主機當機中斷、09:53 由 VE15 存檔續跑
+- 12-14 09:30 主機當機（log 停在 Stage 1 第 16 個 VE、step 63,400；原因未查明，非訓練報錯），約 09:48 重開機；last_bundle（VE15）／best_bundle（VE12）、FROZEN.sha256、GPU、THP 檢查正常；使用者說「繼續跑吧」，09:53 以同一支 `run_p87_s43.sh 43` 續跑（HEAD `479b802`），損失約 38 分鐘；W&B 續跑 `q7ubqwx5`。Stage 1 至 VE15 最佳 VE12 .386，預估評估約 21:30，臺灣 GT 未開。
+- 改寫 `.agents/decisions/20261209_P87_LFMDA_Prithvi全流程_S42_凍結卡.md`（執行紀錄加一行，凍結內容不動）；覆寫 `.agents/handoff.md` 快照並精簡近期完成；勘誤表無變動。
+
+## [2026-12-14] result | 各訓練階段學生特徵 t-SNE（仿 LFMDA Fig. 5，描述性）
+- 新增 `wiki/experiments/20261214_P87_各階段學生特徵tSNE_描述性結果.md`；改寫 `wiki/models/LFMDA.md`（P87 段補特徵空間描述、變更紀錄一行）；更新 `index.md`。
+- 描述性、事後、不參與判定；Stage 2 後其他 22 油特徵偏向背景（兩層兩 seed 同向），不可歸因單一元件；勘誤表無變動，handoff 未動。
+
+## [2026-12-14] result | P87 補 seed S43 結案：§6 否定，三 seed 皆否定且同向
+- 新增 `wiki/experiments/20261214_P87_LFMDA_Prithvi全流程_S43補seed_否定_結果.md`（含三 seed 並列與平均九項指標）；S42／S44 結果卡各補一行指向；凍結卡執行紀錄加 S43 結案一行（凍結內容不動）。
+- 改寫 `wiki/models/LFMDA.md`、`wiki/concepts/研究問題與未解事項.md`、`wiki/models/模型路線總覽.md`（兩 seed 改三 seed）；更新 `index.md`、覆寫 `.agents/handoff.md` 快照；勘誤表無變動。
+
+## [2026-12-15] decision | P93 凍結並啟動：LFMDA Stage 2 只關 SAM／LRH（S42／S44）
+- 新增 `.agents/decisions/20261214_P93_LFMDA_Stage2不用SAM_S42S44_凍結卡.md`（照錄 CARD.md，repo `7e42c86`）；更新 `index.md`、覆寫 `.agents/handoff.md` 快照（STATUS_AS_OF、正在跑、待決 000a）。
+- 12-14 23:59 `run_p93.sh` 啟動（PID 132806，W&B S42 `9rwzg4kg`），預計 12-15 約 07:00 結束；使用者 12-14 授權覆寫 P89 D-BN 暫停（僅限本卡 2 run）；實驗未完成，無結果；無知識頁改動。
+
+## [2026-12-15] result | P93 結案：Stage 2 不用 SAM，SAM 不是主要來源（貼近門檻）
+- 新增 `wiki/experiments/20261215_P93_LFMDA_Stage2不用SAM_SAM非主要來源_結果.md`（九項指標、§6 判定與兩項副判讀、機制表；凍結卡不改）；`wiki/experiments/20261214_P87_各階段學生特徵tSNE_描述性結果.md` 補第 (d) 階段。
+- 改寫 `wiki/models/LFMDA.md`（表格加列、P91 段待決句改註、新增 P93 段）、`wiki/models/模型路線總覽.md`、`wiki/concepts/研究問題與未解事項.md`；更新 `index.md`、覆寫 `.agents/handoff.md` 快照；勘誤表無變動。
+
+## [2026-12-15] decision | 使用者裁決 SAM 路線收尾：SAM／LRH 不適用本任務，整條關閉
+- 新增 `.agents/decisions/20261215_SAM路線收尾_不適用本任務.md`；三方定稿與 P93 結果卡「待決」處各加一行指向；勘誤表登一筆（三方定稿「SAM 替代暫緩」與 A0 資格）。
+- 改寫 `wiki/models/LFMDA.md`、`wiki/models/模型路線總覽.md`、`wiki/concepts/研究問題與未解事項.md`；覆寫 `.agents/handoff.md` 目前狀態。
+
+
+## [2026-12-17] decision | NC 原解析度 1024 context Stage 1 慢因診斷：三方共識收斂
+- 新增 `.agents/decisions/20261217_NC原解析度1024context_Stage1慢因診斷_三方共識.md`（診斷共識、非凍結卡；零 GPU、收益皆推估；native 老師與 Stage 1 launch 授權經過未核對）；更新 `index.md`。
+- 覆寫 `.agents/handoff.md` 目前狀態（STATUS_AS_OF 12-17：Stage 1 S42 `stage1_nc.py` 在跑；補記 NC 實作與 native 老師 S42／S43／S44）；無知識頁改動（診斷非實驗結果）。
+
+## [2026-12-17] process | 夜間自動作業授權：VE2 存檔後停 NC Stage 1 S42、換上 A1、--resume 續跑
+- 使用者 12-17 20:10 授權：VE2 存檔（約 22:38）後停 Stage 1 S42（PID 750423）、換上 A1（FP32 老師 1024-context forward 每步 12→8 張，CPU 48 葉 bit-for-bit 等價、19/19 PASS）、以 `--resume` 續跑並觀察前 400 步；變慢或 loss 接不上則改回原碼 resume。
+- tap-only 經試算只值 0.131%，剔除並併入 A2；A1 倍率待實測（事前估 14–22%）。覆寫 `.agents/handoff.md`「目前狀態」（STATUS_AS_OF 20:50、正在跑）；無知識頁改動。
+
+## [2026-12-20] decision | P94 Same-scene VSCP：三方設計共識達成，待使用者裁決落點政策
+- 新增 `.agents/decisions/20261220_P94_SamesceneVSCP_三方共識與落點政策裁決請求.md`：Claude × Codex × Antigravity 六輪收斂（agy R4、Codex R6 皆 ACCEPT / BLOCKING []）；政策 A raw1_strict 合格 52/588、有效合成 0.879%、大型 0/58（未過 3.0% 線，No-Go）；政策 C raw1_or_255 合格 236/588、4.080%（過線）；CPU 17/17 PASS，GPU smoke 未跑。
+- 未 launch、卡未凍結、未動 GPU；覆寫 `.agents/handoff.md`「目前狀態」；無知識頁改動（設計共識，非實驗結果）。
+
+## [2026-12-20] decision | P94 Same-scene VSCP：使用者裁決採政策 C，卡已凍結、已授權、等 GPU
+- 使用者裁決政策 C `raw1_or_255`，授權啟動 P94 S42 但須等 NC Stage 1 S42（PID 1391077）結束、不得中斷既有 run；更新 `.agents/decisions/20261220_P94_SamesceneVSCP_三方共識與落點政策裁決請求.md`（檔名未改；補 manifest SHA 重建一致性紀錄與 `launch.sh` 三道閘）。
+- 未 launch；覆寫 `.agents/handoff.md`「目前狀態」；無知識頁改動（設計裁決，非實驗結果）。
+
+## [2026-12-20] experiment | P94 Same-scene VSCP S42 已 launch；NC Stage 1 S42 正常早停結束
+- P94 S42 於 15:05:48 依 `launch.sh` 啟動（pid 1782409、W&B `xehztons`、RTX 5090 單卡）；三道閘全過（四路徑乾淨於 GT_expand HEAD `dade459`、GPU 137 MiB、smoke 4 步／1 景 VAL 通過），`resolved_config.json` SHA 鏈與凍結相符；劑量由 `--expect` 在每個 VE 結束時與凍結重播核對，不符即中止；VE1 為第一個真正驗收點。launch 時補 `CUBLAS_WORKSPACE_CONFIG`（commit `dade459`）。
+- NC Stage 1 S42（pid 1391077）14:59:22 以 patience 8 正常早停：VE14／step 56,000、best VE6 macro3 0.3374144、`ok=true`／`stopped_early=true`／`teacher_frozen_unchanged=true`、`scale_drops` 25；原待決 0i（是否提前停止）自然失效；「算不算正式訓練」仍待裁決。
+- 覆寫 `.agents/handoff.md` 目前狀態；NC Stage 1 技術細節搬入新頁 `wiki/pipeline/NC原解析度1024_Stage1工程實測與記憶體.md`（並加 index 一行）；無結果卡（P94 尚無結果）。
