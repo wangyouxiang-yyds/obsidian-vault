@@ -9,7 +9,7 @@ validity: current
 
 ## 定位與適用範圍
 
-對象是 GT_expand `analysis/lfmda_native_context_20261215/` 的 Stage 1（`stage1_nc.py`，S42，`--teacher-run train_native_S44`）。診斷與加速優先序的三方共識見 [[20261217_NC原解析度1024context_Stage1慢因診斷_三方共識]]（零 GPU、收益為推估）；本頁收**之後的實測結果與工程事故**。這個 run 橫跨 VE1–2 舊碼、VE3 起 A1、VE5 起 A2＋A7 三個碼版本，無凍結卡、launch 前 tree 不乾淨，**按制度口徑不是正式訓練**，不寫結果卡；使用者尚未裁決它算不算正式訓練。2026-12-20 14:59:22 以 patience 8 正常早停：VE 14／step 56,000，best 為 VE 6（macro3 0.3374144、step 24,000）。
+對象是 GT_expand `analysis/lfmda_native_context_20261215/` 的 Stage 1（`stage1_nc.py`，S42，`--teacher-run train_native_S44`）。診斷與加速優先序的三方共識見 [[20261217_NC原解析度1024context_Stage1慢因診斷_三方共識]]（零 GPU、收益為推估）；本頁收**之後的實測結果與工程事故**。這個 run 橫跨 VE1–2 舊碼、VE3 起 A1、VE5 起 A2＋A7、VE10 起 A3 四段碼版本，無凍結卡、launch 前 tree 不乾淨，**按制度口徑不是正式訓練**，不寫結果卡；使用者尚未裁決它算不算正式訓練。2026-12-20 14:59:22 以 patience 8 正常早停：VE 14／step 56,000，best 為 VE 6（macro3 0.3374144、step 24,000）。
 
 ## 加速方案實測
 
