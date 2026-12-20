@@ -17,7 +17,7 @@ validity: current
 - **A1（重用 teacher 特徵）有效，+13.67%**（0.19383069 → 0.22031659 it/s）；loss 連續性已驗證；FP32 老師 1024-context forward 每步 12→8 張。
 - **A2（`--fast-source` 選擇性關閉梯度檢查點）否定**：早先穩態量測對 A1 僅 +1.77%（每 VE 5.20→5.08 h，36 個 VE 累計只省 4.3 h）；VE5 官方 `history.csv` 複核（A2＋A7 合計）it/s 0.22014151→0.22430080＝+1.889%，train 18,170→17,833 s，VAL 460.25→457.72 s（不受影響），peak VRAM 16.746→24.375 GiB（距 31.35 GiB 餘約 7 GiB）。推翻 agy 事前估的「A2 單獨 9–12%」。學生確有開 checkpointing（非 no-op）。
 - **A7（`--low-ram-loader`）有效**：三組合計 PSS 50.37→26.8 GiB、主程序 Swap 3,622→0 MB；主因是 HEAD 版 `resume` 區域變數整個訓練迴圈存活，5.25 GB CPU bundle 全程 COW 共享進每個 worker。價值在壓低總 PSS，使存檔尖峰有 free＋swap 可退。對實驗設計中性：取樣 indices 由主程序 `PosSampler` 決定、augmentation RNG 為 `np.random.default_rng([seed, pos])`、`worker_init` 不碰亂數，workers 20→6 不改任何 batch 內容。（注意：與 Stage 2「A7＝關目標域 loss」同名不同物。）
-- **A3（BF16 teacher encoder）**：隔離 staging `analysis/_a3_staging_20261218/`，CPU 33/33 PASS，品質對照 harness `bf16_replay.py` 未執行（需 CUDA）；PID 1391077（12-19 20:13 起）於 12-20 handoff 舊快照註記為 A3 版，其品質對照與授權狀態以專案現況檔為準（本頁未核實）。
+- **A3（BF16 teacher encoder）**：12-18 僅為隔離 staging（`analysis/_a3_staging_20261218/`，CPU 33/33 PASS）；12-19 20:13 另一 session 以含 A3 的碼重啟續跑，**自 VE10 起生效**（`resolved_config_resume_ve9.json` 新增 `teacher_encoder_bf16=true`、`fast_source`、`low_ram_loader`、`main_workers=6`，檔名雖為 ve9）。`history.csv` it/s 分四段：VE1–2 .193831／.193780；VE3–4 .220317／.220142；VE5–9 .224301／.224260／.223970／.223824／.223754；VE10–14 .309832／.309037／.310052／.309930／.310031；`peak_mem_gib` 自 VE5 起固定 24.375。A3 前後均值約 +38.3%。best 為 VE6，在 A3 之前，A3 未影響 best 權重。品質對照與採用裁決見 institution 現況檔 0-63 列（commit `548c48e` 之後的版本）。
 - tap-only 判定不做（只值 0.131%）。
 
 ## 記憶體與 OOM 事故（12-18～19）
