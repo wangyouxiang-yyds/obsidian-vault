@@ -1691,3 +1691,7 @@
 - P94 S42 於 15:05:48 依 `launch.sh` 啟動（pid 1782409、W&B `xehztons`、RTX 5090 單卡）；三道閘全過（四路徑乾淨於 GT_expand HEAD `dade459`、GPU 137 MiB、smoke 4 步／1 景 VAL 通過），`resolved_config.json` SHA 鏈與凍結相符；劑量由 `--expect` 在每個 VE 結束時與凍結重播核對，不符即中止；VE1 為第一個真正驗收點。launch 時補 `CUBLAS_WORKSPACE_CONFIG`（commit `dade459`）。
 - NC Stage 1 S42（pid 1391077）14:59:22 以 patience 8 正常早停：VE14／step 56,000、best VE6 macro3 0.3374144、`ok=true`／`stopped_early=true`／`teacher_frozen_unchanged=true`、`scale_drops` 25；原待決 0i（是否提前停止）自然失效；「算不算正式訓練」仍待裁決。
 - 覆寫 `.agents/handoff.md` 目前狀態；NC Stage 1 技術細節搬入新頁 `wiki/pipeline/NC原解析度1024_Stage1工程實測與記憶體.md`（並加 index 一行）；無結果卡（P94 尚無結果）。
+
+## [2026-12-20] result | NC 原解析度 1024 context LFMDA Stage 1 S42 結案回寫：早停、臺灣 24 景描述性結果（單 seed、非正式 run）
+- 新增 `wiki/experiments/20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果.md`；改寫 `wiki/pipeline/NC原解析度1024_Stage1工程實測與記憶體.md`、`wiki/models/LFMDA.md`、`wiki/models/模型路線總覽.md`、`wiki/concepts/研究問題與未解事項.md`、`wiki/concepts/評估口徑.md`。
+- 勘誤表登一筆（GoM VAL recall 流失＝模型劣化之詮釋，口徑錯置）；更新 `index.md`、覆寫 `.agents/handoff.md` 目前狀態；未解：VAL 秒數跳升原因不明、是否算正式訓練待裁決。

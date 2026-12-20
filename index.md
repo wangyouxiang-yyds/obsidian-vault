@@ -29,6 +29,7 @@
 - [20261212_P90_雙尺度SAM偽標離線比較_結果](wiki/experiments/20261212_P90_雙尺度SAM偽標離線比較_結果.md) — P90 雙尺度 SAM 偽標零訓練離線比較（兩 seed）：Q1 不可判定、Q2 否定、保召回否定，不導入訓練。
 - [20261212_P91_雙尺度SAM接入LFMDA_Stage2_支持但仍低於交接點_結果](wiki/experiments/20261212_P91_雙尺度SAM接入LFMDA_Stage2_支持但仍低於交接點_結果.md) — P91 雙尺度 SAM 接入 LFMDA Stage 2（兩 seed）：卡 §6 支持（其他 22 Δ̄ +.060），但仍低於 Stage 1 交接點，傷害變小而非有益。
 - [20261215_P93_LFMDA_Stage2不用SAM_SAM非主要來源_結果](wiki/experiments/20261215_P93_LFMDA_Stage2不用SAM_SAM非主要來源_結果.md) — P93 Stage 2 只關 SAM／LRH（兩 seed）：SAM 不是主要來源（貼近門檻 .08750 對 .08756），收回 P87 下降約 36%、仍低於交接點，剩下的下降尚未分離。
+- [20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果](wiki/experiments/20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果.md) — 單 seed 非正式 run；12-20 早停、best VE6；臺灣 24 景 pooled 高於老師與 P76，其他 22 per-scene 僅 −.0025；A3 BF16 +38% 為真取捨；VAL 秒數跳升原因不明。
 - [20261213_P92_S42_使用者中止_訓練塌縮_未判定](wiki/experiments/20261213_P92_S42_使用者中止_訓練塌縮_未判定.md) — P92 S42 在 VE9 中止：VE1 後 GoM VAL 全 0（訓練塌縮）、含無油 batch×Tversky 診斷；不下方法判定。
 - [20261209_P86_HRLR雙尺度PCD_兩seed_不可判定_結果](wiki/experiments/20261209_P86_HRLR雙尺度PCD_兩seed_不可判定_結果.md) — P86 HR＋LR 雙尺度 PCD 的 S42／S44 完整長度結果（事後補寫，無 vault 事前卡）。
 - [20261119_P58_HRDA式監督多解析度_不可判定_結果](wiki/experiments/20261119_P58_HRDA式監督多解析度_不可判定_結果.md) — P58 HRDA 式整包單 seed 對 ctx K2 S42 的 VAL 判定與臺灣描述性對照。
@@ -289,7 +290,7 @@
 ## Pipeline 與處理流程
 
 - [P44 ROI 滑窗基線](wiki/pipeline/P44_ROI滑窗基線.md) — 自然比例 ROI 取樣、訓練與臺灣評估流程。
-- [NC 原解析度 1024 Stage 1 工程實測](wiki/pipeline/NC原解析度1024_Stage1工程實測與記憶體.md) — A1／A2／A7 加速實測、OOM 與記憶體、品質趨勢警訊、早停結果。
+- [NC 原解析度 1024 Stage 1 工程實測](wiki/pipeline/NC原解析度1024_Stage1工程實測與記憶體.md) — A1／A2／A3／A7 加速實測與品質代價、OOM 與記憶體、GoM VAL 趨勢（source 端現象）、未解 VAL 秒數。
 - [新資料處理路由](wiki/pipeline/新資料處理路由.md) — Sen2Like 入庫、標記稽核及 GT-centric／ROI 派生路線。
 - [GT_expand_pipeline](wiki/pipeline/GT_expand_pipeline.md) — GT-centric 256 窗歷史工程流程與評估口徑。
 - [GT_expand_workflow_onboarding](wiki/pipeline/GT_expand_workflow_onboarding.md) — 處理流程、輸入輸出與操作說明。

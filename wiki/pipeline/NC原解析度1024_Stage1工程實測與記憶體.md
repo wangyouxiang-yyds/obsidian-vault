@@ -9,7 +9,7 @@ validity: current
 
 ## 定位與適用範圍
 
-對象是 GT_expand `analysis/lfmda_native_context_20261215/` 的 Stage 1（`stage1_nc.py`，S42，`--teacher-run train_native_S44`）。診斷與加速優先序的三方共識見 [[20261217_NC原解析度1024context_Stage1慢因診斷_三方共識]]（零 GPU、收益為推估）；本頁收**之後的實測結果與工程事故**。這個 run 橫跨 VE1–2 舊碼、VE3 起 A1、VE5 起 A2＋A7、VE10 起 A3 四段碼版本，無凍結卡、launch 前 tree 不乾淨，**按制度口徑不是正式訓練**，不寫結果卡；使用者尚未裁決它算不算正式訓練。2026-12-20 14:59:22 以 patience 8 正常早停：VE 14／step 56,000，best 為 VE 6（macro3 0.3374144、step 24,000）。
+對象是 GT_expand `analysis/lfmda_native_context_20261215/` 的 Stage 1（`stage1_nc.py`，S42，`--teacher-run train_native_S44`）。診斷與加速優先序的三方共識見 [[20261217_NC原解析度1024context_Stage1慢因診斷_三方共識]]（零 GPU、收益為推估）；本頁收**之後的實測結果與工程事故**；run 結案描述與臺灣 24 景評估見 [[20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果]]。這個 run 橫跨 VE1–2 舊碼、VE3 起 A1、VE5 起 A2＋A7、VE10 起 A3 四段碼版本，無凍結卡、launch 前 tree 不乾淨，**按制度口徑不是正式訓練**，不寫結果卡；使用者尚未裁決它算不算正式訓練。2026-12-20 14:59:22 以 patience 8 正常早停：VE 14／step 56,000，best 為 VE 6（macro3 0.3374144、step 24,000）。
 
 ## 加速方案實測
 
@@ -17,7 +17,11 @@ validity: current
 - **A1（重用 teacher 特徵）有效，+13.67%**（0.19383069 → 0.22031659 it/s）；loss 連續性已驗證；FP32 老師 1024-context forward 每步 12→8 張。
 - **A2（`--fast-source` 選擇性關閉梯度檢查點）否定**：早先穩態量測對 A1 僅 +1.77%（每 VE 5.20→5.08 h，36 個 VE 累計只省 4.3 h）；VE5 官方 `history.csv` 複核（A2＋A7 合計）it/s 0.22014151→0.22430080＝+1.889%，train 18,170→17,833 s，VAL 460.25→457.72 s（不受影響），peak VRAM 16.746→24.375 GiB（距 31.35 GiB 餘約 7 GiB）。推翻 agy 事前估的「A2 單獨 9–12%」。學生確有開 checkpointing（非 no-op）。
 - **A7（`--low-ram-loader`）有效**：三組合計 PSS 50.37→26.8 GiB、主程序 Swap 3,622→0 MB；主因是 HEAD 版 `resume` 區域變數整個訓練迴圈存活，5.25 GB CPU bundle 全程 COW 共享進每個 worker。價值在壓低總 PSS，使存檔尖峰有 free＋swap 可退。對實驗設計中性：取樣 indices 由主程序 `PosSampler` 決定、augmentation RNG 為 `np.random.default_rng([seed, pos])`、`worker_init` 不碰亂數，workers 20→6 不改任何 batch 內容。（注意：與 Stage 2「A7＝關目標域 loss」同名不同物。）
-- **A3（BF16 teacher encoder）**：12-18 僅為隔離 staging（`analysis/_a3_staging_20261218/`，CPU 33/33 PASS）；12-19 20:13 另一 session 以含 A3 的碼重啟續跑，**自 VE10 起生效**（`resolved_config_resume_ve9.json` 新增 `teacher_encoder_bf16=true`、`fast_source`、`low_ram_loader`、`main_workers=6`，檔名雖為 ve9）。`history.csv` it/s 分四段：VE1–2 .193831／.193780；VE3–4 .220317／.220142；VE5–9 .224301／.224260／.223970／.223824／.223754；VE10–14 .309832／.309037／.310052／.309930／.310031；`peak_mem_gib` 自 VE5 起固定 24.375。A3 前後均值約 +38.3%。best 為 VE6，在 A3 之前，A3 未影響 best 權重。品質對照與採用裁決見 institution 現況檔 0-63 列（commit `548c48e` 之後的版本）。
+- **A3（BF16-Hybrid teacher encoder，真取捨；12-19 20:00 使用者裁決正式採用、續跑、選擇不 commit、push 未授權）**：12-18 僅為隔離 staging（`analysis/_a3_staging_20261218/`，CPU 33/33 PASS）；12-19 20:13 另一 session 以含 A3 的碼重啟續跑，**自 VE10 起生效**（`resolved_config_resume_ve9.json` 新增 `teacher_encoder_bf16=true`、`fast_source`、`low_ram_loader`、`main_workers=6`，檔名雖為 ve9）。`history.csv` it/s 分四段：VE1–2 .193831／.193780；VE3–4 .220317／.220142；VE5–9 .224301／.224260／.223970／.223824／.223754；VE10–14 .309832／.309037／.310052／.309930／.310031；`peak_mem_gib` 自 VE5 起固定 24.375。A3 前後均值約 +38.3%。best 為 VE6，在 A3 之前，A3 未影響 best 權重。品質對照與採用裁決見 institution 現況檔 0-63 列（commit `548c48e` 之後的版本）。
+  - 設計：只有凍結的 teacher encoder 走 CUDA BF16 autocast，taps 立即轉回 FP32。事前對照測 +38.58%（0.2238→0.3101 it/s）；VE10–14 正式訓練實測 +38.26%，單 VE 訓練 3.586 h vs 事前預測 3.583 h（差 0.08%），peak VRAM 24.375 GiB 不變，五個 VE 實省 6.86 h。
+  - **品質代價（128 個真實 batch 對照）**：油偽標籤 pooled IoU .98777（1.21% 不一致）、油像素相對差 −0.303%、PCD loss 相對差 +0.310%（125/128 批系統性偏高）、原型 cosine 最低 .99998915。
+  - **決定性教訓**：同一個 FP32 老師重跑兩次得 pooled IoU 1.000000、128/128 batch bitwise identical ⇒ 老師路徑（eval＋no_grad＋fp32_math＋`allow_tf32=False`）完全決定性。「flash-attention 非決定性可吸收 BF16 誤差」一說錯誤、已撤回；偽標籤不一致 100% 由 BF16 造成，不得推給雜訊。
+  - 程式快照：W `_code_snapshots/pre_a3_fp32_20261219/`（A3 前）、`ve10_a3_20261219/`（A3 起），皆未進 git。
 - tap-only 判定不做（只值 0.131%）。
 
 ## 記憶體與 OOM 事故（12-18～19）
@@ -28,14 +32,21 @@ validity: current
 - **存檔尖峰與 swap**：刷新 best 的 VE 要寫 `last_bundle`(5.25 GB)＋`best_bundle`(5.25 GB)＋`best_student`(1.29 GB)＝11.8 GB，未刷新只寫 5.25 GB。VE6 刷新把 swap 由 5.5 灌到 8.09 GB，VE7 之後 swap 8,189／8,191 MB 全滿；但 PSI memory full 0.00%、available 35.5 GB、`oom_kill` 仍為 2，未對 swap 採取行動（`swapoff/swapon` 風險高於現況）。
 - 19:27:48 寫 5.25 GB bundle 時主程序 Swap 0→1,011 MB、6 個 worker 各約 1,010 MB，存檔完整、無 `.tmp`。
 
-## 品質趨勢警訊（12-19 記錄，12-20 早停未推翻）
+## 品質趨勢警訊（12-19 記錄；詮釋 12-20 已更正）
+
+> **12-20 更正**：以下 GoM VAL 曲線（precision 升、recall 降、保守化）是 **source domain 上的現象**，不代表模型變差。臺灣 24 景（VE6 學生）上學生 recall 反而高於老師（all24 .7871 vs .6770、大林 .9412 vs .7319），為 UDA 應有行為；先前把它當成劣化是口徑錯置（~~標題「警訊」所隱含的「模型劣化」詮釋~~　2026-12-20 作廢：口徑錯置，見 [[corrections]]）。下列數字本身仍有效，僅作 GoM VAL 描述；臺灣結果見 [[20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果]]。
 
 - precision 單調升 .5777／.6008／.6928／.6571／.6620／.7402／.7780（VE1–VE7）；recall .7475／.6506／.4838／.4302／.5057／.4297／.3235（累計 −57%），pred/GT 1.294→.416。
 - pooled IoU 最高仍是 VE1 的 .4834，VE7 掉到 .2961；macro3 看似持平是 medium bin（.3364→.4676）抵銷 large（.5185→.2832）。train_loss 單調降 .5844→.1311 卻換不到 VAL 改善。
 - 兩個 best 口徑指向不同 VE：macro3 選 VE6、pooled IoU 選 VE1 → 報數字前先定口徑。
 - VE6 small bin .1301→.1886 全部來自誤報減半（FP 17,528→8,041），recall 幾乎未動。
 - 12-18 曾寫「`target_oil_cells_other` 7,924→5,873、PCD 訊號偏向大林」歸因已收回：該指標震盪，不構成單調趨勢，不得引用。
+- `att_grad_rms` 自 VE1 5.507e-06 單調萎縮至 VE14 1.663e-09（僅 VE8、VE10 微升）。
 - 早停後：VE8–VE14 無一刷新 best（VE13 macro3 .3143、VE14 .3210 為 VE7 之後最高，仍低於 VE6）；`teacher_frozen_unchanged=true`、`teacher_head_changed=true`、累計 `scale_drops` 25。
+
+## 未解事項
+
+- **VAL 秒數跳升，原因不明**：A3 上線後 VAL 由 VE9 的 383.5 s 跳到 VE10–14 的 545／551／543／546／524 s 且不再遞減。「page cache 冷啟動」與「swap 搏鬥」兩個解釋都被後續數據推翻（VE11 沒回落；VAL 期間 swap-in 尖峰僅 1,399 pages/min ＝ 5.6 MB/min，不足以解釋 165 秒）。未找到原因，勿引用任一解釋。
 
 ## 踩坑紀錄
 
@@ -45,3 +56,4 @@ validity: current
 ## 變更紀錄
 
 - 2026-12-20｜建立；自 handoff 快照搬入 12-17～19 的 A1／A2／A3／A7 實測、兩次 OOM、記憶體與品質趨勢紀錄，並補入 12-20 早停結果｜依據 [[20261217_NC原解析度1024context_Stage1慢因診斷_三方共識]]、`.agents/handoff.md` 12-19 快照、主 session 12-20 核對
+- 2026-12-20｜A3 補實測採用結論（+38.26%、品質代價、決定性教訓）；品質趨勢警訊改標 source 端現象並登勘誤表；補未解 VAL 秒數｜依據 [[20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果]]
