@@ -52,8 +52,10 @@ validity: current
 
 - 新訓練入口不會繼承 `CUBLAS_WORKSPACE_CONFIG`（原值 `":4096:8"`，見 `resolved_config.json` 的 `flags`）；重啟前先核對。P94 `launch.sh` 12-20 也漏匯出，已補（GT_expand commit `dade459`）。`flags` 不記 allocator 設定。
 - 重啟前清 `PPid=1` 孤兒 worker，否則下一個訓練 OOM。
+- 口徑同型問題：macro3 與 pooled IoU 指向不同結果，P94 同景 VSCP S42（12-21 結案）也出現——macro-3 +.0348 但 pooled Oil IoU −.0083；補了 `CUBLAS_WORKSPACE_CONFIG` 的 P94 `launch.sh` 跑完 20 VE、劑量逐 VE 與凍結重播相符。見 [[20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果]]、[[評估口徑]]。
 
 ## 變更紀錄
 
 - 2026-12-20｜建立；自 handoff 快照搬入 12-17～19 的 A1／A2／A3／A7 實測、兩次 OOM、記憶體與品質趨勢紀錄，並補入 12-20 早停結果｜依據 [[20261217_NC原解析度1024context_Stage1慢因診斷_三方共識]]、`.agents/handoff.md` 12-19 快照、主 session 12-20 核對
 - 2026-12-20｜A3 補實測採用結論（+38.26%、品質代價、決定性教訓）；品質趨勢警訊改標 source 端現象並登勘誤表；補未解 VAL 秒數｜依據 [[20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果]]
+- 2026-12-21｜踩坑段補 P94 結案的 caliber 同型問題與 launch.sh CUBLAS 修補已驗證｜依據 [[20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果]]

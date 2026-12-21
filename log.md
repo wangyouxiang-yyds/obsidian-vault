@@ -1695,3 +1695,8 @@
 ## [2026-12-20] result | NC 原解析度 1024 context LFMDA Stage 1 S42 結案回寫：早停、臺灣 24 景描述性結果（單 seed、非正式 run）
 - 新增 `wiki/experiments/20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果.md`；改寫 `wiki/pipeline/NC原解析度1024_Stage1工程實測與記憶體.md`、`wiki/models/LFMDA.md`、`wiki/models/模型路線總覽.md`、`wiki/concepts/研究問題與未解事項.md`、`wiki/concepts/評估口徑.md`。
 - 勘誤表登一筆（GoM VAL recall 流失＝模型劣化之詮釋，口徑錯置）；更新 `index.md`、覆寫 `.agents/handoff.md` 目前狀態；未解：VAL 秒數跳升原因不明、是否算正式訓練待裁決。
+
+## [2026-12-21] result | P94 Same-scene VSCP S42 結案回寫：VE20 早停，值得補 S43／S44（增益為小 bin 重新分配）
+- 新增 `wiki/experiments/20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果.md`；改寫 `wiki/concepts/研究問題與未解事項.md`、`wiki/models/模型路線總覽.md`、`wiki/concepts/評估口徑.md`、`wiki/pipeline/NC原解析度1024_Stage1工程實測與記憶體.md`、`wiki/concepts/尺度自適應_Global-Local分割.md`。
+- 勘誤表無新增（沒有被推翻的既有主張）；更新 `index.md`、覆寫 `.agents/handoff.md` 目前狀態：目前無訓練在跑、GPU 已釋出，P94 後續待使用者裁決。
+

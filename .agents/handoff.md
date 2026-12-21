@@ -7,19 +7,18 @@
 
 ## 目前狀態（每次覆寫本節）
 
-- STATUS_AS_OF：2026-12-20 15:16（NC Stage 1 S42 12-20 14:59:22 早停結束並已回寫結果卡；P94 Same-scene VSCP S42 15:05:48 launch〔pid 1782409、W&B xehztons〕，GPU 現由它占用；SAM／LRH 12-15 使用者裁決關閉；P93 12-15 結案；P87 S42／S43／S44 皆否定；P92 中止未判定；P91／P90／P89 Card 1 已結案；P88 中止待決）。細項見 `log.md` 與各結果卡；W 根目錄 `/home/alanyh/oil_dataset/new/`。其他 session 程序未逐一核驗。
+- STATUS_AS_OF：2026-12-21（P94 Same-scene VSCP S42 12-21 05:03 於 VE20 早停結案並已回寫結果卡；GPU 已釋出 137 MiB、無孤兒 worker；**目前沒有任何訓練在跑**。NC Stage 1 S42 12-20 結案；SAM／LRH 12-15 使用者裁決關閉；P93 12-15 結案；P87 S42／S43／S44 皆否定；P92 中止未判定；P91／P90／P89 Card 1 已結案；P88 中止待決）。細項見 `log.md` 與各結果卡；W 根目錄 `/home/alanyh/oil_dataset/new/`。其他 session 程序未逐一核驗。
 
-### 正在跑
-- **P94 Same-scene VSCP S42（12-20 15:05:48 起，pid 1782409）**：RTX 5090 單卡，W&B `xehztons`（`oil-gt-expand/P94_VSCP_S42`）；log `/home/alanyh/oil_dataset/new/_p94_same_scene_vscp_20261219/logs/train_vscp_S42.log`。政策 C `raw1_or_255`（使用者裁決並授權）、seed 42、Prithvi 預訓練重新開始，唯一變因為 VSCP；對照 `train_native_S42`（macro-3 .381962）。凍結門檻與 launch 三道閘、SHA 鏈、劑量核對見 `.agents/decisions/20261220_P94_SamesceneVSCP_三方共識與落點政策裁決請求.md`；GT_expand 實驗卡 §7 已填 launch 紀錄（commit `bf05074`）；**VE1 結束時的 `--expect` 劑量核對是第一個真正驗收點**。預估 41.9 min/VE、早停約 9.1 h（12-21 00:10 前後）、上限約 28 h。守候背景任務隨主 session 失效，接手者需自行重掛。
-- **GPU 占用**：由 pid 1782409（P94）占用，**其他 session 勿啟動 GPU 工作、勿 kill 該 pid**。NC Stage 1 的 GPU 授權只針對已結束的 run，不等於解除 GPU 禁令。
+### 目前無訓練在跑
+- GPU 空閒；啟動任何 GPU 工作仍須使用者授權。
 
-### 剛結束（12-20）
-- **NC 原解析度 1024 context LFMDA Stage 1 S42（pid 1391077）14:59:22 以 patience 8 正常早停**：VE14／step 56,000，best VE6（GoM macro3 .3374144）；`ok`／`stopped_early`／`teacher_frozen_unchanged` 皆 true；GPU 已釋出、無孤兒 worker。產物 `W_new/_lfmda_native_context_20261215/stage1_S42/`。結果卡（臺灣 24 景描述性、A3 品質代價、未解事項）：`wiki/experiments/20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果.md`；工程實測見 `wiki/pipeline/NC原解析度1024_Stage1工程實測與記憶體.md`。
-- **A3（BF16 老師）12-19 20:00 使用者裁決正式採用、續跑、選擇不 commit**；VE10–14 實測 +38.26%，代價為偽標籤 IoU .98777（真取捨）。
-- **未解**：A3 後 VAL 秒數 383.5→約 545 且不再遞減，原因不明（兩個解釋已被推翻）。
-- ablation handoff 已交 Codex 問第二意見（`analysis/p93_stage2_noSAM_20261214/HANDOFF_ablation_codex.md`，commit `645e6be`），**等回覆**。
+### 近期完成
+- **P94 Same-scene VSCP S42（12-20 15:05:48 起 → 12-21 05:03，VE20 早停，best VE12）**：GoM VAL macro-3 .3820→.4168（Δ +.0348，過卡 §6 +.03 線＝**僅「值得補 S43／S44」，不是方法成立**）；小 bin IoU .1009→.2085、recall .1444→.3607，但 **pooled Oil IoU −.0083、large −.0125、medium recall −.0220＝重新分配**；單 seed、GoM source-only、臺灣未開；VSCP 實際使用率 4.07%，無每步開銷。結果卡 `wiki/experiments/20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果.md`；凍結卡 `.agents/decisions/20261220_P94_SamesceneVSCP_三方共識與落點政策裁決請求.md`；公版 Excel `/home/alanyh/oil_dataset/new/_p94_same_scene_vscp_20261219/P94_VSCP_S42_restructured.xlsx`、W&B `xehztons`。
+- **NC 原解析度 1024 context LFMDA Stage 1 S42（12-20 14:59:22 早停）**：best VE6（GoM macro3 .3374144）；GPU 已釋出。結果卡 `wiki/experiments/20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果.md`；工程實測 `wiki/pipeline/NC原解析度1024_Stage1工程實測與記憶體.md`。A3（BF16 老師）12-19 使用者裁決採用、選擇不 commit。**未解**：A3 後 VAL 秒數 383.5→約 545 不再遞減，原因不明。
+- **ablation handoff 已交 Codex 問第二意見**（`analysis/p93_stage2_noSAM_20261214/HANDOFF_ablation_codex.md`，commit `645e6be`），**等回覆**。
 
 ### 待使用者決定／授權
+0i. **P94 後續＝補 S43／S44 或停在此，待使用者裁決**（補 seed 須沿用同一凍結卡）；P94 的臺灣評分需另行授權；政策 A 產物僅留作佐證。
 0h. **NC Stage 1 S42 三項裁決**：(1) 這個 run 算不算正式訓練（四個碼版本、無凍結卡、launch 前 tree 不乾淨；在裁決前**不得當可報結果**）；(2) 要不要補做碼的版本溯源（快照在 W_new `_code_snapshots/pre_a3_fp32_20261219/`、`ve10_a3_20261219/`；A1／A2／A7／A3 碼皆未 commit）；(3) 要不要接 Stage 2。
 0f. **push 未授權**（vault 與 GT_expand 皆是）；NC 相關程式 commit 使用者 12-19 選擇不做。
 0e. **NC 加速後續**：A4／A5／A6（退回 P77 單路 PCD 或降原型更新頻率＝改方法本身）退回使用者裁決；A2 否定、A7 已用、A3 已採用。
@@ -47,8 +46,8 @@
 - 容器 image `oil_deeplab:v6`。未搬（B 類）清單見 `/mnt/backup/alanyh/_migration_20261120_newnas/MIGRATION_20261120.tsv`。
 
 ### Git
-- vault 已 local commit 至 `598b985`（未 push）；本次 NC 結案回寫另有未 commit 改動（新結果卡、五個知識頁、勘誤表、index／log／handoff）。
-- GT_expand 本機 commit 均未 push（P94 `7e29b31`…`bf05074`、P93、P87、SEGB2、P88、P91 等）；NC 的 A1／A2／A7／A3 與 `speed_consensus_20261217/`、`_a3_staging_20261218/` 未 commit（使用者 12-19 選擇不 commit）。institution 最新 commit `548c48e`（現況檔 0-63 補記早停）亦未 push。**push 仍未取得使用者授權。**
+- vault 已 local commit 至 `87360aa`（未 push）；P94 結案回寫另有本次 commit（見 `git log`）。
+- GT_expand 本機 commit 均未 push（P94 `7e29b31`／`486609a`／`dade459`／`bf05074`／`7f1e58f`，另有 P93、P87、SEGB2、P88、P91 等）；NC 的 A1／A2／A7／A3 與 `speed_consensus_20261217/`、`_a3_staging_20261218/` 未 commit（使用者 12-19 選擇不 commit）。institution 最新 commit `f496b2e`（0-64 P94 結案；`548c48e` 為別的 session 的 0-63），全部未 push。**push 仍未取得使用者授權。**
 - institution 現況檔由主 harness 維護。
 
 ## Harness continuity
