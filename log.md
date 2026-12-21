@@ -1700,3 +1700,6 @@
 - 新增 `wiki/experiments/20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果.md`；改寫 `wiki/concepts/研究問題與未解事項.md`、`wiki/models/模型路線總覽.md`、`wiki/concepts/評估口徑.md`、`wiki/pipeline/NC原解析度1024_Stage1工程實測與記憶體.md`、`wiki/concepts/尺度自適應_Global-Local分割.md`。
 - 勘誤表無新增（沒有被推翻的既有主張）；更新 `index.md`、覆寫 `.agents/handoff.md` 目前狀態：目前無訓練在跑、GPU 已釋出，P94 後續待使用者裁決。
 
+## [2026-12-21] result | P94 同景 VSCP S42 補寫臺灣 24 景外部測試與視覺化（「臺灣未開」說法作廢）
+- 增修 `wiki/experiments/20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果.md`（新增 §10）；改寫 `wiki/concepts/研究問題與未解事項.md`、`wiki/models/模型路線總覽.md`、`wiki/concepts/評估口徑.md`、`wiki/concepts/尺度自適應_Global-Local分割.md`。
+- 勘誤表登一筆（「臺灣未開」說法）；更新 `index.md`、覆寫 `.agents/handoff.md` 目前狀態；S43／S44 與其臺灣評分仍待裁決／授權。

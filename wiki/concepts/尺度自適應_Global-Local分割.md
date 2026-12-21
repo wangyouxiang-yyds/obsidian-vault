@@ -117,7 +117,7 @@ P66 將相同 K4 幾何與完整 aux 用於原 GT-centric 1,737 個窗。GoM VAL
 ## 主要風險
 
 - 大倍率降採樣會消除細長、低對比油膜，因此 context-only 不可作主架構。
-- 2026-12-21 證據（P94，原解析度 1024 context HRDA 監督管線 `train_native_S42` 上唯一變因加同景 VSCP 資料增強；單 seed S42、GoM source-only）：卡 §6 判「值得補 S43／S44」（Δ macro-3 +.0348）；小 bin IoU .1009→.2085、recall .1444→.3607，但 pooled Oil IoU −.0083、large −.0125，是重新分配；臺灣未開。這是資料增強證據，不是 context／尺度機制本身的證據。見 [[20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果]]。
+- 2026-12-21 證據（P94，原解析度 1024 context HRDA 監督管線 `train_native_S42` 上唯一變因加同景 VSCP 資料增強；單 seed S42、GoM source-only）：卡 §6 判「值得補 S43／S44」（Δ macro-3 +.0348）；小 bin IoU .1009→.2085、recall .1444→.3607，但 pooled Oil IoU −.0083、large −.0125，是重新分配；臺灣 24 景（同 S42）其他 22 pooled −.0486、小油污（n=8）IoU .1403→.2807，與 GoM 同型（見結果卡 §10）。這是資料增強證據，不是 context／尺度機制本身的證據。見 [[20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果]]。
 - 只有約 12 個事件群，RL reward 方差與 policy overfit 風險高。
 - local/context 同時 fine-tune 300M Prithvi 可能增加顯存與訓練不穩定，需考慮交替 forward、gradient accumulation 或先凍結 router／encoder。
 - 原論文只在 1m/4m GF-2 多類別 LULC 驗證，不能直接宣稱可提高 Sentinel-2/Landsat Oil IoU。
@@ -156,3 +156,4 @@ P66 將相同 K4 幾何與完整 aux 用於原 GT-centric 1,737 個窗。GoM VAL
 - 2026-12-01｜attention 診斷段：追加 30 景 HR FP 拆分（判讀 3 不可判定，建議收掉重訓線），並限定「共同誤判」只適用 16RCT／15RVM 最大團塊｜依據 GT_expand `analysis/scale_attention_lit_20261130/HANDOFF.md` §11
 - 2026-12-02｜追加 P79（V3+ low-level 由 tap 5＋反卷積，inconclusive），V3+ low-level 支線收線｜依據 [[20261202_P79_V3plus_tap5反卷積三seed_inconclusive_結果]]
 - 2026-12-21｜「本專案實測狀態」追加 P94（同景 VSCP 單變因，單 seed）｜依據 [[20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果]]
+- 2026-12-21｜P94 一行補臺灣 24 景結果、移除「臺灣未開」｜依據 [[20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果]]
