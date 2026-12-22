@@ -1715,3 +1715,6 @@
 - 補查 baseline 三 seed 後，作廢「小油污增益成立且跨域成立／macro-over-bins 跨域一致」與「畫得更小更緊解釋全部符號差異」；決定者主對話（Claude）自行更正；勘誤表 +2 筆。
 - 改了 `wiki/experiments/20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果.md`（§11）、`wiki/concepts/評估口徑.md`、`研究問題與未解事項.md`、`wiki/models/模型路線總覽.md`、`wiki/concepts/尺度自適應_Global-Local分割.md`、`index.md`。
 
+## [2026-12-22] decision | P94 補 seed：授權 S43／S44 臺灣預測與評分；排隊程序換新（pid 2209724）
+- 使用者「都接著跑24 景預測和評分啦」＝授權 S43、S44 臺灣 24 景預測與評分（GoM 判定寫出後才讀臺灣 GT，只作描述）；排隊程序換為 pid 2209724、GT_expand `865aff9`，禁改清單加 `eval_taiwan_nc.py`。
+- 更新 `.agents/decisions/20261222_P94_補seed_S43S44_凍結卡摘要.md`、`.agents/handoff.md`、`wiki/concepts/研究問題與未解事項.md`、P94 結果卡末尾註記；勘誤表 +1（「臺灣評分未授權」說法）。
