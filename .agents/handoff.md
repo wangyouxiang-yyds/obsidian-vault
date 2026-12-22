@@ -18,6 +18,7 @@
 - **ablation handoff 已交 Codex 問第二意見**（`analysis/p93_stage2_noSAM_20261214/HANDOFF_ablation_codex.md`，commit `645e6be`），**等回覆**。
 
 ### 待使用者決定／授權
+0j. **NC Stage 1 PCD 格規則搜尋方法共識已定（12-22）、未立凍結卡、未授權任何 GPU 任務；下一步等 S43／S44 完成**；決議見 `.agents/decisions/20261222_NC_PCD格規則搜尋方法_三方共識.md`。
 0i. **P94 後續＝補 S43／S44 或停在此，待使用者裁決**（補 seed 須沿用同一凍結卡）；臺灣評分只授權了 S42，S43／S44 的臺灣評分需另行授權；政策 A 產物僅留作佐證。
 0h. **NC Stage 1 S42 三項裁決**：(1) 這個 run 算不算正式訓練（四個碼版本、無凍結卡、launch 前 tree 不乾淨；在裁決前**不得當可報結果**）；(2) 要不要補做碼的版本溯源（快照在 W_new `_code_snapshots/pre_a3_fp32_20261219/`、`ve10_a3_20261219/`；A1／A2／A7／A3 碼皆未 commit）；(3) 要不要接 Stage 2。
 0f. **push 未授權**（vault 與 GT_expand 皆是）；NC 相關程式 commit 使用者 12-19 選擇不做。

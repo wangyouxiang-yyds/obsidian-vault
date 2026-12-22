@@ -1703,3 +1703,7 @@
 ## [2026-12-21] result | P94 同景 VSCP S42 補寫臺灣 24 景外部測試與視覺化（「臺灣未開」說法作廢）
 - 增修 `wiki/experiments/20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果.md`（新增 §10）；改寫 `wiki/concepts/研究問題與未解事項.md`、`wiki/models/模型路線總覽.md`、`wiki/concepts/評估口徑.md`、`wiki/concepts/尺度自適應_Global-Local分割.md`。
 - 勘誤表登一筆（「臺灣未開」說法）；更新 `index.md`、覆寫 `.agents/handoff.md` 目前狀態；S43／S44 與其臺灣評分仍待裁決／授權。
+
+## [2026-12-22] decision | NC Stage 1 PCD 格規則搜尋方法三方共識
+
+- 新增 `.agents/decisions/20261222_NC_PCD格規則搜尋方法_三方共識.md`（方法共識，非凍結卡；未授權 GPU 任務），更新 `index.md`、`.agents/handoff.md`。

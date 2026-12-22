@@ -1,5 +1,6 @@
 # 油汙偵測研究 Wiki — 目錄
 
+- [NC Stage 1 PCD 格規則搜尋方法](.agents/decisions/20261222_NC_PCD格規則搜尋方法_三方共識.md) — 怎麼找更好的 PCD 格規則：候選、篩選、終驗與嘗試次數的方法共識（非凍結卡）。
 > 每個內容頁面一行；此頁只幫你找到筆記，不承載最新數字或執行狀態。研究即時狀態見 `.agents/handoff.md` 與 institution `research/oil_spill_project_status.md`。
 
 ## 研究問題與資料有效性
