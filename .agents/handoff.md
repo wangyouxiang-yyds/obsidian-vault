@@ -22,7 +22,7 @@
 0j. **NC Stage 1 PCD 格規則搜尋方法共識已定（12-22）、未立凍結卡、未授權任何 GPU 任務；下一步等 S43／S44 完成**；決議見 `.agents/decisions/20261222_NC_PCD格規則搜尋方法_三方共識.md`。
 0i. **P94 補 S43／S44 已授權並排隊（12-22）**；S43／S44 的臺灣評分未授權；政策 A 產物僅留作佐證。
 0h. **NC Stage 1 S42 三項裁決**：(1) 這個 run 算不算正式訓練（四個碼版本、無凍結卡、launch 前 tree 不乾淨；在裁決前**不得當可報結果**）；(2) 要不要補做碼的版本溯源（快照在 W_new `_code_snapshots/pre_a3_fp32_20261219/`、`ve10_a3_20261219/`；A1／A2／A7／A3 碼皆未 commit）；(3) 要不要接 Stage 2。
-0f. **push 未授權**（vault 與 GT_expand 皆是）；NC 相關程式 commit 使用者 12-19 選擇不做。
+0f. **push 須逐次授權**（12-21 授權已用完，見 Git 段；vault 與 GT_expand 皆是）；NC 相關程式 commit 使用者 12-19 選擇不做。
 0e. **NC 加速後續**：A4／A5／A6（退回 P77 單路 PCD 或降原型更新頻率＝改方法本身）退回使用者裁決；A2 否定、A7 已用、A3 已採用。
 000d. **P92 後續**：單一 loss 順序待使用者決定（12-13 裁決不用綜合 loss）。
 000a. **仍待決（SAM 已關閉）**：Stage 2 A7（關目標域 loss，需新卡與授權；與 NC 的 `--low-ram-loader` A7 不同物）；Table VII 無 PCD 兩列；C2 選標零訓練 CPU 檢查；公版 Excel 與 W&B 九項 Table 未交付。
@@ -48,8 +48,9 @@
 - 容器 image `oil_deeplab:v6`。未搬（B 類）清單見 `/mnt/backup/alanyh/_migration_20261120_newnas/MIGRATION_20261120.tsv`。
 
 ### Git
-- vault 已 local commit 至 `87360aa`（未 push）；P94 結案回寫另有本次 commit（見 `git log`）。
-- GT_expand 本機 commit 均未 push（P94 `7e29b31`／`486609a`／`dade459`／`bf05074`／`7f1e58f`／`9100680`（臺灣疊圖），另有 P93、P87、SEGB2、P88、P91 等）；NC 的 A1／A2／A7／A3 與 `speed_consensus_20261217/`、`_a3_staging_20261218/` 未 commit（使用者 12-19 選擇不 commit）。institution 最新 commit `f496b2e`（0-64 P94 結案；`548c48e` 為別的 session 的 0-63），全部未 push。**push 仍未取得使用者授權。**
+- 使用者 12-21 授權的 push 已完成（GT_expand 至 `610ecfb`、institution 至 `9a7f2a9`、vault 至 `c7d1ad3`）；該授權只涵蓋當次，之後的 push 須另行授權。
+- 未 push（12-22 核對）：GT_expand `48049a4`；institution `9e606ea`（別的 session）、`34b54e0`；vault `e050271`（別的 session）、`d91611c` 及本次 commit。
+- NC 的 A1／A2／A7／A3 與 `speed_consensus_20261217/`、`_a3_staging_20261218/` 未 commit（使用者 12-19 選擇不 commit）。
 - institution 現況檔由主 harness 維護。
 
 ## Harness continuity
