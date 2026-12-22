@@ -7,10 +7,10 @@
 
 ## 目前狀態（每次覆寫本節）
 
-- STATUS_AS_OF：2026-12-22（**GPU 上是別 session 的 LFMDA NC Stage 1 S43→S44 鏈**：外層 pid 1977967，12-21 11:18:41 起，12-22 上午 S43 VE7、S44 未開始；**P94 VSCP 暫緩（使用者 12-22；排隊已取消，S43／S44 未啟動）**，沒有 P94 在跑或排隊。P94 Same-scene VSCP S42 12-21 05:03 於 VE20 早停結案並已回寫結果卡，臺灣 24 景評分與視覺化同日已補寫（§10）；P94 S42 已釋出 GPU。NC Stage 1 S42 12-20 結案；SAM／LRH 12-15 使用者裁決關閉；P93 12-15 結案；P87 S42／S43／S44 皆否定；P92 中止未判定；P91／P90／P89 Card 1 已結案；P88 中止待決）。細項見 `log.md` 與各結果卡；W 根目錄 `/home/alanyh/oil_dataset/new/`。其他 session 程序未逐一核驗。
+- STATUS_AS_OF：2026-12-22（**GPU 上是別 session 的 LFMDA NC Stage 1 S43→S44 鏈**：外層 pid 1977967，12-21 11:18:41 起，12-22 約 18:40 S43 VE8 GoM macro-3 .3062、最佳仍 VE1 .3602、patience 8、VE9 進行中（step 33600，0.31 it/s；12-22 CPU 檢查期間速度不變）、S44 未開始；**P94 VSCP 暫緩（使用者 12-22；排隊已取消，S43／S44 未啟動）**，沒有 P94 在跑或排隊。P94 Same-scene VSCP S42 12-21 05:03 於 VE20 早停結案並已回寫結果卡，臺灣 24 景評分與視覺化同日已補寫（§10）；P94 S42 已釋出 GPU。NC Stage 1 S42 12-20 結案；SAM／LRH 12-15 使用者裁決關閉；P93 12-15 結案；P87 S42／S43／S44 皆否定；P92 中止未判定；P91／P90／P89 Card 1 已結案；P88 中止待決）。細項見 `log.md` 與各結果卡；W 根目錄 `/home/alanyh/oil_dataset/new/`。其他 session 程序未逐一核驗。
 
 ### 進行中
-- 在跑：LFMDA NC Stage 1 S43→S44（pid 1977967，別 session）。**P94 VSCP 暫緩（使用者 12-22；排隊已取消，S43／S44 未啟動）**；15:33:28 停止佇列 pid 2209724（原話「幫我取消一下 這個實驗好了 VSCP這個先不要做」，後續使用者再說「這個部分就幫我先寫上說暫緩吧，先不討論這個部分」），未跑訓練、未用 GPU；LFMDA 結束後沒有 P94 接續。授權隨取消失效，重啟須使用者重新指示；config／劑量重播／queue 腳本／凍結 SHA 保留。摘要 `.agents/decisions/20261222_P94_補seed_S43S44_凍結卡摘要.md`。啟動任何 GPU 工作仍須使用者授權。
+- 在跑：LFMDA NC Stage 1 S43→S44（pid 1977967，別 session）。**非本 session 啟動，勿停。****P94 VSCP 暫緩（使用者 12-22；排隊已取消，S43／S44 未啟動）**；15:33:28 停止佇列 pid 2209724（原話「幫我取消一下 這個實驗好了 VSCP這個先不要做」，後續使用者再說「這個部分就幫我先寫上說暫緩吧，先不討論這個部分」），未跑訓練、未用 GPU；LFMDA 結束後沒有 P94 接續。授權隨取消失效，重啟須使用者重新指示；config／劑量重播／queue 腳本／凍結 SHA 保留。摘要 `.agents/decisions/20261222_P94_補seed_S43S44_凍結卡摘要.md`。啟動任何 GPU 工作仍須使用者授權。
 
 ### 近期完成
 - **P94 Same-scene VSCP S42（12-20 15:05:48 起 → 12-21 05:03，VE20 早停，best VE12）**：GoM VAL macro-3 .3820→.4168（Δ +.0348，過卡 §6 +.03 線＝**僅「值得補 S43／S44」，不是方法成立**）；小 bin IoU .1009→.2085，但 **pooled Oil IoU −.0083、large −.0125、medium recall −.0220＝重新分配**；單 seed；VSCP 實際使用率 4.07%，無每步開銷。**臺灣 24 景（12-21 授權，同 S42）**：大林 .7670→.7793、其他 22 pooled .3682→.3196（−.0486；per-scene mean 反為 +.0208）、小油污 n=8 IoU .1403→.2807；**12-22 更正：baseline S42 是三 seed 中小油污最差者，「跨域一致」「更小更緊」兩解讀作廢，目前分不出 VSCP 效果與 seed 波動，等 S43／S44**；圖在 W `_lfmda_native_context_20261215/figures_p94_vscp_S42_best/`（GT_expand `9100680`）。結果卡 `wiki/experiments/20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果.md`；W&B `xehztons`。
@@ -18,7 +18,7 @@
 - **ablation handoff 已交 Codex 問第二意見**（`analysis/p93_stage2_noSAM_20261214/HANDOFF_ablation_codex.md`，commit `645e6be`），**等回覆**。
 
 ### 待使用者決定／授權
-0j. **NC Stage 1 PCD 格規則搜尋方法共識已定（12-22）、未立凍結卡、未授權任何 GPU 任務；下一步等 S43／S44 完成**；決議見 `.agents/decisions/20261222_NC_PCD格規則搜尋方法_三方共識.md`。
+0j. **NC Stage 1 PCD 格規則：搜尋方法共識已定（12-22）、未立凍結卡、未授權任何 GPU 任務；下一步等 S43／S44 完成**；決議見 `.agents/decisions/20261222_NC_PCD格規則搜尋方法_三方共識.md`。12-22 另做 CPU 描述性預篩（方案 1＝R4，GoM VAL 當假 target）：假油權重占比 23.1→23.4%（+0.3 點，未觸發 +5 點淘汰），**無 IoU 證據**，見 `wiki/experiments/20261222_NC_PCD格規則預篩_方案1_GoMVAL_CPU檢查_描述性結果.md`；程式在 `analysis/nc_pcd_split_20261222/`（未 commit、未接訓練入口）。待使用者決定：是否要求保住 GoM macro-3；約 208–264 GPU 小時終驗預算；先處理合併丟掉的油（方案 1／R4）還是老師漏檢的油（方案 2：老師說背景但純監督 S42 或 S43 說油的像素改 ignore；不在共識搜尋範圍內）。
 0h. **NC Stage 1 S42 三項裁決**：(1) 這個 run 算不算正式訓練（四個碼版本、無凍結卡、launch 前 tree 不乾淨；在裁決前**不得當可報結果**）；(2) 要不要補做碼的版本溯源（快照在 W_new `_code_snapshots/pre_a3_fp32_20261219/`、`ve10_a3_20261219/`；A1／A2／A7／A3 碼皆未 commit）；(3) 要不要接 Stage 2。
 0f. **push 須逐次授權**（12-21 授權已用完，見 Git 段；vault 與 GT_expand 皆是）；NC 相關程式 commit 使用者 12-19 選擇不做。
 0e. **NC 加速後續**：A4／A5／A6（退回 P77 單路 PCD 或降原型更新頻率＝改方法本身）退回使用者裁決；A2 否定、A7 已用、A3 已採用。

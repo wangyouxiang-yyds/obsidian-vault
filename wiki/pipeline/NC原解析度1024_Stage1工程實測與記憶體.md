@@ -44,6 +44,11 @@ validity: current
 - `att_grad_rms` 自 VE1 5.507e-06 單調萎縮至 VE14 1.663e-09（僅 VE8、VE10 微升）。
 - 早停後：VE8–VE14 無一刷新 best（VE13 macro3 .3143、VE14 .3210 為 VE7 之後最高，仍低於 VE6）；`teacher_frozen_unchanged=true`、`teacher_head_changed=true`、累計 `scale_drops` 25。
 
+## PCD Detail 格規則（12-22 CPU 預篩；描述性）
+
+- 現行 Detail 路格規則＝`majority_cells`（格內油占比 ≥75% 才算油格）。GoM VAL GT（30 景／33 ROI）當完美偽標籤時，5,639 個真油格（GT 占比 ≥.10）只有 50.6% 標成油、34.6% 成 ignore、14.8% 成背景；小油污只剩 11.0% 標成油。降格是規則本身造成，與老師好壞無關。
+- 方案 1（共識 R4：僅臺灣 target、Detail 路、loss 格改 ≥10% 即油、權重＝占比，原型仍 ≥75%）在 GoM VAL 當假 target 的預篩中，假油權重占比 23.1→23.4%（+0.3 點，未過 +5 點淘汰線）、真油格標成油 33.9→61.3%；上緣不穩（scene bootstrap 95% 區間 −0.70～+5.31）、老師漏檢 38.6%（小 72.8%）方案 1 救不了。**沒有 IoU 證據**、未訓練、未授權 GPU。細節與限制見 [[20261222_NC_PCD格規則預篩_方案1_GoMVAL_CPU檢查_描述性結果]]；方法共識見 [[20261222_NC_PCD格規則搜尋方法_三方共識]]。
+
 ## 未解事項
 
 - **VAL 秒數跳升，原因不明**：A3 上線後 VAL 由 VE9 的 383.5 s 跳到 VE10–14 的 545／551／543／546／524 s 且不再遞減。「page cache 冷啟動」與「swap 搏鬥」兩個解釋都被後續數據推翻（VE11 沒回落；VAL 期間 swap-in 尖峰僅 1,399 pages/min ＝ 5.6 MB/min，不足以解釋 165 秒）。未找到原因，勿引用任一解釋。
@@ -59,3 +64,4 @@ validity: current
 - 2026-12-20｜建立；自 handoff 快照搬入 12-17～19 的 A1／A2／A3／A7 實測、兩次 OOM、記憶體與品質趨勢紀錄，並補入 12-20 早停結果｜依據 [[20261217_NC原解析度1024context_Stage1慢因診斷_三方共識]]、`.agents/handoff.md` 12-19 快照、主 session 12-20 核對
 - 2026-12-20｜A3 補實測採用結論（+38.26%、品質代價、決定性教訓）；品質趨勢警訊改標 source 端現象並登勘誤表；補未解 VAL 秒數｜依據 [[20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果]]
 - 2026-12-21｜踩坑段補 P94 結案的 caliber 同型問題與 launch.sh CUBLAS 修補已驗證｜依據 [[20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果]]
+- 2026-12-22｜新增「PCD Detail 格規則」小節（規則降格事實與方案 1 預篩結論）｜依據 [[20261222_NC_PCD格規則預篩_方案1_GoMVAL_CPU檢查_描述性結果]]
