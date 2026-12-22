@@ -1707,3 +1707,11 @@
 ## [2026-12-22] decision | NC Stage 1 PCD 格規則搜尋方法三方共識
 
 - 新增 `.agents/decisions/20261222_NC_PCD格規則搜尋方法_三方共識.md`（方法共識，非凍結卡；未授權 GPU 任務），更新 `index.md`、`.agents/handoff.md`。
+
+## [2026-12-22] decision | P94 補 seed S43／S44 凍結卡摘要與排隊（使用者授權，LFMDA S44 後自動啟動）
+- 新增 `.agents/decisions/20261222_P94_補seed_S43S44_凍結卡摘要.md`（正本 repo `analysis/p94_seedext_20261222/CARD.md`）；排隊程序 pid 2206648 等待中，尚未訓練；臺灣評分未授權；更新 `index.md`、覆寫 `.agents/handoff.md`（更正「無訓練在跑」：GPU 上有 LFMDA NC Stage 1 S43／S44）。
+
+## [2026-12-22] correction | P94 兩個解讀作廢（跨域一致性、更小更緊），數字不變
+- 補查 baseline 三 seed 後，作廢「小油污增益成立且跨域成立／macro-over-bins 跨域一致」與「畫得更小更緊解釋全部符號差異」；決定者主對話（Claude）自行更正；勘誤表 +2 筆。
+- 改了 `wiki/experiments/20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果.md`（§11）、`wiki/concepts/評估口徑.md`、`研究問題與未解事項.md`、`wiki/models/模型路線總覽.md`、`wiki/concepts/尺度自適應_Global-Local分割.md`、`index.md`。
+

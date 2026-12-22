@@ -31,7 +31,7 @@
 - [20261212_P91_雙尺度SAM接入LFMDA_Stage2_支持但仍低於交接點_結果](wiki/experiments/20261212_P91_雙尺度SAM接入LFMDA_Stage2_支持但仍低於交接點_結果.md) — P91 雙尺度 SAM 接入 LFMDA Stage 2（兩 seed）：卡 §6 支持（其他 22 Δ̄ +.060），但仍低於 Stage 1 交接點，傷害變小而非有益。
 - [20261215_P93_LFMDA_Stage2不用SAM_SAM非主要來源_結果](wiki/experiments/20261215_P93_LFMDA_Stage2不用SAM_SAM非主要來源_結果.md) — P93 Stage 2 只關 SAM／LRH（兩 seed）：SAM 不是主要來源（貼近門檻 .08750 對 .08756），收回 P87 下降約 36%、仍低於交接點，剩下的下降尚未分離。
 - [20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果](wiki/experiments/20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果.md) — 單 seed 非正式 run；12-20 早停、best VE6；臺灣 24 景 pooled 高於老師與 P76，其他 22 per-scene 僅 −.0025；A3 BF16 +38% 為真取捨；VAL 秒數跳升原因不明。
-- [20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果](wiki/experiments/20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果.md) — 單 seed；同景 VSCP 讓小 bin IoU 翻倍但 pooled 略降（重新分配）；§10 臺灣 24 景：小油污跨域改善、pooled 其他 22 下降；判定僅「值得補 S43／S44」。
+- [20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果](wiki/experiments/20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果.md) — 單 seed；同景 VSCP 讓小 bin IoU 翻倍但 pooled 略降（重新分配）；§10 臺灣 24 景（pooled 其他 22 下降）；§11 更正：分不出 VSCP 效果與 seed 波動；判定僅「值得補 S43／S44」。
 - [20261213_P92_S42_使用者中止_訓練塌縮_未判定](wiki/experiments/20261213_P92_S42_使用者中止_訓練塌縮_未判定.md) — P92 S42 在 VE9 中止：VE1 後 GoM VAL 全 0（訓練塌縮）、含無油 batch×Tversky 診斷；不下方法判定。
 - [20261209_P86_HRLR雙尺度PCD_兩seed_不可判定_結果](wiki/experiments/20261209_P86_HRLR雙尺度PCD_兩seed_不可判定_結果.md) — P86 HR＋LR 雙尺度 PCD 的 S42／S44 完整長度結果（事後補寫，無 vault 事前卡）。
 - [20261119_P58_HRDA式監督多解析度_不可判定_結果](wiki/experiments/20261119_P58_HRDA式監督多解析度_不可判定_結果.md) — P58 HRDA 式整包單 seed 對 ctx K2 S42 的 VAL 判定與臺灣描述性對照。
@@ -145,6 +145,7 @@
 - [SAM 路線收尾：使用者裁決不適用本任務](.agents/decisions/20261215_SAM路線收尾_不適用本任務.md) — 12-15 使用者裁決 SAM／LRH 不適用本任務、整條 SAM 路線關閉；A7、Table VII 無 PCD 兩列、C2、清檔仍待決。
 - [NC 原解析度 1024 context：Stage 1 慢因診斷（三方共識）](.agents/decisions/20261217_NC原解析度1024context_Stage1慢因診斷_三方共識.md) — 12-17 三方診斷：慢因＝幾何 25.6×＋每步約 28 張 1024 過 encoder（含 12 張 FP32）＋多餘 clone；前處理／I/O 非瓶頸；加速優先序與續跑建議；推估未計時、授權經過未核對。
 - [P94 Same-scene VSCP：三方共識與落點政策裁決](.agents/decisions/20261220_P94_SamesceneVSCP_三方共識與落點政策裁決請求.md) — 12-20 三方六輪共識；使用者裁決採政策 C raw1_or_255（A 未過 3.0% 線 No-Go）；卡已凍結、已授權；S42 已於 12-21 結案（見結果卡）。
+- [P94 補 seed S43／S44 凍結卡摘要](.agents/decisions/20261222_P94_補seed_S43S44_凍結卡摘要.md) — 12-22 使用者授權；LFMDA S44 後自動排隊接續；判準與排隊期間禁改清單；正本在 repo CARD.md。
 - [P93 LFMDA Stage 2 不用 SAM 凍結卡](.agents/decisions/20261214_P93_LFMDA_Stage2不用SAM_S42S44_凍結卡.md) — P87 Stage 2 只關 SAM／LRH 的歸因對照（S42／S44，起點同 P87 Stage 1 交接點）；Claude 單邊、使用者 12-14 覆寫 D-BN 暫停；12-14 23:59 launch，12-15 07:12 結案（結果卡見實驗區）。
 - [P92 凍結 Prithvi＋Bridge＋V3+ 單尺度 S42 凍結卡](.agents/decisions/20261213_P92_凍結Prithvi_Bridge_V3plus設計.md) — 凍結骨幹＋Bridge＋DeepLabV3+、GoM 訓練臺灣測試的設計與判準；使用者裁決單組、不走三方；12-13 16:22 啟動、18:05 中止（結果見 P92 S42 中止記錄）。
 - [P82 S42 Taiwan24 固定 checkpoint ROI 評估 protocol](.agents/decisions/20261206_P82_S42_Taiwan24固定checkpoint_ROI評估protocol.md) — 外部推論的支持域、算子、標籤假設與交付邊界。
