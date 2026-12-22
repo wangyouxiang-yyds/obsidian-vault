@@ -1722,3 +1722,7 @@
 ## [2026-12-22] decision | P94 補 seed S43／S44 由使用者取消（未啟動），VSCP 暫停
 - 使用者「幫我取消一下 這個實驗好了 VSCP這個先不要做」；15:33:28 停止佇列 pid 2209724，未跑訓練、未用 GPU；授權（含臺灣評分）失效；判定無，不是負向結果。
 - 更新 `.agents/decisions/20261222_P94_補seed_S43S44_凍結卡摘要.md`、`.agents/handoff.md`、P94 結果卡、`wiki/models/模型路線總覽.md`、`wiki/concepts/研究問題與未解事項.md`；勘誤表 +1；更新 `index.md`。
+
+## [2026-12-22] decision | P94 VSCP 現行狀態統一標為暫緩（使用者：先不討論）
+- 使用者「這個部分就幫我先寫上說暫緩吧，先不討論這個部分」；排隊 15:33:28 取消的事實保留，數字、判定、更正不動；使用者未主動提起前不再提議。
+- 更新 `.agents/handoff.md`（待辦 0i 移除）、P94 結果卡、`.agents/decisions/20261222_P94_補seed_S43S44_凍結卡摘要.md`、`wiki/models/模型路線總覽.md`、`wiki/concepts/研究問題與未解事項.md`、`index.md`。
