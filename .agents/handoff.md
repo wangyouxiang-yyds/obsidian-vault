@@ -7,10 +7,10 @@
 
 ## 目前狀態（每次覆寫本節）
 
-- STATUS_AS_OF：2026-12-23 10:14。**GPU 上是別 session 的 LFMDA NC Stage 1 S43→S44 鏈**：外層 pid 1977967；S43 12-22 20:44 早停（VE9、best VE1，臺灣 24 景評分 21:37 完成，結果卡已寫）；S44 12-22 21:38 起跑，12-23 08:58 完成 VE3、best VE2、VE4 進行中。**P94 VSCP 暫緩（使用者 12-22；排隊已取消）**，沒有 P94 在跑或排隊。SAM／LRH 12-15 使用者裁決關閉；P87 三 seed 皆否定；P92 中止未判定；P88 中止待決。細項見 `log.md` 與各結果卡；W 根目錄 `/home/alanyh/oil_dataset/new/`。其他 session 程序未逐一核驗。
+- STATUS_AS_OF：2026-12-23 10:40。**GPU 上是別 session 的 LFMDA NC Stage 1 S43→S44 鏈**：外層 pid 1977967；S43 12-22 20:44 早停（VE9、best VE1，臺灣 24 景評分 21:37 完成，結果卡已寫）；S44 12-22 21:38 起跑，12-23 08:58 完成 VE3、best VE2；12-23 10:40 仍在 VE4（step 13800／16000）。**使用者 12-23 同意 VE4 存檔後暫停 S44**（約 12:45，由「討論 pseudo label的部分」session 的背景程序執行）；其他 session 不要停它，暫停後也不要重啟或接續；接續腳本 `analysis/nc_pcd_split_20261222/resume_stage1_seed.sh`。**P94 VSCP 暫緩（使用者 12-22；排隊已取消）**，沒有 P94 在跑或排隊。SAM／LRH 12-15 使用者裁決關閉；P87 三 seed 皆否定；P92 中止未判定；P88 中止待決。細項見 `log.md` 與各結果卡；W 根目錄 `/home/alanyh/oil_dataset/new/`。其他 session 程序未逐一核驗。
 
 ### 進行中
-- 在跑：LFMDA NC Stage 1 S44（與 S43 同一條鏈，外層 pid 1977967，別 session 啟動，**勿停**）。P94 VSCP 暫緩（使用者 12-22；15:33 停止佇列，未跑訓練、未用 GPU）；授權隨取消失效，重啟須使用者重新指示；config／佇列腳本／凍結 SHA 保留，摘要 `.agents/decisions/20261222_P94_補seed_S43S44_凍結卡摘要.md`。啟動任何 GPU 工作仍須使用者授權。
+- 在跑：LFMDA NC Stage 1 S44（與 S43 同一條鏈，外層 pid 1977967，別 session 啟動；使用者 12-23 同意 VE4 存檔後暫停，由「討論 pseudo label的部分」session 執行，其他 session 不要停它、暫停後也不要重啟或接續）。P94 VSCP 暫緩（使用者 12-22；15:33 停止佇列，未跑訓練、未用 GPU）；授權隨取消失效，重啟須使用者重新指示；config／佇列腳本／凍結 SHA 保留，摘要 `.agents/decisions/20261222_P94_補seed_S43S44_凍結卡摘要.md`。啟動任何 GPU 工作仍須使用者授權。
 
 ### 近期完成
 - **P94 Same-scene VSCP S42**（12-21 早停）：僅「值得補 S43／S44」，不是方法成立；12-22 更正兩個解讀作廢（baseline S42 是小油污最差 seed）；補 seed 暫緩。結果卡 `wiki/experiments/20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果.md`。
@@ -18,8 +18,8 @@
 - **ablation handoff 已交 Codex 問第二意見**（`analysis/p93_stage2_noSAM_20261214/HANDOFF_ablation_codex.md`，commit `645e6be`），**等回覆**。
 
 ### 待使用者決定／授權
-0j. **NC Stage 1 PCD 格規則：搜尋方法共識已定（12-22）、未立凍結卡、未授權任何 GPU 任務；下一步等 S43／S44 完成**；決議見 `.agents/decisions/20261222_NC_PCD格規則搜尋方法_三方共識.md`。CPU 描述性預篩（方案 1＝R4）與雙尺度融合檢查見 `wiki/experiments/20261222_NC_PCD格規則預篩_方案1_GoMVAL_CPU檢查_描述性結果.md`、`wiki/experiments/20261223_NC_雙尺度融合檢查_S44老師_GoMVAL_描述性結果.md`（程式 `analysis/nc_pcd_split_20261222/` 未 commit；融合是否改動使用者未裁決）。待使用者決定：是否要求保住 GoM macro-3；約 208–264 GPU 小時終驗預算；先處理合併丟掉的油（方案 1／R4）還是老師漏檢的油（方案 2，不在共識搜尋範圍內）。
-0k. **NC S44 完成後三個 seed 合讀**（S42／S43 已有結果卡），再決定接 Stage 2 或改 PCD 格規則。
+0j. **NC Stage 1 PCD 格規則：搜尋方法共識已定（12-22）；使用者 12-23 決定先跑方案 1（＝R4）的 S44 探索 run**（n=1、不占共識的確認名額），凍結卡 `.agents/decisions/20261223_NC_PCD格規則方案1_S44探索run_凍結卡.md`；獨立訓練入口 `stage1_split.py`、啟動腳本 `run_plan1_seed.sh` 已寫好並通過 CPU 測試，未 commit（使用者同意），GPU 短測試與正式 run 排在 S44 暫停之後；輸出目錄 `/home/alanyh/oil_dataset/new/_nc_pcd_split_20261222/`。決議見 `.agents/decisions/20261222_NC_PCD格規則搜尋方法_三方共識.md`。CPU 描述性預篩（方案 1＝R4）與雙尺度融合檢查見 `wiki/experiments/20261222_NC_PCD格規則預篩_方案1_GoMVAL_CPU檢查_描述性結果.md`、`wiki/experiments/20261223_NC_雙尺度融合檢查_S44老師_GoMVAL_描述性結果.md`（程式 `analysis/nc_pcd_split_20261222/` 未 commit；融合是否改動使用者未裁決）。待使用者決定：是否要求保住 GoM macro-3；約 208–264 GPU 小時終驗預算；先處理合併丟掉的油（方案 1／R4）還是老師漏檢的油（方案 2，不在共識搜尋範圍內）。
+0k. **NC S44 完成後三個 seed 合讀**（S42／S43 已有結果卡），再決定接 Stage 2 或改 PCD 格規則。S44 暫停期間延後，等它接回跑完。
 0m. **lint 其餘待決**見 `outputs/lint_20261223.md` §3、§5（P87–P93 等檔已於 12-23 提交並推送 `41cb469`；期刊 PDF 不入庫）。
 0h. **NC Stage 1 S42 三項裁決**：(1) 這個 run 算不算正式訓練（四個碼版本、無凍結卡、launch 前 tree 不乾淨；在裁決前**不得當可報結果**）；(2) 要不要補做碼的版本溯源（快照在 W_new `_code_snapshots/pre_a3_fp32_20261219/`、`ve10_a3_20261219/`；A1／A2／A7／A3 碼皆未 commit）；(3) 要不要接 Stage 2。
 0f. **push 須逐次授權**（12-21 授權已用完，見 Git 段；vault 與 GT_expand 皆是）；NC 相關程式 commit 使用者 12-19 選擇不做。

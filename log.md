@@ -1764,3 +1764,10 @@
 ## [2026-12-23] decision | NC Stage 1 與評估加速三方共識（方案收斂，未改碼、未用 GPU）
 - 新增 `.agents/decisions/20261223_NC_Stage1與評估加速_三方共識.md`；改寫 `wiki/pipeline/NC原解析度1024_Stage1工程實測與記憶體.md`（新增老師 FP32 head 小節、未解 VAL 秒數改為與 A3 無關）。
 - 更新 `index.md`、`.agents/handoff.md`（0e 待決、S42 未解句）；待使用者裁決 V0 計時與第一階段實作。
+
+## [2026-12-23] writeback | NC PCD 格規則預篩頁補充：真油格定義敏感度與 10% 出處（commit d81ba8c 當時未記 log）
+- 補充在 `wiki/experiments/20261222_NC_PCD格規則預篩_方案1_GoMVAL_CPU檢查_描述性結果.md` 的「12-23 補充」；改寫 `wiki/pipeline/NC原解析度1024_Stage1工程實測與記憶體.md`（PCD Detail 格規則小節加 10% 出處與 10%／25% 差別）。
+
+## [2026-12-23] decision | NC PCD 格規則方案 1 的 S44 探索 run 凍結卡＋S44 暫停授權（使用者同意）
+- 新增 `.agents/decisions/20261223_NC_PCD格規則方案1_S44探索run_凍結卡.md`（抄自 repo `CARD_plan1_S44.md`）；使用者同意 S44 跑完 VE4 後暫停，改跑方案 1 的 seed 44 探索 run，之後以 --resume 接回。
+- 覆寫 `.agents/handoff.md`（STATUS_AS_OF、在跑、0j、0k）。
