@@ -18,7 +18,7 @@
 - **ablation handoff 已交 Codex 問第二意見**（`analysis/p93_stage2_noSAM_20261214/HANDOFF_ablation_codex.md`，commit `645e6be`），**等回覆**。
 
 ### 待使用者決定／授權
-0j. **NC Stage 1 PCD 格規則：搜尋方法共識已定（12-22）、未立凍結卡、未授權任何 GPU 任務；下一步等 S43／S44 完成**；決議見 `.agents/decisions/20261222_NC_PCD格規則搜尋方法_三方共識.md`。12-22 另做 CPU 描述性預篩（方案 1＝R4，GoM VAL 當假 target）：假油權重占比 23.1→23.4%（+0.3 點，未觸發 +5 點淘汰），**無 IoU 證據**，見 `wiki/experiments/20261222_NC_PCD格規則預篩_方案1_GoMVAL_CPU檢查_描述性結果.md`；程式在 `analysis/nc_pcd_split_20261222/`（未 commit、未接訓練入口）。待使用者決定：是否要求保住 GoM macro-3；約 208–264 GPU 小時終驗預算；先處理合併丟掉的油（方案 1／R4）還是老師漏檢的油（方案 2：老師說背景但純監督 S42 或 S43 說油的像素改 ignore；不在共識搜尋範圍內）。
+0j. **NC Stage 1 PCD 格規則：搜尋方法共識已定（12-22）、未立凍結卡、未授權任何 GPU 任務；下一步等 S43／S44 完成**；決議見 `.agents/decisions/20261222_NC_PCD格規則搜尋方法_三方共識.md`。12-22 另做 CPU 描述性預篩（方案 1＝R4，GoM VAL 當假 target）：假油權重占比 23.1→23.4%（+0.3 點，未觸發 +5 點淘汰），**無 IoU 證據**，見 `wiki/experiments/20261222_NC_PCD格規則預篩_方案1_GoMVAL_CPU檢查_描述性結果.md`；程式在 `analysis/nc_pcd_split_20261222/`（未 commit、未接訓練入口）。12-23 另做雙尺度融合 CPU 檢查（S44 老師、GoM VAL）：融合輸出≈只用 Context（IoU .484 對 .484），融合不是丟油主因（弄丟 7.4／100 真油格，區間跨門檻 5，不能判定；臺灣未驗證；主對話建議暫不改融合，使用者未裁決），見 `wiki/experiments/20261223_NC_雙尺度融合檢查_S44老師_GoMVAL_描述性結果.md`。待使用者決定：是否要求保住 GoM macro-3；約 208–264 GPU 小時終驗預算；先處理合併丟掉的油（方案 1／R4）還是老師漏檢的油（方案 2：老師說背景但純監督 S42 或 S43 說油的像素改 ignore；不在共識搜尋範圍內）。
 0h. **NC Stage 1 S42 三項裁決**：(1) 這個 run 算不算正式訓練（四個碼版本、無凍結卡、launch 前 tree 不乾淨；在裁決前**不得當可報結果**）；(2) 要不要補做碼的版本溯源（快照在 W_new `_code_snapshots/pre_a3_fp32_20261219/`、`ve10_a3_20261219/`；A1／A2／A7／A3 碼皆未 commit）；(3) 要不要接 Stage 2。
 0f. **push 須逐次授權**（12-21 授權已用完，見 Git 段；vault 與 GT_expand 皆是）；NC 相關程式 commit 使用者 12-19 選擇不做。
 0e. **NC 加速後續**：A4／A5／A6（退回 P77 單路 PCD 或降原型更新頻率＝改方法本身）退回使用者裁決；A2 否定、A7 已用、A3 已採用。
