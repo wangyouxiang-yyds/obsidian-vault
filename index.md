@@ -30,6 +30,7 @@
 - [20261212_P91_雙尺度SAM接入LFMDA_Stage2_支持但仍低於交接點_結果](wiki/experiments/20261212_P91_雙尺度SAM接入LFMDA_Stage2_支持但仍低於交接點_結果.md) — P91 雙尺度 SAM 接入 LFMDA Stage 2（兩 seed）：卡 §6 支持，但仍低於 Stage 1 交接點。
 - [20261215_P93_LFMDA_Stage2不用SAM_SAM非主要來源_結果](wiki/experiments/20261215_P93_LFMDA_Stage2不用SAM_SAM非主要來源_結果.md) — P93 Stage 2 只關 SAM／LRH（兩 seed）：判 SAM 不是主要來源（貼近門檻），仍低於交接點。
 - [20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果](wiki/experiments/20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果.md) — NC Stage 1 單 seed S42 早停的描述性結果（非正式 run），附臺灣 24 景與老師、P76 對照。
+- [20261222_NC原解析度1024context_LFMDA_Stage1_S43_早停_描述性結果](wiki/experiments/20261222_NC原解析度1024context_LFMDA_Stage1_S43_早停_描述性結果.md) — NC Stage 1 單 seed S43 早停的描述性結果：與同 seed 純監督、老師、S42 的比較，附完整九項。
 - [20261222_NC_PCD格規則預篩_方案1_GoMVAL_CPU檢查_描述性結果](wiki/experiments/20261222_NC_PCD格規則預篩_方案1_GoMVAL_CPU檢查_描述性結果.md) — PCD 格規則方案 1（R4）的零訓練 CPU 預篩（GoM VAL 當假 target）；無 IoU 證據。
 - [20261223_NC_雙尺度融合檢查_S44老師_GoMVAL_描述性結果](wiki/experiments/20261223_NC_雙尺度融合檢查_S44老師_GoMVAL_描述性結果.md) — 雙尺度融合的零訓練 CPU 檢查（S44 老師、GoM VAL）；臺灣未驗證。
 - [20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果](wiki/experiments/20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果.md) — P94 同景 VSCP 單 seed S42：小油污上升、pooled 略降（重新分配）；含臺灣 24 景與 12-22 更正。
@@ -177,7 +178,7 @@
 - [P67 LFMDA 全自然比例 Stage 1 事前設計與共識](.agents/decisions/20261123_P67_LFMDA自然比例_事前設計.md) — P67 LFMDA 全自然比例 Stage 1 設計與 Claude×Codex 共識；已停止、執行無效（事前卡見下一行）。
 - [20261123_P67_LFMDA_自然比例_Stage1_事前設計](wiki/experiments/20261123_P67_LFMDA_自然比例_Stage1_事前設計.md) — P67 Stage 1 事前設計頁（SegFormer 學生＋固定 P52 老師）；已停止、執行無效。
 - [P64 LFMDA Stage 1 ctx學生 事前設計與結果](wiki/experiments/20261122_P64_LFMDA_ctx學生_Stage1_事前設計.md) — K2／K4 × CTRL／PCD 單 seed pilot：事前卡與結案判定（K2 不可判定、K4 pilot 負向）。
-- [P64 LFMDA Stage 2 ctx學生 事前設計與共識（DRAFT）](.agents/decisions/20261122_P64_LFMDA_ctx學生_Stage2_事前設計.md) — 自訓練＋SAM LRH 的 6 run（K2／K4 × A／B／C）設計、判讀與 Claude×Codex 六輪共識；未凍結、未開跑。
+- [P64 LFMDA Stage 2 ctx學生 事前設計與共識（DRAFT）](.agents/decisions/20261122_P64_LFMDA_ctx學生_Stage2_事前設計.md) — ctx 學生自訓練的 6 組設計與 Claude×Codex 共識；未凍結、未開跑，SAM／LRH 步驟已由 12-23 裁決關閉。
 - [P64 LFMDA Stage 1 ctx學生 事前設計與共識](.agents/decisions/20261122_P64_LFMDA_ctx學生_Stage1_事前設計.md) — K2／K4 × CTRL／PCD 單 seed pilot 設計、判讀規則與 Claude×Codex 四輪共識；正式訓練未授權（卡全文見 wiki/experiments 同名頁）。
 - [LFMDA × ctx K2／K4 S42 零訓練教師稽核](.agents/decisions/20261122_LFMDA_ctx_K2K4_S42零訓練教師稽核_事前設計.md) — 固定權重配對前向的取樣、隔離與技術判準。
 - [LFMDA × ctx K2／K4 S42 臺灣 target 油格稽核](.agents/decisions/20261122_LFMDA_ctx_K2K4_S42臺灣target油格稽核_事前設計.md) — P49 歷史 target 池的無標註抽樣、降格與頻率判準。

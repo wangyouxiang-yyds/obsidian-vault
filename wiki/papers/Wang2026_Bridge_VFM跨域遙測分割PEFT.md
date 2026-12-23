@@ -10,7 +10,7 @@ tags: [PEFT, vision-foundation-model, domain-adaptation, UDA, remote-sensing-seg
 
 # Bridge: Leveraging Vision Foundation Models for Efficient Cross-Domain Remote Sensing Segmentation（Wang et al., 2026）
 
-> 來源：IEEE TGRS, vol. 64, 2026, Art. 5800813, DOI 10.1109/TGRS.2026.3673710。PDF：`raw/papers/Wang_Bridge_VFM_CrossDomain_RS_Segmentation_TGRS2026.pdf`。程式碼 https://github.com/woldier/Bridge（Apache-2.0；讀的是 commit 97db8ce，2026-04-08）。
+> 來源：IEEE TGRS, vol. 64, 2026, Art. 5800813, DOI 10.1109/TGRS.2026.3673710。PDF：`raw/papers/Wang_Bridge_VFM_CrossDomain_RS_Segmentation_TGRS2026.pdf`（期刊 PDF 只留本機，不入公開 repo）。程式碼 https://github.com/woldier/Bridge（Apache-2.0；讀的是 commit 97db8ce，2026-04-08）。
 > 閱讀範圍：全文 12 頁文字；表 II、III、IV、V、VII、VIII、IX、X 以頁面影像逐格核對；表 VI 只看到前兩列（SiamSeg、Full Fine-Tune）；圖 1、5–9 未細看。
 > 伴讀：Antigravity session 2ba3feab（2026-12-09～12-13）。本頁「與本專案的關係」為主 session 分析，**未經三方共識、未立卡、未授權任何訓練**。
 

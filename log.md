@@ -1743,3 +1743,13 @@
 ## [2026-12-23] lint | 第三次雙週健檢（補回掉失的 3 筆 2026-12-22 log）
 - 新增 `outputs/lint_20261223.md`；補回 log 掉的 3 筆與 index 退回的一行；index 縮摘要、修雜字；改寫知識頁（研究問題、LFMDA、模型路線總覽、PEFT、損失函數、Docker 環境等）與 CLAUDE.md §6／檔頭。
 - 勘誤表「作廢中」59 列；待使用者裁決 8 項見報告 §3；覆寫 `.agents/handoff.md`。
+
+## [2026-12-23] result | NC Stage 1 S43 結果卡補寫（12-22 早停；描述性、不判定）
+- 新增 `wiki/experiments/20261222_NC原解析度1024context_LFMDA_Stage1_S43_早停_描述性結果.md`；更新 `wiki/models/{LFMDA,模型路線總覽}.md`、`wiki/concepts/{研究問題與未解事項,評估口徑}.md`、`wiki/pipeline/NC原解析度1024_Stage1工程實測與記憶體.md`；S42 卡加補註。
+- 勘誤表無新增；更新 `index.md`、`.agents/handoff.md`；S44 訓練中，完成後三 seed 合讀。
+
+## [2026-12-23] decision | P64 Stage 2 草稿的 SAM／LRH 步驟關閉（使用者裁決）
+- 裁決記在 `.agents/decisions/20261215_SAM路線收尾_不適用本任務.md` §5；勘誤表加一列；不含 SAM 的自訓練維持擱置。
+
+## [2026-12-23] writeback | 研究問題與 LFMDA 兩頁改寫成現況摘要（使用者授權）
+- 逐日累加改為「答案、依據、未解」；改寫前全文在 git `41cb469`。`.gitignore` 加入 Bridge 期刊 PDF。

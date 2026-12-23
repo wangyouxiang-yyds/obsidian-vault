@@ -55,6 +55,7 @@ caliber1_pooled（run 內像素加總 IoU）：
 ## 8. 觀察與結論
 
 - 描述性：學生在臺灣三組皆高於 P76 S42 與 native S44 老師（pooled），未見 target 退化；但其他 22 張相對老師的增益在 per-scene 口徑下為 −.0025，不能寫成穩定進步，增益集中在大林與大面積油污。
+- 2026-12-23 補註：「高於老師」的比較對象是純監督 native S44，它在大林是三個純監督 seed 中最低的；同 seed 純監督的比較與 S43 的結果見 [[20261222_NC原解析度1024context_LFMDA_Stage1_S43_早停_描述性結果]]。本卡數字不變。
 - 選模（GoM VAL macro3 → VE6）與臺灣表現的關係不在本卡判斷範圍；VE6 非臺灣最佳。
 - 單 seed、非正式 run、碼版本四段，**不判 higher／lower／no_decisive_difference，不補入任何跨實驗比較表**。與 P87 Stage 2 不可互相援引。
 

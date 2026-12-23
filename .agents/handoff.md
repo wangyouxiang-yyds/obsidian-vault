@@ -7,21 +7,21 @@
 
 ## 目前狀態（每次覆寫本節）
 
-- STATUS_AS_OF：2026-12-23 09:52。**GPU 上是別 session 的 LFMDA NC Stage 1 S43→S44 鏈**：外層 pid 1977967；S43 12-22 20:44 早停（VE9、best VE1，臺灣 24 景評分 21:37 完成）；S44 12-22 21:38 起跑，12-23 08:58 完成 VE3、best VE2、VE4 進行中。**P94 VSCP 暫緩（使用者 12-22；排隊已取消）**，沒有 P94 在跑或排隊。SAM／LRH 12-15 使用者裁決關閉；P87 三 seed 皆否定；P92 中止未判定；P88 中止待決。細項見 `log.md` 與各結果卡；W 根目錄 `/home/alanyh/oil_dataset/new/`。其他 session 程序未逐一核驗。
+- STATUS_AS_OF：2026-12-23 10:14。**GPU 上是別 session 的 LFMDA NC Stage 1 S43→S44 鏈**：外層 pid 1977967；S43 12-22 20:44 早停（VE9、best VE1，臺灣 24 景評分 21:37 完成，結果卡已寫）；S44 12-22 21:38 起跑，12-23 08:58 完成 VE3、best VE2、VE4 進行中。**P94 VSCP 暫緩（使用者 12-22；排隊已取消）**，沒有 P94 在跑或排隊。SAM／LRH 12-15 使用者裁決關閉；P87 三 seed 皆否定；P92 中止未判定；P88 中止待決。細項見 `log.md` 與各結果卡；W 根目錄 `/home/alanyh/oil_dataset/new/`。其他 session 程序未逐一核驗。
 
 ### 進行中
 - 在跑：LFMDA NC Stage 1 S44（與 S43 同一條鏈，外層 pid 1977967，別 session 啟動，**勿停**）。P94 VSCP 暫緩（使用者 12-22；15:33 停止佇列，未跑訓練、未用 GPU）；授權隨取消失效，重啟須使用者重新指示；config／佇列腳本／凍結 SHA 保留，摘要 `.agents/decisions/20261222_P94_補seed_S43S44_凍結卡摘要.md`。啟動任何 GPU 工作仍須使用者授權。
 
 ### 近期完成
 - **P94 Same-scene VSCP S42**（12-21 早停）：僅「值得補 S43／S44」，不是方法成立；12-22 更正兩個解讀作廢（baseline S42 是小油污最差 seed）；補 seed 暫緩。結果卡 `wiki/experiments/20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果.md`。
-- **NC 原解析度 1024 context LFMDA Stage 1 S42**（12-20 早停，描述性、非正式 run）：結果卡 `wiki/experiments/20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果.md`；工程實測 `wiki/pipeline/NC原解析度1024_Stage1工程實測與記憶體.md`。A3（BF16 老師）12-19 使用者裁決採用、選擇不 commit。**未解**：A3 後 VAL 秒數不再遞減，原因不明。S43 已完成、結果卡未寫（見待決 0k）。
+- **NC 原解析度 1024 context LFMDA Stage 1 S42**（12-20 早停，描述性、非正式 run）：結果卡 `wiki/experiments/20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果.md`；工程實測 `wiki/pipeline/NC原解析度1024_Stage1工程實測與記憶體.md`。A3（BF16 老師）12-19 使用者裁決採用、選擇不 commit。**未解**：A3 後 VAL 秒數不再遞減，原因不明。S43（12-22 早停）結果卡 `wiki/experiments/20261222_NC原解析度1024context_LFMDA_Stage1_S43_早停_描述性結果.md`。
 - **ablation handoff 已交 Codex 問第二意見**（`analysis/p93_stage2_noSAM_20261214/HANDOFF_ablation_codex.md`，commit `645e6be`），**等回覆**。
 
 ### 待使用者決定／授權
 0j. **NC Stage 1 PCD 格規則：搜尋方法共識已定（12-22）、未立凍結卡、未授權任何 GPU 任務；下一步等 S43／S44 完成**；決議見 `.agents/decisions/20261222_NC_PCD格規則搜尋方法_三方共識.md`。CPU 描述性預篩（方案 1＝R4）與雙尺度融合檢查見 `wiki/experiments/20261222_NC_PCD格規則預篩_方案1_GoMVAL_CPU檢查_描述性結果.md`、`wiki/experiments/20261223_NC_雙尺度融合檢查_S44老師_GoMVAL_描述性結果.md`（程式 `analysis/nc_pcd_split_20261222/` 未 commit；融合是否改動使用者未裁決）。待使用者決定：是否要求保住 GoM macro-3；約 208–264 GPU 小時終驗預算；先處理合併丟掉的油（方案 1／R4）還是老師漏檢的油（方案 2，不在共識搜尋範圍內）。
-0k. **NC S43 結果卡待寫**：S43 12-22 早停，臺灣 24 景評分在 W_new `_lfmda_native_context_20261215/eval/stage1_S43_ve1_student_taiwan.json`；會動到 S42 的說法，S44 完成後三 seed 合讀（見 `outputs/lint_20261223.md` §3-1）。
+0k. **NC S44 完成後三個 seed 合讀**（S42／S43 已有結果卡），再決定接 Stage 2 或改 PCD 格規則。
 0l. **三方對等試行 2026-12-24 到期**，待使用者裁決轉正或回退（連動 `.agents/consensus.md`、institution README／10）。
-0m. **vault 自 12-10 起約 26 個檔從未 commit**（P87–P93 的卡、知識頁、論文頁等），待授權；`raw/papers/Wang_Bridge_…TGRS2026.pdf` 是期刊 PDF，建議不上傳公開 repo。其餘 lint 待決見 `outputs/lint_20261223.md` §3。
+0m. **lint 其餘待決**見 `outputs/lint_20261223.md` §3、§5（P87–P93 等檔已於 12-23 提交並推送 `41cb469`；期刊 PDF 不入庫）。
 0h. **NC Stage 1 S42 三項裁決**：(1) 這個 run 算不算正式訓練（四個碼版本、無凍結卡、launch 前 tree 不乾淨；在裁決前**不得當可報結果**）；(2) 要不要補做碼的版本溯源（快照在 W_new `_code_snapshots/pre_a3_fp32_20261219/`、`ve10_a3_20261219/`；A1／A2／A7／A3 碼皆未 commit）；(3) 要不要接 Stage 2。
 0f. **push 須逐次授權**（12-21 授權已用完，見 Git 段；vault 與 GT_expand 皆是）；NC 相關程式 commit 使用者 12-19 選擇不做。
 0e. **NC 加速後續**：A4／A5／A6（退回 P77 單路 PCD 或降原型更新頻率＝改方法本身）退回使用者裁決；A2 否定、A7 已用、A3 已採用。
@@ -34,7 +34,7 @@
 1. **PCD Stage 1 設計稿後續**：確定性重跑 A/A、改配對多 seed、或停止；新訓練未放行。
 2. **P84 後續（雙老師）待決**；未授權任何實驗。
 4. **舊待辦**：P80／P81 後 Stage 2 設計、收線轉 Rank 1／2；P82 S43／S44 與選參未授權。
-5. P74／P73 補 seed 未授權；P71 v2、P70 後續；P66 臺灣 GT 評分需授權；P64 Stage 2 擱置；P60／P61 產物搬 NAS 待決。
+5. P74／P73 補 seed 未授權；P71 v2、P70 後續；P66 臺灣 GT 評分需授權；P64 Stage 2：SAM 步驟已關閉（12-23），不含 SAM 的自訓練擱置；P60／P61 產物搬 NAS 待決。
 6. HRDA UDA：P61 H-A 產物與 W&B 刪除待決；GoM HNM 未授權 mining／train。
 7. P55 三折對照；P53／P54 塌縮處理；ctx 推論加速須新卡；P57／P58 報告。
 8. P71／P76 S42–S44 產物「勿動」限制待決；**P79 舊位置 5 個臺灣影像 symlink（指向 `/home/alanyh/oil_dataset/new/full_band/MS6_sen2like/`）勿刪**。
@@ -49,8 +49,8 @@
 - 容器 image `oil_deeplab:v6`。未搬（B 類）清單見 `/mnt/backup/alanyh/_migration_20261120_newnas/MIGRATION_20261120.tsv`。
 
 ### Git
-- 使用者 12-21 授權的 push 已完成；該授權只涵蓋當次，之後的 push 須另行授權。
-- 未 push（12-23 核對）：vault 領先遠端 9、GT_expand 領先 5、institution 領先 7 個 commit；數量會變，以 `git status -sb` 為準。
+- 使用者 12-23 授權 vault push（已推送）；GT_expand 與 institution 未授權，之後的 push 須另行授權。
+- 未 push（12-23 核對）：GT_expand 領先 5、institution 領先 7 個 commit；數量會變，以 `git status -sb` 為準。
 - NC 的 A1／A2／A7／A3 與 `speed_consensus_20261217/`、`_a3_staging_20261218/` 未 commit（使用者 12-19 選擇不 commit）。
 - institution 現況檔由主 harness 維護。
 
