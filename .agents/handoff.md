@@ -14,7 +14,7 @@
 
 ### 近期完成
 - **P94 Same-scene VSCP S42**（12-21 早停）：僅「值得補 S43／S44」，不是方法成立；12-22 更正兩個解讀作廢（baseline S42 是小油污最差 seed）；補 seed 暫緩。結果卡 `wiki/experiments/20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果.md`。
-- **NC 原解析度 1024 context LFMDA Stage 1 S42**（12-20 早停，描述性、非正式 run）：結果卡 `wiki/experiments/20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果.md`；工程實測 `wiki/pipeline/NC原解析度1024_Stage1工程實測與記憶體.md`。A3（BF16 老師）12-19 使用者裁決採用、選擇不 commit。**未解**：A3 後 VAL 秒數不再遞減，原因不明。S43（12-22 早停）結果卡 `wiki/experiments/20261222_NC原解析度1024context_LFMDA_Stage1_S43_早停_描述性結果.md`。
+- **NC 原解析度 1024 context LFMDA Stage 1 S42**（12-20 早停，描述性、非正式 run）：結果卡 `wiki/experiments/20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果.md`；工程實測 `wiki/pipeline/NC原解析度1024_Stage1工程實測與記憶體.md`。A3（BF16 老師）12-19 使用者裁決採用、選擇不 commit。**未解**：VAL 秒數波動與 A3 無關，瓶頸在主機端（12-23）。S43（12-22 早停）結果卡 `wiki/experiments/20261222_NC原解析度1024context_LFMDA_Stage1_S43_早停_描述性結果.md`。
 - **ablation handoff 已交 Codex 問第二意見**（`analysis/p93_stage2_noSAM_20261214/HANDOFF_ablation_codex.md`，commit `645e6be`），**等回覆**。
 
 ### 待使用者決定／授權
@@ -23,7 +23,7 @@
 0m. **lint 其餘待決**見 `outputs/lint_20261223.md` §3、§5（P87–P93 等檔已於 12-23 提交並推送 `41cb469`；期刊 PDF 不入庫）。
 0h. **NC Stage 1 S42 三項裁決**：(1) 這個 run 算不算正式訓練（四個碼版本、無凍結卡、launch 前 tree 不乾淨；在裁決前**不得當可報結果**）；(2) 要不要補做碼的版本溯源（快照在 W_new `_code_snapshots/pre_a3_fp32_20261219/`、`ve10_a3_20261219/`；A1／A2／A7／A3 碼皆未 commit）；(3) 要不要接 Stage 2。
 0f. **push 須逐次授權**（12-21 授權已用完，見 Git 段；vault 與 GT_expand 皆是）；NC 相關程式 commit 使用者 12-19 選擇不做。
-0e. **NC 加速後續**：A4／A5／A6（退回 P77 單路 PCD 或降原型更新頻率＝改方法本身）退回使用者裁決；A2 否定、A7 已用、A3 已採用。
+0e. **NC 加速後續**：12-23 三方共識已收斂，見 `.agents/decisions/20261223_NC_Stage1與評估加速_三方共識.md`（老師 FP32 head 慢路徑；未改碼、未用 GPU）。待使用者裁決：(1) 是否授權 V0 分層計時（約 3–4 分鐘 GPU，建議排在 S44 暫停後、方案 1 開跑前）；(2) 是否同意實作第一階段。A4／A5／A6（退回 P77 單路 PCD 或降原型更新頻率＝改方法本身）屬改方法，退回使用者裁決；A2 否定、A7 已用、A3 已採用。
 000d. **P92 後續**：單一 loss 順序待使用者決定（12-13 裁決不用綜合 loss）。
 000a. **仍待決（SAM 已關閉）**：Stage 2 A7（關目標域 loss，需新卡與授權；與 NC 的 `--low-ram-loader` A7 不同物）；Table VII 無 PCD 兩列；C2 選標零訓練 CPU 檢查；公版 Excel 與 W&B 九項 Table 未交付。
 000b. **P90 W 產物清理待決**：`/home/alanyh/oil_dataset/new/_p90_dualscale_sam_20261212/`（teacher npz 308 MB）。**000c. P91 smoke 清理待決**：`_p91_dualscale_stage2_20261212/smoke_S42/`。

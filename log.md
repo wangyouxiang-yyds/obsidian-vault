@@ -1760,3 +1760,7 @@
 
 ## [2026-12-23] harness | vault-manager 規則點名禁止整檔重寫，並須據實回報改檔方式（使用者同意）
 - 改 `.agents/agents/obsidian-vault-manager.md`、`.codex/agents/obsidian-vault-manager.toml`；起因是 12-23 多次回報「局部替換」，實際全用 `perl -i`／`sed -i`。內容經主對話核對無誤、無掉資料。
+
+## [2026-12-23] decision | NC Stage 1 與評估加速三方共識（方案收斂，未改碼、未用 GPU）
+- 新增 `.agents/decisions/20261223_NC_Stage1與評估加速_三方共識.md`；改寫 `wiki/pipeline/NC原解析度1024_Stage1工程實測與記憶體.md`（新增老師 FP32 head 小節、未解 VAL 秒數改為與 A3 無關）。
+- 更新 `index.md`、`.agents/handoff.md`（0e 待決、S42 未解句）；待使用者裁決 V0 計時與第一階段實作。

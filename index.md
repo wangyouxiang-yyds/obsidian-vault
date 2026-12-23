@@ -169,6 +169,7 @@
 - [P71 HRDA 式 GT 置中 LR 窗（事前設計，FROZEN v1）](.agents/decisions/20261125_P71_HRDA式GTcentric_LR窗置中_事前設計.md) — P70 H-B 只改訓練 LR 1024 窗為以油元件置中，單 seed S42 vs P70 S42。
 - [GT-centric HRDA 路線 1b 的 LR 窗定位（1b-M，三方共識）](.agents/decisions/20261125_GTcentric_HRDA路線1bM_LR窗定位_三方共識.md) — GT-centric HRDA 路線 1b 的 LR 窗定位（四輪收斂）：群組錨定、背景對齊與階段 A 閘門；非凍結卡。
 - [GT-centric HRDA 設計方向與前置閘門（三方共識）](.agents/decisions/20261124_GTcentric_HRDA設計方向與前置閘門_三方共識.md) — GT-centric 套入 HRDA 的設計方向與前置閘門（三方三輪收斂）；非凍結卡、未授權訓練。
+- [NC Stage 1 與評估加速（三方共識）](.agents/decisions/20261223_NC_Stage1與評估加速_三方共識.md) — 老師 FP32 head 慢路徑與第一階段加速方案；高度支持、未改碼未用 GPU，待授權 V0 計時。
 - [三方對等試行結束：任兩方收斂即可](.agents/decisions/20261223_三方試行結束_任兩方收斂即可.md) — 使用者裁決：重大決策任兩方同意即可回報，預設 Claude×Codex，agy 選擇性。
 - [三方對等 Harness 試行：Antigravity 納入 Primary](.agents/decisions/20261124_三方對等Harness試行_agy納入Primary.md) — 2026-11-24～12-24 一個月三方對等試行、agy 模型優先序（Neon XHigh→Opus 5.5 High）與三方收斂規則。
 - [P68 固定 context 與 HRDA 式整包尺度配對事前設計](.agents/decisions/20261123_P68_HRDA式與固定context尺度配對_事前設計.md) — 比較 context 範圍與使用方式的配對、尺寸分層及判讀規則。
