@@ -10,7 +10,7 @@ For work under the oil-spill research repositories or Obsidian vault:
 Available custom agents:
 - code-reviewer: explicit read-only reviews.
 - obsidian-vault-manager: vault search and writes.
-- antigravity-consultant: bridge to Antigravity (agy) for tri-party ideation/consensus (2026-11-24 to 2026-12-24 trial) and read-only consultations. See institution 10_model_dispatch.md.
+- antigravity-consultant: bridge to Antigravity (agy) for read-only consultations and low-stakes chores; optional for major decisions. See institution 10_model_dispatch.md.
 - paper-extractor: fact-only literature extraction.
 
-During the 2026-11-24 to 2026-12-24 trial, Claude Code, Codex, and Antigravity (agy) are peer primary harnesses (converge all three on major decisions/ideation; agy uses Neon XHigh first, then Claude Opus 5.5 High on quota exhaustion). Never block reversible work solely because another harness is unavailable. Never claim consensus from an unavailable harness. Kill/launch, deletion, commit/push, publication, and irreversible dataset/method changes require explicit user authorization.
+Major decisions need convergence of any two harnesses before reporting to the user (user decision 2026-12-23); the default pair is Claude Code x Codex, and Antigravity (agy) is optional. Never block reversible work solely because another harness is unavailable. Never claim consensus from an unavailable harness. Kill/launch, deletion, commit/push, publication, and irreversible dataset/method changes require explicit user authorization.

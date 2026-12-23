@@ -1753,3 +1753,10 @@
 
 ## [2026-12-23] writeback | 研究問題與 LFMDA 兩頁改寫成現況摘要（使用者授權）
 - 逐日累加改為「答案、依據、未解」；改寫前全文在 git `41cb469`。`.gitignore` 加入 Bridge 期刊 PDF。
+
+## [2026-12-23] decision | 三方對等試行結束：重大決策任兩方收斂即可（使用者裁決）
+- 新增 `.agents/decisions/20261223_三方試行結束_任兩方收斂即可.md`；改 `.agents/consensus.md`（v2.3）、`.agents/agents/antigravity-consultant.md`、`.codex/agents/antigravity-consultant.toml`、`.codex/AGENTS.global.md`、`.agents/handoff.md`。
+- 勘誤表加一列；institution 對應檔由主對話同步。
+
+## [2026-12-23] harness | vault-manager 規則點名禁止整檔重寫，並須據實回報改檔方式（使用者同意）
+- 改 `.agents/agents/obsidian-vault-manager.md`、`.codex/agents/obsidian-vault-manager.toml`；起因是 12-23 多次回報「局部替換」，實際全用 `perl -i`／`sed -i`。內容經主對話核對無誤、無掉資料。

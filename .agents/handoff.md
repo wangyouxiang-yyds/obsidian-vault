@@ -20,7 +20,6 @@
 ### 待使用者決定／授權
 0j. **NC Stage 1 PCD 格規則：搜尋方法共識已定（12-22）、未立凍結卡、未授權任何 GPU 任務；下一步等 S43／S44 完成**；決議見 `.agents/decisions/20261222_NC_PCD格規則搜尋方法_三方共識.md`。CPU 描述性預篩（方案 1＝R4）與雙尺度融合檢查見 `wiki/experiments/20261222_NC_PCD格規則預篩_方案1_GoMVAL_CPU檢查_描述性結果.md`、`wiki/experiments/20261223_NC_雙尺度融合檢查_S44老師_GoMVAL_描述性結果.md`（程式 `analysis/nc_pcd_split_20261222/` 未 commit；融合是否改動使用者未裁決）。待使用者決定：是否要求保住 GoM macro-3；約 208–264 GPU 小時終驗預算；先處理合併丟掉的油（方案 1／R4）還是老師漏檢的油（方案 2，不在共識搜尋範圍內）。
 0k. **NC S44 完成後三個 seed 合讀**（S42／S43 已有結果卡），再決定接 Stage 2 或改 PCD 格規則。
-0l. **三方對等試行 2026-12-24 到期**，待使用者裁決轉正或回退（連動 `.agents/consensus.md`、institution README／10）。
 0m. **lint 其餘待決**見 `outputs/lint_20261223.md` §3、§5（P87–P93 等檔已於 12-23 提交並推送 `41cb469`；期刊 PDF 不入庫）。
 0h. **NC Stage 1 S42 三項裁決**：(1) 這個 run 算不算正式訓練（四個碼版本、無凍結卡、launch 前 tree 不乾淨；在裁決前**不得當可報結果**）；(2) 要不要補做碼的版本溯源（快照在 W_new `_code_snapshots/pre_a3_fp32_20261219/`、`ve10_a3_20261219/`；A1／A2／A7／A3 碼皆未 commit）；(3) 要不要接 Stage 2。
 0f. **push 須逐次授權**（12-21 授權已用完，見 Git 段；vault 與 GT_expand 皆是）；NC 相關程式 commit 使用者 12-19 選擇不做。
@@ -56,7 +55,7 @@
 
 ## Harness continuity
 
-- **三方對等試行（2026-11-24 ～ 2026-12-24，使用者拍板）**：Claude Code × Codex × Antigravity（agy）三方為對等 primary harness；點子發想與重大決策走三方收斂（見 `.agents/consensus.md` v2.2-trial 與 `.agents/decisions/20261124_三方對等Harness試行_agy納入Primary.md`）；agy 端討論優先用 `gemini-4-neon-xhigh`，流量用完切 `claude-opus-5-5-high`。到期日 `2026-12-24` 由使用者決定轉正或回退。
+- **協商規則（使用者 2026-12-23）**：重大決策任兩方收斂即可回報，預設 Claude Code × Codex；agy 選擇性，AGY 訂閱快到期，之後只做使用者指派的低重要性工作。見 `.agents/consensus.md` v2.3、`.agents/decisions/20261223_三方試行結束_任兩方收斂即可.md`。
 - 程序正本：institution `40_harness_continuity.md`（接手順序、權限邊界、`--add-dir` 呼叫法都在那裡，本檔不重抄）。
 - 最近一次 parity audit：2026-12-23 `PARITY AUDIT: PASS (agents=4 skills=4 projects=2)`；NOTE＝0422 專案層 `.codex/config.toml` 為 inert orphan（Codex 不讀），處置仍 open。
 - Codex 協商呼叫式（2026-11-13 起 `danger-full-access`＋唯讀指示）與模型：見 institution `10_model_dispatch.md` §2。
