@@ -18,7 +18,7 @@ validity: current
 
 ## 設定
 
-- LFMDA Stage 1，原解析度 1024 context（`ctx_factor=1`，context model input 1024，非 legacy 的 256）；Prithvi EO v2 300M＋DeepLabV3+，雙尺度 PCD；老師 ＝ native S44（凍結）。
+- LFMDA Stage 1，原解析度 1024 context（`ctx_factor=1`，context model input 1024，非 legacy 的 256）；Prithvi EO v2 300M＋DeepLabV3+，雙尺度 PCD；老師 ＝ native S44（encoder 與注意力頭凍結、V3+ 頭線上更新；2026-12-23 更正，原寫「凍結」）。
 - 工程面（加速、OOM、記憶體）見 [[NC原解析度1024_Stage1工程實測與記憶體]]。
 
 ## 7. Evidence / Result

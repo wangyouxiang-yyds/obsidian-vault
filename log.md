@@ -1704,6 +1704,10 @@
 - 增修 `wiki/experiments/20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果.md`（新增 §10）；改寫 `wiki/concepts/研究問題與未解事項.md`、`wiki/models/模型路線總覽.md`、`wiki/concepts/評估口徑.md`、`wiki/concepts/尺度自適應_Global-Local分割.md`。
 - 勘誤表登一筆（「臺灣未開」說法）；更新 `index.md`、覆寫 `.agents/handoff.md` 目前狀態；S43／S44 與其臺灣評分仍待裁決／授權。
 
+## [2026-12-21] decision | NC 原解析度雙窗 Cross-Scale Bridge 工程設計
+
+- 新增 `.agents/decisions/20261221_NC雙窗CrossScaleBridge工程設計_三方共識.md`，更新 `index.md`。
+
 ## [2026-12-22] decision | NC Stage 1 PCD 格規則搜尋方法三方共識
 
 - 新增 `.agents/decisions/20261222_NC_PCD格規則搜尋方法_三方共識.md`（方法共識，非凍結卡；未授權 GPU 任務），更新 `index.md`、`.agents/handoff.md`。
@@ -1726,3 +1730,16 @@
 ## [2026-12-22] decision | P94 VSCP 現行狀態統一標為暫緩（使用者：先不討論）
 - 使用者「這個部分就幫我先寫上說暫緩吧，先不討論這個部分」；排隊 15:33:28 取消的事實保留，數字、判定、更正不動；使用者未主動提起前不再提議。
 - 更新 `.agents/handoff.md`（待辦 0i 移除）、P94 結果卡、`.agents/decisions/20261222_P94_補seed_S43S44_凍結卡摘要.md`、`wiki/models/模型路線總覽.md`、`wiki/concepts/研究問題與未解事項.md`、`index.md`。
+
+
+## [2026-12-22] result | NC PCD 格規則方案 1（R4）CPU 描述性預篩：GoM VAL 當假 target 未被淘汰（非結案、無 IoU）
+- 新增 `wiki/experiments/20261222_NC_PCD格規則預篩_方案1_GoMVAL_CPU檢查_描述性結果.md`；改寫 `wiki/pipeline/NC原解析度1024_Stage1工程實測與記憶體.md`；`.agents/decisions/20261222_NC_PCD格規則搜尋方法_三方共識.md` 末尾補指標。
+- 勘誤表無新增；更新 `index.md`、覆寫 `.agents/handoff.md`（0j 與快照）；程式在工作樹 `analysis/nc_pcd_split_20261222/`（未 commit、未接訓練入口、未授權 GPU）。
+
+## [2026-12-23] result | NC 雙尺度融合 CPU 描述性檢查：GoM VAL、S44 老師，融合不是偽標籤丟油主因（非結案、無 IoU）
+- 新增 `wiki/experiments/20261223_NC_雙尺度融合檢查_S44老師_GoMVAL_描述性結果.md`；改寫 `wiki/pipeline/NC原解析度1024_Stage1工程實測與記憶體.md`。
+- 勘誤表無新增；更新 `index.md`、覆寫 `.agents/handoff.md`（0j）；臺灣未驗證、未授權 GPU、未立凍結卡。
+
+## [2026-12-23] lint | 第三次雙週健檢（補回掉失的 3 筆 2026-12-22 log）
+- 新增 `outputs/lint_20261223.md`；補回 log 掉的 3 筆與 index 退回的一行；index 縮摘要、修雜字；改寫知識頁（研究問題、LFMDA、模型路線總覽、PEFT、損失函數、Docker 環境等）與 CLAUDE.md §6／檔頭。
+- 勘誤表「作廢中」59 列；待使用者裁決 8 項見報告 §3；覆寫 `.agents/handoff.md`。

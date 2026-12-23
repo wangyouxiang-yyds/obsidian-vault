@@ -9,7 +9,7 @@ validity: current
 
 ## 定位與適用範圍
 
-對象是 GT_expand `analysis/lfmda_native_context_20261215/` 的 Stage 1（`stage1_nc.py`，S42，`--teacher-run train_native_S44`）。診斷與加速優先序的三方共識見 [[20261217_NC原解析度1024context_Stage1慢因診斷_三方共識]]（零 GPU、收益為推估）；本頁收**之後的實測結果與工程事故**；run 結案描述與臺灣 24 景評估見 [[20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果]]。這個 run 橫跨 VE1–2 舊碼、VE3 起 A1、VE5 起 A2＋A7、VE10 起 A3 四段碼版本，無凍結卡、launch 前 tree 不乾淨，**按制度口徑不是正式訓練**，不寫結果卡；使用者尚未裁決它算不算正式訓練。2026-12-20 14:59:22 以 patience 8 正常早停：VE 14／step 56,000，best 為 VE 6（macro3 0.3374144、step 24,000）。
+對象是 GT_expand `analysis/lfmda_native_context_20261215/` 的 Stage 1（`stage1_nc.py`，S42，`--teacher-run train_native_S44`）。診斷與加速優先序的三方共識見 [[20261217_NC原解析度1024context_Stage1慢因診斷_三方共識]]（零 GPU、收益為推估）；本頁收**之後的實測結果與工程事故**；run 結案描述與臺灣 24 景評估見 [[20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果]]。這個 run 橫跨 VE1–2 舊碼、VE3 起 A1、VE5 起 A2＋A7、VE10 起 A3 四段碼版本，無凍結卡、launch 前 tree 不乾淨，**按制度口徑不是正式訓練**，只以描述性結果頁記錄、不當可報結果；使用者尚未裁決它算不算正式訓練。2026-12-20 14:59:22 以 patience 8 正常早停：VE 14／step 56,000，best 為 VE 6（macro3 0.3374144、step 24,000）。
 
 ## 加速方案實測
 
@@ -73,3 +73,4 @@ validity: current
 - 2026-12-21｜踩坑段補 P94 結案的 caliber 同型問題與 launch.sh CUBLAS 修補已驗證｜依據 [[20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果]]
 - 2026-12-22｜新增「PCD Detail 格規則」小節（規則降格事實與方案 1 預篩結論）｜依據 [[20261222_NC_PCD格規則預篩_方案1_GoMVAL_CPU檢查_描述性結果]]
 - 2026-12-23｜新增「雙尺度融合」小節（融合不是丟油主因；臺灣未驗證）｜依據 [[20261223_NC_雙尺度融合檢查_S44老師_GoMVAL_描述性結果]]
+- 2026-12-23｜定位段「不寫結果卡」與已連的描述性結果頁矛盾，改為「只以描述性結果頁記錄」｜依據 [[lint_20261223]]、[[20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果]]

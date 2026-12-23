@@ -26,7 +26,7 @@ GT-centric P12/P14/P15 屬同一模型家族、不同取窗及測試口徑；歷
 
 GoM v1 大小平衡三折普通 CV（P55，Prithvi＋DLV3、P52 流程，每折 1 run）：三折 GoM VAL macro-3 .2137／.2149／.2700（單 seed S42 折間差 .056；補 S43／S44 後三折各 3 seed macro-3 .206／.231／.247，seed 平均後折間差 .041，F3 跑滿 40 VE 是 seed 造成、非 F3 固有）；macro-3 最高的 F3 S42 為最終模型，臺灣大林 .0416、其他 22 張 .2506、24 張 .1523；F1 24 張 .2154、F2 .0764（collapse 旗標，屬少報）。GoM VAL 最高者在臺灣大林最低，補 seed 後 9 run 臺灣大林 .176±.156、其他 22 張 .175±.057、24 張 .181±.079（F3 三 seed 大林皆 ≤ .053、其他 22 張最高；F1／F2 大林 seed 間 .07–.45）。描述性、不判輸贏、不改基線定位。見 [[20261116_P55_GoM_v1三折CV_描述性_結果]]、[[20261117_P55_seed擴充_三折各3seed_描述性_結果]]。
 
-分割頭換成 V3+（HRDA H-B 1024 GT 置中底模 P71，三 seed，GoM 八細景 thin8 pooled Oil IoU，整包比較）：low-level 來源兩種都試過，皆與 V3（P71）無決定性差異。(a) 共享像素 stem＋stride-4 融合網格（P76）：Δ −.003，inconclusive，small 安全線未過；(b) 低層改由 Prithvi 本身 tap 5→LN→兩層反卷積（1024→256→64）提供（P79，即原版 V3+ 同骨幹 low-level 的對應做法）：vs P71 Δ −.011（se .022）、vs P76 Δ −.008（se .004），兩者皆 inconclusive、無新增塌縮，不得寫成等效、不得寫成 stem 較好或 tap 5 無用（四項綁定、n=3、僅限 GoM 八景）。P79 臺灣（非盲、描述）大林 2 張 .536±.116，低於 P71 .634／P76 .619，主因漏判（recall .649 vs .794）；其他 22 張 .327±.070（P71 .337／P76 .364）。Prithvi 時期的 V3+ 已試過，不再是「從未試過」；依卡不補 seed，V3+ 作為後續底座與否由使用者決定。**V3+ 說明以 stem 版（P76）為準，並由使用者 12-02 定為後續底座（DeepLabV3+ stem 版）**，這是使用者決策，不表示 stem 已證明較好（P76 vs P71、P79 vs P76 皆 inconclusive）。來源：[[20261130_P76_P71加V3+像素stem三seed_inconclusive_結果]]、[[20261202_P79_V3plus_tap5反卷積三seed_inconclusive_結果]]。
+分割頭換成 V3+（HRDA H-B 1024 GT 置中底模 P71，三 seed，GoM 八細景 thin8 pooled Oil IoU，整包比較）：low-level 來源兩種都試過，皆與 V3（P71）無決定性差異。(a) 共享像素 stem＋stride-4 融合網格（P76）：Δ −.003，inconclusive，small 安全線未過；(b) 低層改由 Prithvi 本身 tap 5→LN→兩層反卷積（1024→256→64）提供（P79，即原版 V3+ 同骨幹 low-level 的對應做法）：vs P71 Δ −.011（se .022）、vs P76 Δ −.008（se .004），兩者皆 inconclusive、無新增塌縮，不得寫成等效、不得寫成 stem 較好或 tap 5 無用（四項綁定、n=3、僅限 GoM 八景）。P79 臺灣（非盲、描述）大林 2 張 .536±.116，低於 P71 .634／P76 .619，主因漏判（recall .649 vs .794）；其他 22 張 .327±.070（P71 .337／P76 .364）。Prithvi 時期的 V3+ 已試過，不再是「從未試過」；依卡不補 seed。**V3+ 說明以 stem 版（P76）為準，並由使用者 12-02 定為後續底座（DeepLabV3+ stem 版）**，這是使用者決策，不表示 stem 已證明較好（P76 vs P71、P79 vs P76 皆 inconclusive）。來源：[[20261130_P76_P71加V3+像素stem三seed_inconclusive_結果]]、[[20261202_P79_V3plus_tap5反卷積三seed_inconclusive_結果]]。
 
 ## 變更紀錄
 
@@ -39,3 +39,4 @@ GoM v1 大小平衡三折普通 CV（P55，Prithvi＋DLV3、P52 流程，每折 
 - 2026-12-02｜V3+ 段補 P79（low-level 由 tap 5＋反卷積）：與 P71、P76 皆 inconclusive，兩種 low-level 來源都試過｜依據 [[20261202_P79_V3plus_tap5反卷積三seed_inconclusive_結果]]
 - 2026-12-02｜V3+ 段補「說明以 stem 版為準」（使用者裁決，非證據結論）｜依據 [[20261201_P79_V3plus_tap5反卷積_設計草稿討論_使用者裁決與agy審查]] §11
 - 2026-12-02｜V3+ 句改為使用者定 stem 版為後續底座（非證據結論）｜依據 [[20261201_P79_V3plus_tap5反卷積_設計草稿討論_使用者裁決與agy審查]] §11
+- 2026-12-23｜刪「V3+ 作為後續底座與否由使用者決定」一句（與使用者 12-02 已定底座矛盾）｜依據 [[lint_20261223]]

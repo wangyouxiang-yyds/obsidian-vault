@@ -1,6 +1,5 @@
 # 油汙偵測研究 Wiki — 目錄
 
-- [NC Stage 1 PCD 格規則搜尋方法](.agents/decisions/20261222_NC_PCD格規則搜尋方法_三方共識.md) — 怎麼找更好的 PCD 格規則：候選、篩選、終驗與嘗試次數的方法共識（非凍結卡）。
 > 每個內容頁面一行；此頁只幫你找到筆記，不承載最新數字或執行狀態。研究即時狀態見 `.agents/handoff.md` 與 institution `research/oil_spill_project_status.md`。
 
 ## 研究問題與資料有效性
@@ -28,10 +27,12 @@
 - [20261214_P87_各階段學生特徵tSNE_描述性結果](wiki/experiments/20261214_P87_各階段學生特徵tSNE_描述性結果.md) — P76／P87 Stage 1／Stage 2 學生特徵 t-SNE 與原型距離（兩 seed），描述性事後分析，不參與判定。
 - [20261212_P89_LFMDA_Stage2根因鑑識Phase0_Card1_結果](wiki/experiments/20261212_P89_LFMDA_Stage2根因鑑識Phase0_Card1_結果.md) — P89 Card 1 六項零訓練鑑識結果（兩 seed、agy×Claude 雙邊）；Card 2 依規則暫停待決。
 - [20261212_P90_雙尺度SAM偽標離線比較_結果](wiki/experiments/20261212_P90_雙尺度SAM偽標離線比較_結果.md) — P90 雙尺度 SAM 偽標零訓練離線比較（兩 seed）：Q1 不可判定、Q2 否定、保召回否定，不導入訓練。
-- [20261212_P91_雙尺度SAM接入LFMDA_Stage2_支持但仍低於交接點_結果](wiki/experiments/20261212_P91_雙尺度SAM接入LFMDA_Stage2_支持但仍低於交接點_結果.md) — P91 雙尺度 SAM 接入 LFMDA Stage 2（兩 seed）：卡 §6 支持（其他 22 Δ̄ +.060），但仍低於 Stage 1 交接點，傷害變小而非有益。
-- [20261215_P93_LFMDA_Stage2不用SAM_SAM非主要來源_結果](wiki/experiments/20261215_P93_LFMDA_Stage2不用SAM_SAM非主要來源_結果.md) — P93 Stage 2 只關 SAM／LRH（兩 seed）：SAM 不是主要來源（貼近門檻 .08750 對 .08756），收回 P87 下降約 36%、仍低於交接點，剩下的下降尚未分離。
-- [20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果](wiki/experiments/20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果.md) — 單 seed 非正式 run；12-20 早停、best VE6；臺灣 24 景 pooled 高於老師與 P76，其他 22 per-scene 僅 −.0025；A3 BF16 +38% 為真取捨；VAL 秒數跳升原因不明。
-- [20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果](wiki/experiments/20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果.md) — 單 seed；同景 VSCP 讓小 bin IoU 翻倍但 pooled 略降（重新分配）；§10 臺灣 24 景（pooled 其他 22 下降）；§11 更正：分不出 VSCP 效果與 seed 波動；判定僅「值得補 S43／S44」。
+- [20261212_P91_雙尺度SAM接入LFMDA_Stage2_支持但仍低於交接點_結果](wiki/experiments/20261212_P91_雙尺度SAM接入LFMDA_Stage2_支持但仍低於交接點_結果.md) — P91 雙尺度 SAM 接入 LFMDA Stage 2（兩 seed）：卡 §6 支持，但仍低於 Stage 1 交接點。
+- [20261215_P93_LFMDA_Stage2不用SAM_SAM非主要來源_結果](wiki/experiments/20261215_P93_LFMDA_Stage2不用SAM_SAM非主要來源_結果.md) — P93 Stage 2 只關 SAM／LRH（兩 seed）：判 SAM 不是主要來源（貼近門檻），仍低於交接點。
+- [20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果](wiki/experiments/20261220_NC原解析度1024context_LFMDA_Stage1_S42_早停_描述性結果.md) — NC Stage 1 單 seed S42 早停的描述性結果（非正式 run），附臺灣 24 景與老師、P76 對照。
+- [20261222_NC_PCD格規則預篩_方案1_GoMVAL_CPU檢查_描述性結果](wiki/experiments/20261222_NC_PCD格規則預篩_方案1_GoMVAL_CPU檢查_描述性結果.md) — PCD 格規則方案 1（R4）的零訓練 CPU 預篩（GoM VAL 當假 target）；無 IoU 證據。
+- [20261223_NC_雙尺度融合檢查_S44老師_GoMVAL_描述性結果](wiki/experiments/20261223_NC_雙尺度融合檢查_S44老師_GoMVAL_描述性結果.md) — 雙尺度融合的零訓練 CPU 檢查（S44 老師、GoM VAL）；臺灣未驗證。
+- [20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果](wiki/experiments/20261221_P94_SameScene_VSCP_S42_早停_值得補seed_結果.md) — P94 同景 VSCP 單 seed S42：小油污上升、pooled 略降（重新分配）；含臺灣 24 景與 12-22 更正。
 - [20261213_P92_S42_使用者中止_訓練塌縮_未判定](wiki/experiments/20261213_P92_S42_使用者中止_訓練塌縮_未判定.md) — P92 S42 在 VE9 中止：VE1 後 GoM VAL 全 0（訓練塌縮）、含無油 batch×Tversky 診斷；不下方法判定。
 - [20261209_P86_HRLR雙尺度PCD_兩seed_不可判定_結果](wiki/experiments/20261209_P86_HRLR雙尺度PCD_兩seed_不可判定_結果.md) — P86 HR＋LR 雙尺度 PCD 的 S42／S44 完整長度結果（事後補寫，無 vault 事前卡）。
 - [20261119_P58_HRDA式監督多解析度_不可判定_結果](wiki/experiments/20261119_P58_HRDA式監督多解析度_不可判定_結果.md) — P58 HRDA 式整包單 seed 對 ctx K2 S42 的 VAL 判定與臺灣描述性對照。
@@ -41,30 +42,30 @@
 - [20261125_P70補seed_S43_S44_事前設計](wiki/experiments/20261125_P70補seed_S43_S44_事前設計.md) — P70 補 seed S43／S44 事前設計與結果（探索性、主分類只用新 seed vs P59 S42；11-26 完成，判 inconclusive）。
 - [20261126_P72_HRDA_HA512滑窗三seed_vs_P70_事前設計](wiki/experiments/20261126_P72_HRDA_HA512滑窗三seed_vs_P70_事前設計.md) — P72 HRDA H-A（context 512）沿用 P70 滑窗，三 seed vs P70 H-B 1024；FROZEN v1，事前設計；已完成，結果見下行。
 - [20261127_P73_H1-A-v3_ctxK4共享LR窗_S42_事前設計](wiki/experiments/20261127_P73_H1-A-v3_ctxK4共享LR窗_S42_事前設計.md) — P73（H1-A-v3，ctx K4 特徵融合＋共享 LR 窗）S42 單 seed pilot 事前設計；FROZEN v1，已完成。
-- [20261127_P73_H1-A-v3_ctxK4共享LR窗_S42_結果](wiki/experiments/20261127_P73_H1-A-v3_ctxK4共享LR窗_S42_結果.md) — P73 S42 結果：品質在容忍內、推論成本約 K4 的 .529 倍，分類值得考慮補 seed（非方法支持）。
+- [20261127_P73_H1-A-v3_ctxK4共享LR窗_S42_結果](wiki/experiments/20261127_P73_H1-A-v3_ctxK4共享LR窗_S42_結果.md) — P73 S42 結果：品質在容忍內、推論成本較低，分類值得考慮補 seed（非方法支持）。
 - [20261128_P72_HRDA_HA512滑窗三seed_no_decisive_difference_結果](wiki/experiments/20261128_P72_HRDA_HA512滑窗三seed_no_decisive_difference_結果.md) — P72 H-A 512 滑窗三 seed vs P70 H-B 1024 三 seed，GoM VAL 判 no_decisive_difference，工程選擇 512。
 - [20261128_P74_HRDA_HB1024_物理底噪尺度雜訊_S42pilot_事前設計](wiki/experiments/20261128_P74_HRDA_HB1024_物理底噪尺度雜訊_S42pilot_事前設計.md) — P74 P70 H-B 底模＋分波段底噪尺度訓練雜訊，單 seed S42 pilot 事前設計；已完成，結果見下行。
-- [20261128_P74_HRDA_HB1024_物理底噪尺度雜訊_S42pilot_inconclusive_結果](wiki/experiments/20261128_P74_HRDA_HB1024_物理底噪尺度雜訊_S42pilot_inconclusive_結果.md) — P74 S42 pilot vs P70：ΔM −.019、Δ_dep −.012，判 inconclusive；臺灣未評，補 seed 未授權。
+- [20261128_P74_HRDA_HB1024_物理底噪尺度雜訊_S42pilot_inconclusive_結果](wiki/experiments/20261128_P74_HRDA_HB1024_物理底噪尺度雜訊_S42pilot_inconclusive_結果.md) — P74 S42 pilot vs P70，判 inconclusive；含 11-29 臺灣描述評估。
 - [20261128_P75_HRDA_HA512_GT置中_三seed_事前設計](wiki/experiments/20261128_P75_HRDA_HA512_GT置中_三seed_事前設計.md) — P75 HRDA H-A 512 GT 置中訓練 context 窗三 seed vs P72 滑窗，補齊 2×2；FROZEN v1，已完成，結果見下一行。
 - [20261129_P75_HRDA_HA512_GT置中_三seed_no_decisive_difference_結果](wiki/experiments/20261129_P75_HRDA_HA512_GT置中_三seed_no_decisive_difference_結果.md) — P75 H-A 512 GT 置中三 seed vs P72 滑窗，GoM VAL 判 no_decisive_difference；含 P70／P71／P72／P75 2×2 總表。
 - [20261130_P76_P71加V3+像素stem三seed_inconclusive_結果](wiki/experiments/20261130_P76_P71加V3+像素stem三seed_inconclusive_結果.md) — P76 P71＋V3+ 像素 stem 三 seed vs P71 同 seed，thin8 判 inconclusive；臺灣非盲；附 attention 整景遠處 FP 診斷（事後探索）。
-- [20261202_P79_V3plus_tap5反卷積三seed_inconclusive_結果](wiki/experiments/20261202_P79_V3plus_tap5反卷積三seed_inconclusive_結果.md) — PP79：P71＋V3+（low-level 取自 Prithvi tap 5＋反卷積）三 seed 結果，inconclusive；V3+ low-level 支線收線。
-- [20261203_SAM_Stage2_離線檢查_GoM_VAL30_未顯示有用_結果](wiki/experiments/20261203_SAM_Stage2_離線檢查_GoM_VAL30_未顯示有用_結果.md) — 不不訓練的離線診斷：原版 SAM ViT-H 修補 P71 老師偽標籤未顯示有用，Stage 2 SAM 維持關閉。
+- [20261202_P79_V3plus_tap5反卷積三seed_inconclusive_結果](wiki/experiments/20261202_P79_V3plus_tap5反卷積三seed_inconclusive_結果.md) — P79：P71＋V3+（low-level 取自 Prithvi tap 5＋反卷積）三 seed 結果，inconclusive；V3+ low-level 支線收線。
+- [20261203_SAM_Stage2_離線檢查_GoM_VAL30_未顯示有用_結果](wiki/experiments/20261203_SAM_Stage2_離線檢查_GoM_VAL30_未顯示有用_結果.md) — 不訓練的離線診斷：原版 SAM ViT-H 修補 P71 老師偽標籤未顯示有用，Stage 2 SAM 維持關閉。
 - [20261206_P81_PCD改Tversky_大林仍崩_單seed_pilot_結果](wiki/experiments/20261206_P81_PCD改Tversky_大林仍崩_單seed_pilot_結果.md) — P81：PCD 損失改逐域 Tversky 單 seed pilot，大林仍崩、其他22 無增益；有界探索、臺灣非盲、單 run。
 - [20261205_P80_路線X_3seed_Inconclusive_結果](wiki/experiments/20261205_P80_路線X_3seed_Inconclusive_結果.md) — P80 路線 X 3-seed（S42／S44／S45）判 Inconclusive：大林崩壞修復、其他22 三 seed 同號增益但大林下界未過；覆寫下的有界探索、臺灣非盲。
-- [20261204_P80_路線X_M2_X止步_大林修復_其他22未達門檻_結果](wiki/experiments/20261204_P80_路線X_M2_X止步_大林修復_其他22未達門檻_結果.md) — PP80 路線 X M2：S42 單 seed，X 止步於 M2；大林崩壞修復、其他22 未達 3-seed 門檻。
-- [20261203_P80_路線X_M1_X組通過_止血與機制_結果](wiki/experiments/20261203_P80_路線X_M1_X組通過_止血與機制_結果.md) — PP80 路線 X（PCD 本體修繕）M1：S42 單 seed 通過止血與機制，臺灣 GT 未讀。
-- [20261203_P80_路線X_M0_老師G6參照閘未過_TierNoGo_結果](wiki/experiments/20261203_P80_路線X_M0_老師G6參照閘未過_TierNoGo_結果.md) — PP80 路線 X M0：老師 G6 參照閘未過，Tier-1 工程 no-go、X 組未訓練。
+- [20261204_P80_路線X_M2_X止步_大林修復_其他22未達門檻_結果](wiki/experiments/20261204_P80_路線X_M2_X止步_大林修復_其他22未達門檻_結果.md) — P80 路線 X M2：S42 單 seed，X 止步於 M2；大林崩壞修復、其他22 未達 3-seed 門檻。
+- [20261203_P80_路線X_M1_X組通過_止血與機制_結果](wiki/experiments/20261203_P80_路線X_M1_X組通過_止血與機制_結果.md) — P80 路線 X（PCD 本體修繕）M1：S42 單 seed 通過止血與機制，臺灣 GT 未讀。
+- [20261203_P80_路線X_M0_老師G6參照閘未過_TierNoGo_結果](wiki/experiments/20261203_P80_路線X_M0_老師G6參照閘未過_TierNoGo_結果.md) — P80 路線 X M0：老師 G6 參照閘未過，Tier-1 工程 no-go、X 組未訓練。
 - [20261202_P77_LFMDA_Stage1_PCDenc_P76stem底座_undetermined_結果](wiki/experiments/20261202_P77_LFMDA_Stage1_PCDenc_P76stem底座_undetermined_結果.md) — P77 LFMDA Stage 1（HRDA 師生 PCD-enc，P76 stem V3+ 底座）單 seed vs P76 S42，判 undetermined；臺灣非盲
 - [20261119_P59_HRDA式監督多解析度H-B_不可判定_結果](wiki/experiments/20261119_P59_HRDA式監督多解析度H-B_不可判定_結果.md) — P59 HRDA 式 H-B（context 1024）單 seed 對 ctx K4 S42 的 VAL 判定與臺灣描述性對照。
 - [20261122_P62-D4_老師stride檢查_結果](wiki/experiments/20261122_P62-D4_老師stride檢查_結果.md) — P62-D4 不訓練檢查：P59 固定模型改外層 stride，precision 落差主要來自 20210609 15RVM 單張。
 - [20261122_P62-D2_老師偽油錯誤類型_blob_dominant_結果](wiki/experiments/20261122_P62-D2_老師偽油錯誤類型_blob_dominant_結果.md) — P62-D2 不訓練分析：GoM VAL 上 P59 老師 τ 偽油 FP 多離 GT 超過 16 px（整塊誤判為主，僅描述）。
-- [20261122_P62-D1_BN與教師偽標籤稽核_結果](wiki/experiments/20261122_P62-D1_BN與教師偽標籤稽核_結果.md) — P62-D1 不訓練稽核：重估 BN 對臺灣判油面積影響小；P59 教師 τ 偽油 precision .532。
+- [20261122_P62-D1_BN與教師偽標籤稽核_結果](wiki/experiments/20261122_P62-D1_BN與教師偽標籤稽核_結果.md) — P62-D1 不訓練稽核：重估 BN 對臺灣判油面積影響小、P59 教師偽油 precision 偏低。
 - [20261122_P62-D0_CE_source-only診斷_不可判定_結果](wiki/experiments/20261122_P62-D0_CE_source-only診斷_不可判定_結果.md) — P62 診斷：CE source-only 冷啟動 2 VE 的 GoM VAL，事前判定不可判定；P63 老師 detail/stride 待決。
 - [20261121_P61_v2_HRDA_UDA_H-A_pilot負向_結果](wiki/experiments/20261121_P61_v2_HRDA_UDA_H-A_pilot負向_結果.md) — P61 v2 H-A（HRDA＋自我訓練 UDA）單 seed 對 P58 H-A S42 的判定與臺灣 transductive 描述。
 - [20261115_P54_CROMA_global_結果](wiki/experiments/20261115_P54_CROMA_global_結果.md) — P54 CROMA-L＋DLV3 接 P53 全球流程單 seed 結果（VE1 後塌縮；大林 worth_more_seeds）。
 - [20261117_P55_seed擴充_三折各3seed_描述性_結果](wiki/experiments/20261117_P55_seed擴充_三折各3seed_描述性_結果.md) — P55 每折補 S43／S44（9 run）的描述性結果，補充折間差與訓練長度。
-- [20261116_P55_GoM_v1三折CV_描述性_結果](wiki/experiments/20261116_P55_GoM_v1三折CV_描述性_結果.md) — P55 GoM v1 大小平衡三折 CV 描述性結果（折間差 .056、最終模型 F3）。
+- [20261116_P55_GoM_v1三折CV_描述性_結果](wiki/experiments/20261116_P55_GoM_v1三折CV_描述性_結果.md) — P55 GoM v1 大小平衡三折 CV 描述性結果與最終模型選擇。
 - [20261115_P53_global_stratval_結果](wiki/experiments/20261115_P53_global_stratval_結果.md) — P53 自然比例全球 baseline＋分層 VAL＋macro-3 三 seed 結果（2/3 塌縮，不可判定）。
 - [20261114_ctx_k2k4_補seed_探索性佐證_結果](wiki/experiments/20261114_ctx_k2k4_補seed_探索性佐證_結果.md) — context k2/k4 補 S43／S44 的結果：探索性 fresh-seed 佐證，15RVM 以外未獲支持。
 - [20261112_ctx_k2k4_v6_pilot_不可判定_結果](wiki/experiments/20261112_ctx_k2k4_v6_pilot_不可判定_結果.md) — 固定倍率 context 單 seed pilot 的結果與判定邊界。
@@ -134,44 +135,46 @@
 
 ## 實驗設計與逐案決策
 
-- [P87 LFMDA Prithvi 全流程 S42 凍結卡](.agents/decisions/20261209_P87_LFMDA_Prithvi全流程_S42_凍結卡.md) — 1P87 凍結卡：LFMDA Prithvi 全流程 S42 的設計、判準與 launch 紀錄；S44、S43 補 seed 已結案（皆否定）。
-- [LFMDA Prithvi 全流程：agy 共識與 smoke（未凍結）](.agents/decisions/20261209_LFMDA_Prithvi全流程_agy共識與smoke.md) — 1LFMDA Prithvi 全流程草案：僅與 agy 三輪收斂＋程式與 smoke 完成（未凍結，已轉 P87）。
-- [P88 LFMDA SegFormer 學生全流程 S42 凍結卡](.agents/decisions/20261211_P88_LFMDA_SegFormer學生全流程_S42_凍結卡.md) — P88（設計代號 SEGB2）凍結卡：沿 P87 流程只換學生為 SegFormer-B2 的設計、判準與 launch 紀錄；12-11 19:08 launch，21:38 VE3 非有限 loss 中止（執行失敗），待決。
-- [SEGB2（已給號 P88）LFMDA SegFormer 學生全流程：agy 共識與設計](.agents/decisions/20261211_SEGB2_LFMDA_SegFormer學生全流程_agy共識與設計.md) — 沿 P87 流程只換學生為 SegFormer-B2；agy 三輪 ACCEPT、程式完成；smoke 全過後已凍結給號 P88 並 launch。
-- [P89 LFMDA Stage 2 根因鑑識 Phase 0（Card 1）凍結卡](.agents/decisions/20261211_P89_LFMDA_Stage2根因鑑識Phase0_Card1_凍結卡.md) — P87 Stage 2 兩 seed 塌縮的根因鑑識（D-CAL → D-DET 六項鑑識）；agy×Claude 雙邊、非三方；12-11 凍結 `60101ca`；12-12 已結案。
-- [P90 雙尺度 SAM 偽標離線比較：協商與凍結卡](.agents/decisions/20261212_P90_雙尺度SAM偽標離線比較_協商與凍結卡.md) — 雙尺度（1024＋256）SAM 偽標 vs 單尺度／不用 LRH 的零訓練離線比較；Claude×Codex 雙邊（非三方）3 回合收斂，凍結 `6e1997c`；12-12 09:38 啟動，Q2 支持才可另立訓練卡。
-- [P91 雙尺度 SAM 接入 LFMDA Stage 2：事前凍結卡](.agents/decisions/20261212_P91_雙尺度SAM接入LFMDA_Stage2設計.md) — P87 流程只把 LRH 換成 P90 方法 A（共用拉伸 1024＋256 兩尺度一致才改），S42／S44 訓練層級檢驗；使用者覆寫 D-BN 暫停與 P90 Q2 限制，Claude 單邊主持；凍結 `064b871`。
-- [SAM 替代方法：三方討論定稿](.agents/decisions/20261213_SAM替代方法_三方共識定稿.md) — Claude×Codex×agy 三輪定稿：SAM／LRH 是傷害放大器，先做歸因探針 A0／A1／A7，替代方法暫緩；未凍結。
-- [SAM 路線收尾：使用者裁決不適用本任務](.agents/decisions/20261215_SAM路線收尾_不適用本任務.md) — 12-15 使用者裁決 SAM／LRH 不適用本任務、整條 SAM 路線關閉；A7、Table VII 無 PCD 兩列、C2、清檔仍待決。
-- [NC 原解析度 1024 context：Stage 1 慢因診斷（三方共識）](.agents/decisions/20261217_NC原解析度1024context_Stage1慢因診斷_三方共識.md) — 12-17 三方診斷：慢因＝幾何 25.6×＋每步約 28 張 1024 過 encoder（含 12 張 FP32）＋多餘 clone；前處理／I/O 非瓶頸；加速優先序與續跑建議；推估未計時、授權經過未核對。
-- [P94 Same-scene VSCP：三方共識與落點政策裁決](.agents/decisions/20261220_P94_SamesceneVSCP_三方共識與落點政策裁決請求.md) — 12-20 三方六輪共識；使用者裁決採政策 C raw1_or_255（A 未過 3.0% 線 No-Go）；卡已凍結、已授權；S42 已於 12-21 結案（見結果卡）。
+- [NC 原解析度雙窗 Cross-Scale Bridge 工程設計](.agents/decisions/20261221_NC雙窗CrossScaleBridge工程設計_三方共識.md) — 雙窗原型的編碼、融合、PCD 接口與工程驗收條件。
+- [NC Stage 1 PCD 格規則搜尋方法](.agents/decisions/20261222_NC_PCD格規則搜尋方法_三方共識.md) — 怎麼找更好的 PCD 格規則：候選、篩選、終驗與嘗試次數的方法共識（非凍結卡）。
+- [P87 LFMDA Prithvi 全流程 S42 凍結卡](.agents/decisions/20261209_P87_LFMDA_Prithvi全流程_S42_凍結卡.md) — P87 凍結卡：LFMDA Prithvi 全流程的設計、判準與執行紀錄（三 seed 皆已結案）。
+- [LFMDA Prithvi 全流程：agy 共識與 smoke（未凍結）](.agents/decisions/20261209_LFMDA_Prithvi全流程_agy共識與smoke.md) — LFMDA Prithvi 全流程草案：僅與 agy 三輪收斂＋程式與 smoke 完成（未凍結，已轉 P87）。
+- [P88 LFMDA SegFormer 學生全流程 S42 凍結卡](.agents/decisions/20261211_P88_LFMDA_SegFormer學生全流程_S42_凍結卡.md) — P88（SEGB2）凍結卡：沿 P87 流程只換學生為 SegFormer-B2；執行失敗中止，待決。
+- [SEGB2（已給號 P88）LFMDA SegFormer 學生全流程：agy 共識與設計](.agents/decisions/20261211_SEGB2_LFMDA_SegFormer學生全流程_agy共識與設計.md) — P88 的前置設計與 agy 三輪共識。
+- [P89 LFMDA Stage 2 根因鑑識 Phase 0（Card 1）凍結卡](.agents/decisions/20261211_P89_LFMDA_Stage2根因鑑識Phase0_Card1_凍結卡.md) — P87 Stage 2 塌縮的六項零訓練鑑識設計（agy×Claude 雙邊，非三方）。
+- [P90 雙尺度 SAM 偽標離線比較：協商與凍結卡](.agents/decisions/20261212_P90_雙尺度SAM偽標離線比較_協商與凍結卡.md) — 雙尺度 SAM 偽標 vs 單尺度／不用 LRH 的零訓練離線比較設計（Claude×Codex 雙邊）。
+- [P91 雙尺度 SAM 接入 LFMDA Stage 2：事前凍結卡](.agents/decisions/20261212_P91_雙尺度SAM接入LFMDA_Stage2設計.md) — P87 流程只把 LRH 換成 P90 方法 A 的訓練層級檢驗設計（使用者覆寫、Claude 單邊）。
+- [SAM 替代方法：三方討論定稿](.agents/decisions/20261213_SAM替代方法_三方共識定稿.md) — Claude×Codex×agy 三輪定稿；其中 SAM 替代與探針 A0 已由 12-15 裁決取代（見勘誤表）。
+- [SAM 路線收尾：使用者裁決不適用本任務](.agents/decisions/20261215_SAM路線收尾_不適用本任務.md) — 使用者裁決 SAM／LRH 不適用本任務、整條路線關閉，附不受影響的待決項。
+- [NC 原解析度 1024 context：Stage 1 慢因診斷（三方共識）](.agents/decisions/20261217_NC原解析度1024context_Stage1慢因診斷_三方共識.md) — NC Stage 1 慢因、加速優先序與續跑建議的三方診斷（推估，未計時）。
+- [P94 Same-scene VSCP：三方共識與落點政策裁決](.agents/decisions/20261220_P94_SamesceneVSCP_三方共識與落點政策裁決請求.md) — P94 設計的三方共識與使用者對落點政策的裁決（政策 C）。
 - [P94 補 seed S43／S44 凍結卡摘要](.agents/decisions/20261222_P94_補seed_S43S44_凍結卡摘要.md) — 暫緩（使用者 12-22；排隊已取消，S43／S44 未啟動）；保留凍結判準與設計；正本在 repo CARD.md。
-- [P93 LFMDA Stage 2 不用 SAM 凍結卡](.agents/decisions/20261214_P93_LFMDA_Stage2不用SAM_S42S44_凍結卡.md) — P87 Stage 2 只關 SAM／LRH 的歸因對照（S42／S44，起點同 P87 Stage 1 交接點）；Claude 單邊、使用者 12-14 覆寫 D-BN 暫停；12-14 23:59 launch，12-15 07:12 結案（結果卡見實驗區）。
-- [P92 凍結 Prithvi＋Bridge＋V3+ 單尺度 S42 凍結卡](.agents/decisions/20261213_P92_凍結Prithvi_Bridge_V3plus設計.md) — 凍結骨幹＋Bridge＋DeepLabV3+、GoM 訓練臺灣測試的設計與判準；使用者裁決單組、不走三方；12-13 16:22 啟動、18:05 中止（結果見 P92 S42 中止記錄）。
+- [P93 LFMDA Stage 2 不用 SAM 凍結卡](.agents/decisions/20261214_P93_LFMDA_Stage2不用SAM_S42S44_凍結卡.md) — P87 Stage 2 只關 SAM／LRH 的歸因對照設計（Claude 單邊、使用者覆寫）。
+- [P92 凍結 Prithvi＋Bridge＋V3+ 單尺度 S42 凍結卡](.agents/decisions/20261213_P92_凍結Prithvi_Bridge_V3plus設計.md) — 凍結骨幹＋Bridge＋DeepLabV3+ 的設計與判準（使用者裁決單組、不走三方）；已中止。
 - [P82 S42 Taiwan24 固定 checkpoint ROI 評估 protocol](.agents/decisions/20261206_P82_S42_Taiwan24固定checkpoint_ROI評估protocol.md) — 外部推論的支持域、算子、標籤假設與交付邊界。
 - [HRDA 原生 UDA 與 GT-centric 1024 套用老師端（三方共識）](.agents/decisions/20261206_HRDA原生UDA與GTcentric1024套用老師端_三方共識.md) — agy 主持四輪收斂（R4 三方 ACCEPT）：方法論評估與零訓練閘門 G0–G5 共識，非凍結卡、不授權訓練。
 - [P84 HRDA 原生 UDA 套 P76（S44 暖啟動）啟動紀錄](.agents/decisions/20261206_P84_HRDA原生UDA套P76_S44_啟動.md) — 使用者覆寫 P83 G2 FAIL 後的整包 UDA 單 seed；事前判定與授權邊界，使用者 12-07 中止（VE1–4 GoM VAL 單調下降），無主判定。
 - [P82 D2LS 原生六波段 GoM S42 事前設計](.agents/decisions/20261206_P82_D2LS原生六波段GoM_S42設計.md) — 原始 AMP 設計歷史卡；後續啟動正本見 v2 與 corrections。
 - [P82 v2 D2LS S42 FP32 技術重試設計](.agents/decisions/20261206_P82_v2_D2LS_S42_FP32技術重試設計.md) — 數值精度恢復的事前卡，保留原科學設計與授權範圍。
-- [P77 PCD 本體修繕（路線 X，三方共識）](.agents/decisions/20261203_P77_PCD本體修繕路線X_三方共識.md) — aP77 PCD 本體修繕路線 X 的 agy 主持五輪收斂：設計、分階閘門與分流規則；設計共識，無執行授權。
-- [P77 大林崩壞修復：A 診斷與 B 單一修法（三方共識）](.agents/decisions/20261202_P77修復_三方共識_A診斷B單一修法.md) — CP77 大林崩壞修復（Claude 主持四輪）：A 診斷、B 單一修法與事前切點；含 12-03 A 階段判讀。
-- [早停合理性、訓練品質與欠擬合／過擬合診斷（三方共識）](.agents/decisions/20261201_早停合理性_訓練品質與欠擬合過擬合診斷_三方共識.md) — a早停合理性、訓練品質與欠擬合／過擬合診斷（agy 主持四輪）：35-run 稽核與診斷優先序，無執行授權。
-- [P79 設計草稿：V3+ low-level 改由 Prithvi tap 5＋反卷積（使用者裁決與 agy 審查）](.agents/decisions/20261201_P79_V3plus_tap5反卷積_設計草稿討論_使用者裁決與agy審查.md) — 使P79 設計草稿：V3+ low-level 改由 Prithvi tap 5＋反卷積；使用者裁決與 agy 審查（結果見 P79 結果卡）。
-- [臺灣 Context 後續、1024／舊 GT-centric 導入 LFMDA 與 UDA 規劃、V3→V3+ 決策（三方共識）](.agents/decisions/20261130_臺灣Context後續_GTcentric導入LFMDA與UDA規劃_V3plus決策_三方共識.md) — a臺灣 Context 後續、GT-centric 導入 LFMDA 與 UDA 規劃、V3→V3+ 決策（agy 主持五輪），無執行授權。
+- [P77 PCD 本體修繕（路線 X，三方共識）](.agents/decisions/20261203_P77_PCD本體修繕路線X_三方共識.md) — P77 PCD 本體修繕路線 X 的 agy 主持五輪收斂：設計、分階閘門與分流規則；設計共識，無執行授權。
+- [P77 大林崩壞修復：A 診斷與 B 單一修法（三方共識）](.agents/decisions/20261202_P77修復_三方共識_A診斷B單一修法.md) — P77 大林崩壞修復（Claude 主持四輪）：A 診斷、B 單一修法與事前切點；含 12-03 A 階段判讀。
+- [早停合理性、訓練品質與欠擬合／過擬合診斷（三方共識）](.agents/decisions/20261201_早停合理性_訓練品質與欠擬合過擬合診斷_三方共識.md) — 早停合理性、訓練品質與欠擬合／過擬合診斷（agy 主持四輪）：35-run 稽核與診斷優先序，無執行授權。
+- [P79 設計草稿：V3+ low-level 改由 Prithvi tap 5＋反卷積（使用者裁決與 agy 審查）](.agents/decisions/20261201_P79_V3plus_tap5反卷積_設計草稿討論_使用者裁決與agy審查.md) — P79 設計草稿：V3+ low-level 改由 Prithvi tap 5＋反卷積；使用者裁決與 agy 審查（結果見 P79 結果卡）。
+- [臺灣 Context 後續、1024／舊 GT-centric 導入 LFMDA 與 UDA 規劃、V3→V3+ 決策（三方共識）](.agents/decisions/20261130_臺灣Context後續_GTcentric導入LFMDA與UDA規劃_V3plus決策_三方共識.md) — 臺灣 Context 後續、GT-centric 導入 LFMDA 與 UDA 規劃、V3→V3+ 決策（agy 主持五輪），無執行授權。
 - [P76 P71＋V3+ 像素 stem 設計凍結：Claude×Codex×agy 三方共識](.agents/decisions/20261130_P76_P71加V3+像素stem設計_三方共識.md) — 實驗卡 1–6 凍結版與逐輪共識紀錄；以 P71 為底，主指標 GoM VAL 八細景 pooled IoU。
 - [P74 物理底噪尺度雜訊：三方共識 v3 與底模改 P70 增修](.agents/decisions/20261128_P74_物理底噪尺度雜訊_三方共識與底模改P70.md) — agy 主持 v3（底模 ctx K4）＋Claude 主持 11-28 增修；設計簽核，不構成 launch 授權。
 - [HRDA 與 ctx K4 融合架構可行性與前置閘門（三方共識）](.agents/decisions/20261125_HRDA與ctxK4融合架構可行性與前置閘門_三方共識.md) — 特徵層融合候選與零訓練前置驗證。H1 整景配對幾何見[勘誤](wiki/corrections.md)。
 - [P71 補 seed S43／S44：授權與啟動紀錄](.agents/decisions/20261126_P71補seed_S43_S44_啟動.md) — 使用者裁決的探索性延伸，與 P70 做同 seed 配對比較。
 - [P71 HRDA 式 GT 置中 LR 窗（事前設計，FROZEN v1）](.agents/decisions/20261125_P71_HRDA式GTcentric_LR窗置中_事前設計.md) — P70 H-B 只改訓練 LR 1024 窗為以油元件置中，單 seed S42 vs P70 S42。
-- [GT-centric HRDA 路線 1b 的 LR 窗定位（1b-M，三方共識）](.agents/decisions/20261125_GTcentric_HRDA路線1bM_LR窗定位_三方共識.md) — CGT-centric HRDA 路線 1b 的 LR 窗定位（四輪收斂）：群組錨定、背景對齊與階段 A 閘門；非凍結卡。
-- [GT-centric HRDA 設計方向與前置閘門（三方共識）](.agents/decisions/20261124_GTcentric_HRDA設計方向與前置閘門_三方共識.md) — AGT-centric 套入 HRDA 的設計方向與前置閘門（三方三輪收斂）；非凍結卡、未授權訓練。
+- [GT-centric HRDA 路線 1b 的 LR 窗定位（1b-M，三方共識）](.agents/decisions/20261125_GTcentric_HRDA路線1bM_LR窗定位_三方共識.md) — GT-centric HRDA 路線 1b 的 LR 窗定位（四輪收斂）：群組錨定、背景對齊與階段 A 閘門；非凍結卡。
+- [GT-centric HRDA 設計方向與前置閘門（三方共識）](.agents/decisions/20261124_GTcentric_HRDA設計方向與前置閘門_三方共識.md) — GT-centric 套入 HRDA 的設計方向與前置閘門（三方三輪收斂）；非凍結卡、未授權訓練。
 - [三方對等 Harness 試行：Antigravity 納入 Primary](.agents/decisions/20261124_三方對等Harness試行_agy納入Primary.md) — 2026-11-24～12-24 一個月三方對等試行、agy 模型優先序（Neon XHigh→Opus 5.5 High）與三方收斂規則。
 - [P68 固定 context 與 HRDA 式整包尺度配對事前設計](.agents/decisions/20261123_P68_HRDA式與固定context尺度配對_事前設計.md) — 比較 context 範圍與使用方式的配對、尺寸分層及判讀規則。
 - [P66 GT-centric 原窗與 K4 單組事前設計](.agents/decisions/20261123_P66_GTcentric1737_K4單組_事前設計.md) — K4 S42 名冊、歷史參照、GoM 判準與臺灣影像推論範圍。
 - [P65 GT-centric 原窗與 K1／K4 事前設計](.agents/decisions/20261123_P65_GTcentric1737_K1K4_事前設計.md) — 名冊、標籤口徑、GoM 比較與臺灣影像推論範圍。
 - [GT-centric K4 優先方向修訂](.agents/decisions/20261122_GTcentric_K4優先方向修訂.md) — K1／K4 配對小試、整包歸因與資料稽核條件。
 - [GT-centric 取窗與 local/context 雙分支方向討論](.agents/decisions/20261122_GTcentric_local_context雙分支方向討論.md) — 固定訓練窗清單的 K1／K2 比較、歸因範圍與資料稽核條件。
-- [P67 LFMDA 全自然比例 Stage 1 事前設計與共識](.agents/decisions/20261123_P67_LFMDA自然比例_事前設計.md) — SP67 LFMDA 全自然比例 Stage 1 設計與 Claude×Codex 共識；已停止、執行無效（事前卡見下一行）。
+- [P67 LFMDA 全自然比例 Stage 1 事前設計與共識](.agents/decisions/20261123_P67_LFMDA自然比例_事前設計.md) — P67 LFMDA 全自然比例 Stage 1 設計與 Claude×Codex 共識；已停止、執行無效（事前卡見下一行）。
 - [20261123_P67_LFMDA_自然比例_Stage1_事前設計](wiki/experiments/20261123_P67_LFMDA_自然比例_Stage1_事前設計.md) — P67 Stage 1 事前設計頁（SegFormer 學生＋固定 P52 老師）；已停止、執行無效。
 - [P64 LFMDA Stage 1 ctx學生 事前設計與結果](wiki/experiments/20261122_P64_LFMDA_ctx學生_Stage1_事前設計.md) — K2／K4 × CTRL／PCD 單 seed pilot：事前卡與結案判定（K2 不可判定、K4 pilot 負向）。
 - [P64 LFMDA Stage 2 ctx學生 事前設計與共識（DRAFT）](.agents/decisions/20261122_P64_LFMDA_ctx學生_Stage2_事前設計.md) — 自訓練＋SAM LRH 的 6 run（K2／K4 × A／B／C）設計、判讀與 Claude×Codex 六輪共識；未凍結、未開跑。
@@ -205,7 +208,6 @@
 - [20261111_ROI固定倍率context_k2k4實驗設計](.agents/decisions/20261111_ROI固定倍率context_k2k4實驗設計.md) — 固定倍率 context 實驗的對照、判準與前置驗收。
 - [20261111_P51_GoM_only_ROI資料制度_設計](.agents/decisions/20261111_P51_GoM_only_ROI資料制度_設計.md) — P51 凍結設計卡的 vault 鏡像與原件指標。
 - [20261111_P51_GoM_only_ROI三seed_no_decisive_difference_結果](wiki/experiments/20261111_P51_GoM_only_ROI三seed_no_decisive_difference_結果.md) — P51 GoM-only ROI 三 seed 結果卡（事後補寫）與預先登記判讀。
-- P52 設計卡（repo `analysis/p52_gom_stratval_20261111/P52_CARD.md`，FROZEN v3）— 無 vault 鏡像；凍結與 Codex 審查紀錄併入 [P52 結果卡](wiki/experiments/20261113_P52_GoM_stratval_macro3_結果.md)「設計凍結與執行紀錄」節。
 - [20261108_P48補seed_H1與P44](.agents/decisions/20261108_P48補seed_H1與P44.md) — 事前設計、協商或研究裁決。
 - [20261108_P47_SpectralGPT_ROI3840](.agents/decisions/20261108_P47_SpectralGPT_ROI3840.md) — 事前設計、協商或研究裁決。
 - [20261107_P46大圖版配比與OOF探勘](.agents/decisions/20261107_P46大圖版配比與OOF探勘.md) — 事前設計、協商或研究裁決。
@@ -372,6 +374,7 @@
 
 - [lint 2026-11-27](outputs/lint_20261127.md) — 首次雙週健檢：已修項、勘誤表作廢中 49 列、待使用者裁決清單。
 - [lint 2026-12-10](outputs/lint_20261210.md) — 第二次雙週健檢：已修項、上次裁決項追蹤、待使用者裁決清單。
+- [lint 2026-12-23](outputs/lint_20261223.md) — 第三次雙週健檢：已修項（含補回掉失的 log 與 index 退回）、檢查結果、待使用者裁決清單（含 NC S43 結果卡）。
 - [20261111_AI協作Harness現況快照](outputs/20261111_AI協作Harness現況快照.md) — Claude／Codex 雙入口與現行容器狀態架構快照。
 - [20261111_GT-centric階段結果快照](outputs/20261111_GT-centric階段結果快照.md) — 轉向 ROI 前的代表性結果與不可比口徑。
 - [20260711_AI協作Harness現況快照](outputs/20260711_AI協作Harness現況快照.md) — 已作廢的 2026-07-11 harness 日期快照。

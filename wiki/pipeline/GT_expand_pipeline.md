@@ -98,7 +98,7 @@ baseline 仍用 `[1.0, 1.0]`，但既然真實 oil 像素佔比只有 ≈0.059�
 
 **補充說明**：α=0.3/β=0.7 這組超參數與原始文獻 [[Salehi2017_TverskyLoss]]（Salehi et al. 2017）在 MS 病灶分割任務上實測的最佳點一致，見該文獻頁與 [[分割損失函數與類別不平衡]] 概念頁的交叉整理。2026-07-18 用 Evaluation Contract v1.0（12 事件群 cluster bootstrap）重放後，tversky vs baseline 的 ΔM2 仍顯著（+0.053）——槓桿在事件層級修正下站得住，見 [[20260716_資料溯源洩漏與評估合約v1]]。
 
-> ⚠️ [2026-07-24 失效] 上面「唯一同時通過舊雙 gate（Wilcoxon p=9.5e-14）」是修復前（Albumentations RNG 未鎖，訓練不可重現）、單次跑產出的數字，且 355-scene Wilcoxon 本身已因事件層級洩漏被 Evaluation Contract v1.0 取代（見上段 grouped replay）。**決定性正本重跑進行中**（baseline 3-fold 已完成 pooled=0.3447，tversky 3-fold 訓練中），tversky 優於 baseline／cw31 的方向暫視為穩定，但「唯一通過雙 gate」「已勝出」這類確定性措辭正式數字以 rerun 後為準，見 [[20260718_訓練不可重現根因與決定性修復]]。
+> ⚠️ [2026-07-24 失效] 上面「唯一同時通過舊雙 gate（Wilcoxon p=9.5e-14）」是修復前（Albumentations RNG 未鎖，訓練不可重現）、單次跑產出的數字，且 355-scene Wilcoxon 本身已因事件層級洩漏被 Evaluation Contract v1.0 取代（見上段 grouped replay）。**決定性正本重跑已於 2026-07-26 完成**（baseline 三折 07-23、tversky 三折 07-25～26；run 目錄 `result-seg/CV_358clean_gt_expand{,_tversky}/202607{23,25,26}-*`），tversky 優於 baseline／cw31 的方向暫視為穩定，但「唯一通過雙 gate」「已勝出」這類確定性措辭正式數字以 rerun 後為準，見 [[20260718_訓練不可重現根因與決定性修復]]。
 
 ### 三-d：Split 策略（3_fold_stratified_v2，現行主 split，2026-07-10 補充）
 
@@ -189,7 +189,7 @@ C7 的 eval_protocol 欄位標註已完成；與 0422 sliding-window 的完整�
 - 記錄格式：per-fold `run_metrics.json`
 - 彙整腳本：`restructure_excel.py` → `result_CV_358clean_gt_expand_log_restructured.xlsx`
 
-當前進行中的實驗見 [[20260702_CV_358clean_gt_expand_進行中]]。
+2026-07-02 當時的訓練紀錄見 [[20260702_CV_358clean_gt_expand_進行中]]（三折早已完成）。
 
 ---
 
@@ -200,7 +200,7 @@ C7 的 eval_protocol 欄位標註已完成；與 0422 sliding-window 的完整�
 - [[ms6_sen2like]] — MS6 資料集現況（manifest 盤點數字、2026 新場景入庫記錄）
 - [[VRT_pipeline_02_模型訓練]] — 主線訓練 pipeline 詳細設定（本 fork 大部分繼承）
 - [[deeplabv3plus_358clean_overfitting_改善方向]] — A1/A2/C1~C4 改善方向分析（兩版本共用）
-- [[20260702_CV_358clean_gt_expand_進行中]] — 當前實驗現況
+- [[20260702_CV_358clean_gt_expand_進行中]] — 2026-07-02 當時的訓練紀錄（三折早已完成）
 - [[20260716_資料溯源洩漏與評估合約v1]] — 事件層級溯源洩漏稽核、Evaluation Contract v1.0（取代第五節舊雙 gate）、backbone 政策決策
 - [[20260718_訓練不可重現根因與決定性修復]] — Albumentations RNG 未鎖導致訓練不可重現的根因與修復，第三-c節 tversky/cw31 數字需以此篇 caveat 解讀
 - [[20260724_Focal_Tversky小圖實驗可行性評估]] — 下一個候選 loss 實驗的條件式規劃
@@ -209,3 +209,4 @@ C7 的 eval_protocol 欄位標註已完成；與 0422 sliding-window 的完整�
 
 - 2026-11-11｜把 2026-07 GT-centric 工程正文標為歷史版本並指向 P44 新路由｜依據 [[20261106_P44_ROI自然比例基線_結果]]、[[20261109_P48_H1prime與P44補seed_結果]]
 - 2026-11-11｜舊版已刪除說法補作廢日期與勘誤登錄｜依據 [[20260716_資料溯源洩漏與評估合約v1]]、[[20260718_訓練不可重現根因與決定性修復]]
+- 2026-12-23｜三處 7 月「進行中」改為已完成／當時紀錄（決定性重跑 07-26 完成）｜依據 [[lint_20261223]]、[[20260718_訓練不可重現根因與決定性修復]]

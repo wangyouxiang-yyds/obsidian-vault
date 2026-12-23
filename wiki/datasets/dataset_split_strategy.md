@@ -1,6 +1,8 @@
 ---
 date: 2026-05-30
 updated: 2026-07-24
+type: dataset
+tags: [split-strategy, dataset, superseded]
 validity: superseded
 superseded_by: "[[來源分折與封存測試]]"
 ---
@@ -99,3 +101,4 @@ superseded_by: "[[來源分折與封存測試]]"
 ## 變更紀錄
 
 - 2026-12-10｜補建此節（lint）｜依據 [[lint_20261210]]
+- 2026-12-23｜frontmatter 補 type: dataset 與 tags（內容不動）｜依據 [[lint_20261223]]
